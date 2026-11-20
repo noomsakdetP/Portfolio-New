@@ -34,7 +34,8 @@ function CountUp({ stat, run }: { stat: Stat; run: boolean }) {
 export default function GuestBook({ data, no, headingId }: { data: NonNullable<CaseStudy['results']>; no: string; headingId: string }) {
   const t = useT()
   const [bookRef, inView] = useInViewOnce<HTMLDivElement>()
-  const hasQuotes = data.quotes.length > 0
+  // hide the right page while every quote is still a placeholder (unless the data asks to show them)
+  const hasQuotes = data.quotes.length > 0 && (data.showPlaceholderQuotes || data.quotes.some((q) => !isPh(q.text)))
   return (
     <section className="cs-section cs-results" id="results" aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">

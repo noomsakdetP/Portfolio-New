@@ -13,7 +13,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 import { createPortal } from 'react-dom'
 import { useT } from '../../../i18n/lang'
 import spotlightCone from '../../../assets/cases/spotlight-cone.svg'
-import type { CaseStudy } from '../../../data/caseStudies'
+import { textOf, type CaseStudy } from '../../../data/caseStudies'
 import { ArrowToLens } from '../CaseArt'
 import { GoldFrame, HandNote, ImageSlot, T } from '../CaseKit'
 import { CASE_MOTION, finePointer, prefersReducedMotion } from '../motion'
@@ -113,7 +113,7 @@ export default function HeroArtwork({ hero, headingId }: { hero: NonNullable<Cas
             <button key={i} type="button" className="cs-pin" style={{ left: `${h.x}%`, top: `${h.y}%` }}
               ref={(el) => { pins.current[i] = el }}
               aria-expanded={open === i} aria-controls={`${uid}-card`}
-              aria-label={`${t('Audio guide')} ${i + 1}: ${typeof h.title === 'string' ? t(h.title) : h.title.ph}`}
+              aria-label={`${t('Audio guide')} ${i + 1}: ${t(textOf(h.title))}`}
               onClick={() => setOpen(open === i ? null : i)} onKeyDown={(e) => onPinKey(e, i)}>
               <span className="cs-pin-ring" aria-hidden="true" />
               <span className="cs-pin-dot" aria-hidden="true">{i + 1}</span>

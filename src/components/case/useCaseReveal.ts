@@ -22,8 +22,18 @@ export function useRevealRoot(root: RefObject<HTMLElement | null>, key: string) 
         io.unobserve(e.target)
       }
     }, { threshold: [0, 0.05, 0.1, 0.15, share, 0.5] })
-    el.querySelectorAll('[data-reveal]').forEach((n) => io.observe(n))
-    return () => io.disconnect()
+    const watch = (scope: ParentNode) => scope.querySelectorAll('[data-reveal]:not(.is-in)').forEach((n) => io.observe(n))
+    watch(el)
+    // exhibits are lazy loaded: pick up their sections when they mount
+    const mo = new MutationObserver((records) => {
+      for (const r of records) r.addedNodes.forEach((n) => {
+        if (!(n instanceof Element)) return
+        if (n.matches('[data-reveal]:not(.is-in)')) io.observe(n)
+        watch(n)
+      })
+    })
+    mo.observe(el, { childList: true, subtree: true })
+    return () => { io.disconnect(); mo.disconnect() }
   }, [root, key])
 }
 

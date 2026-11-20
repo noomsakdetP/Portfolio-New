@@ -1,12 +1,16 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import './index.css'
 import LangProvider from './i18n/LangProvider.tsx'
 import App from './App.tsx'
 import Projects from './pages/Projects.tsx'
-import CaseStudyRoute from './pages/CaseStudy.tsx'
 import PageTransitionProvider from './transition/PageTransitionProvider.tsx'
+import { lazyTracked } from './transition/pageTransition'
+
+// Case studies (template, exhibits, the older Overview page) load only on /projects/:id;
+// lazyTracked lets the page curtain wait for the chunk (max 0.8s) before it opens.
+const CaseStudyRoute = lazyTracked(() => import('./pages/CaseStudy.tsx'))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -18,7 +22,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/projects" element={<Projects />} />
         {/* Student Activity is "Under restoration" on /projects until its new case study is built */}
         <Route path="/projects/student-activity" element={<Navigate to="/projects" replace />} />
-        <Route path="/projects/:projectId" element={<CaseStudyRoute />} />
+        <Route path="/projects/:projectId" element={<Suspense fallback={null}><CaseStudyRoute /></Suspense>} />
       </Routes>
       </PageTransitionProvider>
     </BrowserRouter>

@@ -6,15 +6,14 @@
 import type { ReactNode } from 'react'
 import { useT } from '../../i18n/lang'
 import TransitionLink from '../../transition/TransitionLink'
-import { isPh, textOf, type CaseStudy, type ImageRef, type Text } from '../../data/caseStudies'
+import { isPh, isTbc, textOf, type CaseStudy, type ImageRef, type Text } from '../../data/caseStudies'
 import { ArrowToPlaque, SectionUnderline } from './CaseArt'
 
-/** Render a Text; placeholders keep the design text and get data-placeholder. */
+/** Render a Text; placeholders keep the design text (data-placeholder), unconfirmed content gets data-tbc. */
 export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 'span' | 'p' | 'strong'; className?: string }) {
   const t = useT()
-  return isPh(value)
-    ? <Tag className={className} data-placeholder="">{value.ph}</Tag>
-    : <Tag className={className}>{t(textOf(value))}</Tag>
+  if (isPh(value)) return <Tag className={className} data-placeholder="">{value.ph}</Tag>
+  return <Tag className={className} {...(isTbc(value) ? { 'data-tbc': '' } : {})}>{t(textOf(value))}</Tag>
 }
 
 /** 1 Intro: back link, plaque (title, summary, Year / Role / Tools / Result), "start here" note. */
