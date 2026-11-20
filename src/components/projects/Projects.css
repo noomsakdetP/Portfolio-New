@@ -399,5 +399,3 @@
   .gw-work--covered.has-been-reached .gw-sign-group { animation: none; }
 }
 
-/* footer: Figma 441:2842 uses the highlight band */
-.coll-footer { background: var(--color-bg-highlight); }
