@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react'
 import { useT } from '../../../i18n/lang'
-import { isPh, type CaseStudy, type Stat } from '../../../data/caseStudies'
+import { isPh, type ResultsSection, type Stat } from '../../../data/caseStudies'
 import { SignatureSquiggle } from '../CaseArt'
 import { SectionHeader, T } from '../CaseKit'
 import { CASE_MOTION, prefersReducedMotion } from '../motion'
@@ -31,15 +31,15 @@ function CountUp({ stat, run }: { stat: Stat; run: boolean }) {
   return <span className="cs-gb-num" aria-label={String(stat.value)}><span aria-hidden="true">{shown}{stat.suffix ?? ''}</span></span>
 }
 
-export default function GuestBook({ data, no, headingId }: { data: NonNullable<CaseStudy['results']>; no: string; headingId: string }) {
+export default function GuestBook({ data, no, headingId, sectionId }: { data: ResultsSection; no: string; headingId: string; sectionId: string }) {
   const t = useT()
   const [bookRef, inView] = useInViewOnce<HTMLDivElement>()
   // hide the right page while every quote is still a placeholder (unless the data asks to show them)
   const hasQuotes = data.quotes.length > 0 && (data.showPlaceholderQuotes || data.quotes.some((q) => !isPh(q.text)))
   return (
-    <section className="cs-section cs-results" id="results" aria-labelledby={headingId} data-reveal="">
+    <section className="cs-section cs-results" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">
-        <SectionHeader no={no} title="Results" id={headingId} />
+        <SectionHeader no={no} title={data.title} id={headingId} />
       </div>
       <div ref={bookRef} className={`cs-book rv rv-media${hasQuotes ? '' : ' is-single'}`}>
         <div className="cs-book-page cs-book-page--left">

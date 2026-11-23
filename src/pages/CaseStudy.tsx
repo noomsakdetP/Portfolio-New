@@ -1,19 +1,19 @@
 /**
- * Case study template (Figma "Case Study v2", one frame per project). Sections, in order:
- * 1 Intro plaque, 2 Hero artwork, 3 Problem & Goals, 4 Process, 5 Before / After,
- * 6 Design System, 7 Results, 8 Next project. A section without data is skipped; section
- * headers are numbered in the order they appear (from 02, as in Figma).
+ * Case study template (Figma "Case Study v2", one frame per project): the intro plaque, then
+ * the page's own sections in data order (each kind is an exhibit), then the next-room door.
+ * Section headers are numbered in the order they appear (from 02, as in Figma); the hero and
+ * the triptych are unnumbered artworks.
  * Content: src/data/caseStudies.ts. Motion: src/components/case/motion.ts.
  *
  * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the older
  * Overview page for the others until they are rebuilt.
  */
-import { Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
 import '@fontsource/architects-daughter/400.css'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
-import { CASE_STUDIES, type CaseStudy } from '../data/caseStudies'
+import { CASE_STUDIES, type CaseStudy, type Section } from '../data/caseStudies'
 import { WORKS } from '../data/projects'
 import { lazyTracked, useCurtainSettled } from '../transition/pageTransition'
 import { IntroPlaque } from '../components/case/CaseKit'
@@ -26,11 +26,24 @@ import '../components/case/case.css'
 
 // Exhibits load per page: a page only downloads the exhibits its data uses.
 const HeroArtwork = lazyTracked(() => import('../components/case/exhibits/HeroArtwork'))
+const Triptych = lazyTracked(() => import('../components/case/exhibits/Triptych'))
 const ProblemGoals = lazyTracked(() => import('../components/case/exhibits/ProblemGoals'))
 const ProcessBoard = lazyTracked(() => import('../components/case/exhibits/ProcessBoard'))
 const BeforeAfter = lazyTracked(() => import('../components/case/exhibits/BeforeAfter'))
 const Vitrines = lazyTracked(() => import('../components/case/exhibits/Vitrines'))
 const GuestBook = lazyTracked(() => import('../components/case/exhibits/GuestBook'))
+const OverviewQuote = lazyTracked(() => import('../components/case/exhibits/OverviewQuote'))
+const Filmstrip = lazyTracked(() => import('../components/case/exhibits/Filmstrip'))
+const Palettes = lazyTracked(() => import('../components/case/exhibits/Palettes'))
+const SalonHang = lazyTracked(() => import('../components/case/exhibits/SalonHang'))
+const AwardRosette = lazyTracked(() => import('../components/case/exhibits/AwardRosette'))
+
+/** Anchor id per section kind (ticket holes jump here). */
+const SECTION_ID: Record<Section['kind'], string> = {
+  hero: 'hero', triptych: 'hero', problemGoals: 'problem', process: 'process', beforeAfter: 'before-after',
+  vitrines: 'design-system', palettes: 'design-system', results: 'results', overview: 'overview',
+  journey: 'journey', salon: 'ui-design', recognition: 'recognition',
+}
 
 export default function CaseStudyRoute() {
   const { projectId = '' } = useParams<{ projectId: string }>()
@@ -50,20 +63,35 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
   const stops: TicketStop[] = []
   const stop = (id: string, label: string) => { stops.push({ id, label }); return `${id}-title` }
 
+  const render = (s: Section, i: number): ReactNode => {
+    const sectionId = SECTION_ID[s.kind]
+    const key = `${s.kind}-${i}`
+    if (s.kind === 'hero') return <HeroArtwork key={key} hero={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
+    if (s.kind === 'triptych') return <Triptych key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
+    const p = { no: nextNo(), sectionId, headingId: stop(sectionId, s.title) }
+    switch (s.kind) {
+      case 'problemGoals': return <ProblemGoals key={key} data={s} {...p} />
+      case 'process': return <ProcessBoard key={key} data={s} {...p} />
+      case 'beforeAfter': return <BeforeAfter key={key} data={s} {...p} />
+      case 'vitrines': return <Vitrines key={key} data={s} {...p} />
+      case 'results': return <GuestBook key={key} data={s} {...p} />
+      case 'overview': return <OverviewQuote key={key} data={s} {...p} />
+      case 'journey': return <Filmstrip key={key} data={s} {...p} />
+      case 'palettes': return <Palettes key={key} data={s} {...p} />
+      case 'salon': return <SalonHang key={key} data={s} {...p} />
+      case 'recognition': return <AwardRosette key={key} data={s} {...p} />
+    }
+  }
+
   return (
-    <div ref={root} className={`cs-page${entered ? ' is-entered' : ''}`} style={caseMotionVars()}>
+    <div ref={root} className={`cs-page cs-page--${cs.id}${entered ? ' is-entered' : ''}`} style={caseMotionVars()}>
       <SiteNav />
       <main>
         <IntroPlaque cs={cs} no={no} />
         <Suspense fallback={null}>
-        {cs.hero && <HeroArtwork hero={cs.hero} headingId={stop('hero', 'Artwork')} />}
-        {cs.problemGoals && <ProblemGoals data={cs.problemGoals} no={nextNo()} headingId={stop('problem', 'Problem & Goals')} />}
-        {cs.process && <ProcessBoard data={cs.process} no={nextNo()} headingId={stop('process', 'Process')} />}
-        {cs.beforeAfter && <BeforeAfter data={cs.beforeAfter} no={nextNo()} headingId={stop('before-after', 'Before / After')} />}
-        {cs.designSystem && <Vitrines data={cs.designSystem} no={nextNo()} headingId={stop('design-system', 'Design System')} />}
-        {cs.results && <GuestBook data={cs.results} no={nextNo()} headingId={stop('results', 'Results')} />}
+          {cs.sections.map(render)}
         </Suspense>
-        <NextDoor currentId={cs.id} headingId={stop('next', 'Next project')} />
+        <NextDoor currentId={cs.id} door={cs.door} headingId={stop('next', 'Next project')} />
       </main>
       <TicketProgress stops={stops} />
       <SiteFooter />

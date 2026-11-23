@@ -11,7 +11,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
-import type { CaseStudy } from '../../../data/caseStudies'
+import type { ProcessSection } from '../../../data/caseStudies'
 import { flattenCubicPath } from '../../projects/threadGeometry'
 import { HandNote, ImageSlot, SectionHeader } from '../CaseKit'
 import { prefersReducedMotion } from '../motion'
@@ -66,7 +66,7 @@ function columnGeo(list: HTMLElement): Geo {
   return { w: 28, h, d, offsetX: 0, offsetY: 0, pins }
 }
 
-export default function ProcessBoard({ data, no, headingId }: { data: NonNullable<CaseStudy['process']>; no: string; headingId: string }) {
+export default function ProcessBoard({ data, no, headingId, sectionId }: { data: ProcessSection; no: string; headingId: string; sectionId: string }) {
   const t = useT()
   const row = useMedia(ROW_QUERY)
   const n = data.steps.length
@@ -120,9 +120,9 @@ export default function ProcessBoard({ data, no, headingId }: { data: NonNullabl
 
   const rowStyle = row ? ({ '--pcard-w': `${layout.cardW}px`, '--pcard-gap': `${layout.step - layout.cardW}px`, '--pcard-low': `${LOW_OFFSET}px`, width: STAGE_W } as CSSProperties) : undefined
   return (
-    <section className="cs-section cs-process" id="process" aria-labelledby={headingId} data-reveal="">
+    <section className="cs-section cs-process" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">
-        <SectionHeader no={no} title="Process" id={headingId} />
+        <SectionHeader no={no} title={data.title} id={headingId} />
         <p className="cs-lede rv rv-body">{t(data.intro)}</p>
       </div>
       <div className="cs-process-board">

@@ -5,16 +5,16 @@
  * Not yet: the "Try it live" iframe (story ids are kept in data for it).
  */
 import { useT } from '../../../i18n/lang'
-import type { CaseStudy } from '../../../data/caseStudies'
+import type { VitrinesSection } from '../../../data/caseStudies'
 import { GlassGlint } from '../CaseArt'
 import { ImageSlot, SectionHeader } from '../CaseKit'
 
-export default function Vitrines({ data, no, headingId }: { data: NonNullable<CaseStudy['designSystem']>; no: string; headingId: string }) {
+export default function Vitrines({ data, no, headingId, sectionId }: { data: VitrinesSection; no: string; headingId: string; sectionId: string }) {
   const t = useT()
   return (
-    <section className="cs-section cs-ds" id="design-system" aria-labelledby={headingId} data-reveal="">
+    <section className="cs-section cs-ds" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">
-        <SectionHeader no={no} title="Design System" id={headingId} />
+        <SectionHeader no={no} title={data.title} id={headingId} />
         <p className="cs-lede rv rv-body">{t(data.intro)}</p>
         <ul className="cs-vitrines">
           {data.vitrines.map((v, i) => (

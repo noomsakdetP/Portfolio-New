@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useT } from '../../../i18n/lang'
-import type { CaseStudy } from '../../../data/caseStudies'
+import type { BeforeAfterSection } from '../../../data/caseStudies'
 import { ArrowToHandle, KnobArrows } from '../CaseArt'
 import { HandNote, ImageSlot, SectionHeader } from '../CaseKit'
 import { CASE_MOTION, prefersReducedMotion } from '../motion'
@@ -15,7 +15,7 @@ import { useInViewOnce } from '../useCaseReveal'
 const clamp = (v: number) => Math.min(100, Math.max(0, v))
 const easeOut = (t: number) => 1 - (1 - t) ** 3
 
-export default function BeforeAfter({ data, no, headingId }: { data: NonNullable<CaseStudy['beforeAfter']>; no: string; headingId: string }) {
+export default function BeforeAfter({ data, no, headingId, sectionId }: { data: BeforeAfterSection; no: string; headingId: string; sectionId: string }) {
   const t = useT()
   const { hintFrom, start, step } = CASE_MOTION.compare
   const [pos, setPos] = useState<number>(() => (prefersReducedMotion() ? start : hintFrom))
@@ -60,9 +60,9 @@ export default function BeforeAfter({ data, no, headingId }: { data: NonNullable
 
   const p = Math.round(pos)
   return (
-    <section className="cs-section cs-compare" id="before-after" aria-labelledby={headingId} data-reveal="">
+    <section className="cs-section cs-compare" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">
-        <SectionHeader no={no} title="Before / After" id={headingId} />
+        <SectionHeader no={no} title={data.title} id={headingId} />
       </div>
       <div ref={boxRef} className="cs-compare-box rv rv-media" style={{ '--pos': `${pos}%` } as CSSProperties}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>

@@ -13,7 +13,7 @@ import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, 
 import { createPortal } from 'react-dom'
 import { useT } from '../../../i18n/lang'
 import spotlightCone from '../../../assets/cases/spotlight-cone.svg'
-import { textOf, type CaseStudy } from '../../../data/caseStudies'
+import { textOf, type HeroSection } from '../../../data/caseStudies'
 import { ArrowToLens } from '../CaseArt'
 import { GoldFrame, HandNote, ImageSlot, T } from '../CaseKit'
 import { CASE_MOTION, finePointer, prefersReducedMotion } from '../motion'
@@ -23,7 +23,7 @@ const SHEET_QUERY = '(max-width: 767.98px)'
 const subscribeSheet = (cb: () => void) => { const m = matchMedia(SHEET_QUERY); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb) }
 const isSheet = () => matchMedia(SHEET_QUERY).matches
 
-export default function HeroArtwork({ hero, headingId }: { hero: NonNullable<CaseStudy['hero']>; headingId: string }) {
+export default function HeroArtwork({ hero, headingId, sectionId }: { hero: HeroSection; headingId: string; sectionId: string }) {
   const t = useT()
   const uid = useId()
   const [open, setOpen] = useState<number | null>(null)
@@ -102,7 +102,7 @@ export default function HeroArtwork({ hero, headingId }: { hero: NonNullable<Cas
             </div>
   )
   return (
-    <section className="cs-section cs-hero" id="hero" aria-labelledby={headingId} data-reveal="">
+    <section className="cs-section cs-hero" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <h2 id={headingId} className="visually-hidden">{t(hero.caption.replace(/^Fig\.\s*\d+\s+/, ''))}</h2>
       <span className="cs-lamp" aria-hidden="true" />
       <img ref={coneRef} className="cs-cone" src={spotlightCone} alt="" aria-hidden="true" width={676} height={900} decoding="async" />

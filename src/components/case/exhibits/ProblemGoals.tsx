@@ -4,17 +4,17 @@
  * "Goals" is circled by hand. Phones: one column.
  */
 import { useT } from '../../../i18n/lang'
-import type { CaseStudy } from '../../../data/caseStudies'
+import type { ProblemGoalsSection } from '../../../data/caseStudies'
 import { HandCircle } from '../CaseArt'
 import { SectionHeader } from '../CaseKit'
 
-export default function ProblemGoals({ data, no, headingId }: { data: NonNullable<CaseStudy['problemGoals']>; no: string; headingId: string }) {
+export default function ProblemGoals({ data, no, headingId, sectionId }: { data: ProblemGoalsSection; no: string; headingId: string; sectionId: string }) {
   const t = useT()
   return (
-    <section className="cs-section cs-pg" id="problem" aria-labelledby={headingId}>
+    <section className="cs-section cs-pg" id={sectionId} aria-labelledby={headingId}>
       <div className="cs-pg-card" data-reveal="">
         <span className="cs-washi" aria-hidden="true" />
-        <SectionHeader no={no} title="Problem & Goals" id={headingId} />
+        <SectionHeader no={no} title={data.title} id={headingId} />
         <div className="cs-pg-cols rv rv-body">
           <div className="cs-pg-col">
             <h3 className="cs-pg-sub">{t('The problem')}</h3>

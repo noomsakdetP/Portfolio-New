@@ -16,18 +16,30 @@ export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 's
   return <Tag className={className} {...(isTbc(value) ? { 'data-tbc': '' } : {})}>{t(textOf(value))}</Tag>
 }
 
-/** 1 Intro: back link, plaque (title, summary, Year / Role / Tools / Result), "start here" note. */
+/**
+ * 1 Intro: back link, plaque (title, summary, Year / Role / Tools / Result), "start here" note.
+ * plaque.style 'centered' (Wedding chapel plaque): centred text, an inner border that draws
+ * around, a flourish that draws left to right and a wax seal that drops on last.
+ */
 export function IntroPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
   const t = useT()
   const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], ['RESULT', cs.meta.result]]
+  const centered = cs.plaque?.style === 'centered'
   return (
-    <section className="cs-intro" aria-labelledby="cs-title">
+    <section className={`cs-intro${centered ? ' cs-intro--centered' : ''}`} aria-labelledby="cs-title">
       <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
-      <div className="cs-plaque">
-        <span className="cs-plaque-rule" aria-hidden="true" />
+      <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}`}>
+        {centered ? (
+          <svg className="cs-plaque-border" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength={1} /></svg>
+        ) : <span className="cs-plaque-rule" aria-hidden="true" />}
         <p className="cs-plaque-no">{t('NO.')} {no}</p>
         <h1 id="cs-title" className="cs-plaque-title">{t(cs.title)}</h1>
-        <p className="cs-plaque-summary">{t(cs.summary)}</p>
+        <T value={cs.summary} as="p" className="cs-plaque-summary" />
+        {centered && (
+          <svg className="cs-plaque-flourish" viewBox="0 -8 160 22" aria-hidden="true">
+            <path d="M 0 2.89 C 30 -7.11 50 12.89 80 2.89 C 110 -7.11 130 12.89 160 2.89" pathLength={1} />
+          </svg>
+        )}
         <dl className="cs-plaque-meta">
           {meta.map(([label, value]) => (
             <div key={label} className="cs-plaque-meta-item">
@@ -36,6 +48,9 @@ export function IntroPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
             </div>
           ))}
         </dl>
+        {centered && cs.plaque?.seal && (
+          <span className="cs-seal" aria-hidden="true"><span className="cs-seal-ring" />{cs.plaque.seal}</span>
+        )}
       </div>
       {cs.startNote && (
         <HandNote className="cs-note--start" text={cs.startNote} arrow={<ArrowToPlaque className="cs-arrow cs-arrow--plaque" />} immediate />
