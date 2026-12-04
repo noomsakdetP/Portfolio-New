@@ -38,7 +38,7 @@ export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; en
     return (
       <section className="cs-intro cs-intro--sketchbook" aria-labelledby="cs-title">
         <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
-        <Suspense fallback={null}><SketchbookPlaque cs={cs} no={no} /></Suspense>
+        <Suspense fallback={null}><SketchbookPlaque cs={cs} no={no} entered={entered} /></Suspense>
       </section>
     )
   }

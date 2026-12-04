@@ -39,6 +39,8 @@ import hireFeature1 from '../assets/cases/hirehub/feature-1.webp'
 import hireFeature2 from '../assets/cases/hirehub/feature-2.webp'
 import hireFeature3 from '../assets/cases/hirehub/feature-3.webp'
 import hireFeature4 from '../assets/cases/hirehub/feature-4.webp'
+import hireFeature5 from '../assets/cases/hirehub/feature-5.webp'
+import hireFeature6 from '../assets/cases/hirehub/feature-6.webp'
 
 /** A placeholder from the design, kept as-is until the real content exists. */
 export type Ph = { ph: string }
@@ -119,8 +121,9 @@ export type ScrollFrameSection = {
 }
 /** Overview paragraph with a sticky note for the brief. */
 export type BriefSection = { kind: 'brief'; title: string; body: string; note: { kicker: string; text: string } }
-/** Postcards pinned to the wall: a feature screen, a numbered stamp, the feature name. */
-export type PostcardsSection = { kind: 'postcards'; title: string; note?: string; cards: { title: Text; image: ImageRef }[] }
+/** Postcards pinned to the wall: a feature screen, a numbered stamp, the feature name. A card
+ *  with `back` flips (hover, Enter or tap) to that description. */
+export type PostcardsSection = { kind: 'postcards'; title: string; note?: string; cards: { title: Text; image: ImageRef; back?: Text }[] }
 /** A desktop screen on a stand with a phone beside it. */
 export type ResponsiveSection = { kind: 'responsive'; title: string; desktop: ImageRef; mobile: ImageRef; caption: string }
 /** A handwritten letter on ruled paper, signed. */
@@ -156,7 +159,7 @@ const hr: CaseStudy = {
   summary: 'Took over and led UX/UI design for Phase 2 of an enterprise HR system, designing 9 core modules that cover the full employee lifecycle.',
   meta: {
     year: '2025 to present',
-    role: tbc('Junior UX/UI Designer, Phase 2 lead'), // Figma wording, awaiting confirmation
+    role: 'Junior UX/UI Designer, Phase 2', // confirmed by the owner
     tools: 'Figma, Angular, PrimeNG, Storybook',
     result: ph('9 modules shipped, XX% faster daily tasks'),
   },
@@ -395,8 +398,8 @@ const hire: CaseStudy = {
   id: 'impact-hire-hub',
   title: 'IMPACT Hire Hub',
   summary: 'A recruitment landing page for IMPACT Exhibition Management. One place for job seekers to find roles and apply.',
-  // Figma: tools include usability testing (the old page said no testing was done; Figma wins)
-  meta: { year: '2024', role: 'UX/UI Design Intern, in a team', tools: 'Figma, Usability testing', result: 'User flows, responsive layout', resultLabel: 'FOCUS' },
+  // usability testing was done (confirmed by the owner; the old page is outdated on this)
+  meta: { year: 'May 2024 to Feb 2025', role: 'UX/UI Design Intern, in a team', tools: 'Figma, Usability testing', result: 'User flows, responsive layout', resultLabel: 'FOCUS' },
   plaque: { style: 'sketchbook', note: 'my very first real UX/UI project!' },
   door: { sway: 'whole' }, // no hand note by the door in this frame
   sections: [
@@ -421,13 +424,20 @@ const hire: CaseStudy = {
     {
       kind: 'postcards',
       title: 'Key features',
-      note: 'Feature names are placeholders, confirm them against the final design.',
-      // screens reused from the old case study, matched to the placeholder names
+      // the 6 features and descriptions from the old case study, each with its own old screen
       cards: [
-        { title: ph('Job listings by category'), image: img(hireFeature1, 'hirehub/feature-1.webp', 'Job listings grouped by category on the landing page', 600, 584) },
-        { title: ph('Short application form'), image: img(hireFeature2, 'hirehub/feature-2.webp', 'Three step application header with the job search', 855, 417) },
-        { title: ph('Application status'), image: img(hireFeature3, 'hirehub/feature-3.webp', 'Application history with the status of each step', 600, 600) },
-        { title: ph('Responsive layout'), image: img(hireFeature4, 'hirehub/feature-4.webp', 'The landing page on desktop and mobile', 900, 600) },
+        { title: 'Job Recommendation', back: "Suggests relevant job openings based on the candidate's selected field of interest during registration.",
+          image: img(hireFeature1, 'hirehub/feature-1.webp', 'Recommended jobs grouped by category on the landing page', 600, 584) },
+        { title: 'Job Search', back: 'Allows users to search for jobs using filters such as location, department, and job type.',
+          image: img(hireFeature2, 'hirehub/feature-2.webp', 'Job search with location, department and job type filters', 855, 417) },
+        { title: 'Resume Upload', back: 'Applicants can upload their own resumes directly through the system for faster processing.',
+          image: img(hireFeature3, 'hirehub/feature-3.webp', 'Resume upload dialog', 600, 579) },
+        { title: 'NPS Feedback', back: 'Allows applicants to rate their application experience using a Net Promoter Score (NPS), helping the company collect valuable feedback for future improvements.',
+          image: img(hireFeature4, 'hirehub/feature-4.webp', 'Rating the application experience from 1 to 10', 600, 579) },
+        { title: 'Application Step Tracker', back: 'Collects user information step by step to reduce friction and minimize overwhelm throughout the application process.',
+          image: img(hireFeature5, 'hirehub/feature-5.webp', 'Application form with the three step tracker', 600, 580) },
+        { title: 'Application Status Tracking', back: 'Let candidates track the real-time status of their application after submission, such as "Under Review," "Interview Scheduled," or "Accepted."',
+          image: img(hireFeature6, 'hirehub/feature-6.webp', 'Application history with the status of each application', 600, 600) },
       ],
     },
     {

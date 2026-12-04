@@ -5,22 +5,30 @@
  * On page enter the book rises with the other plaques, the right page opens on its spiral hinge
  * (rotateY -90 -> 0deg, 700ms out), then the meta writes in line by line (clip-path, 300ms each,
  * 120ms stagger). The squiggle draws (500ms) after the note. Reduced motion: opacity only.
- * Loaded on its own (lazyTracked) so other pages do not carry its styles.
+ * Loaded on its own (lazyTracked) so other pages do not carry its styles. The chunk can arrive
+ * after the page has entered, so the book opens one frame after it has mounted (.is-open).
  */
 import './SketchbookPlaque.css'
-import type { CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useT } from '../../i18n/lang'
 import type { CaseStudy, Text } from '../../data/caseStudies'
 import { T } from './CaseKit'
 
 const RINGS = 12
 
-export default function SketchbookPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
+export default function SketchbookPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; entered: boolean }) {
   const t = useT()
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!entered) return
+    // two frames: the closed state is painted first, so the transitions run
+    let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setOpen(true)) })
+    return () => cancelAnimationFrame(id)
+  }, [entered])
   const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
   const note = cs.plaque?.note
   return (
-    <div className="cs-book">
+    <div className={`cs-book${open ? ' is-open' : ''}`}>
       <span className="cs-book-cover" aria-hidden="true" />
       <div className="cs-book-page cs-book-page--left">
         <p className="cs-plaque-no">{t('NO.')} {no}</p>

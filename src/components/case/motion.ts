@@ -70,7 +70,7 @@ export const CASE_MOTION = {
     book: { openMs: 700, writeMs: 300, writeStagger: 120, squiggleMs: 500 },  // right page opens, meta writes in line by line
     frame: { noteMs: 500, lineMs: 400, stagger: 250, panMs: 6000, returnMs: 800 }, // callouts; hover pans the long screenshot
     sticky: { rotateFrom: 10, rest: 3, dropFrom: -12, ms: 400, hoverTilt: 2, hoverMs: 200 },
-    postcards: { dropFrom: -30, settleFrom: 3,  /* x the rest angle */ ms: 500, stagger: 100, stampFrom: 1.4, stampMs: 200 },
+    postcards: { dropFrom: -30, settleFrom: 3,  /* x the rest angle */ ms: 500, stagger: 100, stampFrom: 1.4, stampMs: 200, flipMs: 600 },
     pair: { riseFrom: 24, ms: 500, mobileFrom: 60, mobileDelay: 200 },
     letter: { riseFrom: 20, rotateFrom: -3, rest: -1, ms: 500, writeMs: 900, signMs: 600 },
   },
@@ -214,6 +214,7 @@ export function caseMotionVars(): CSSProperties {
     '--hh-card-stagger': `${m.hire.postcards.stagger}ms`,
     '--hh-stamp-from': String(m.hire.postcards.stampFrom),
     '--hh-stamp-ms': `${m.hire.postcards.stampMs}ms`,
+    '--hh-flip-ms': `${m.hire.postcards.flipMs}ms`,
     '--hh-pair-rise': `${m.hire.pair.riseFrom}px`,
     '--hh-pair-ms': `${m.hire.pair.ms}ms`,
     '--hh-mobile-from': `${m.hire.pair.mobileFrom}px`,
