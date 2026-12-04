@@ -41,6 +41,15 @@ import hireFeature3 from '../assets/cases/hirehub/feature-3.webp'
 import hireFeature4 from '../assets/cases/hirehub/feature-4.webp'
 import hireFeature5 from '../assets/cases/hirehub/feature-5.webp'
 import hireFeature6 from '../assets/cases/hirehub/feature-6.webp'
+import cleanDiscover from '../assets/cases/cleannearu/1.webp'
+import cleanCustomise from '../assets/cases/cleannearu/2.webp'
+import cleanOrder from '../assets/cases/cleannearu/3.webp'
+import cleanTrack from '../assets/cases/cleannearu/4.webp'
+import cleanIaFlow from '../assets/cases/cleannearu/ia-flow.webp'
+import cleanMockup from '../assets/cases/cleannearu/mockup.webp'
+import cleanWireframe from '../assets/cases/cleannearu/wireframe.webp'
+import cleanUi from '../assets/cases/cleannearu/ui-design.webp'
+import cleanCertificate from '../assets/cases/cleannearu/certificate.webp'
 
 /** A placeholder from the design, kept as-is until the real content exists. */
 export type Ph = { ph: string }
@@ -129,10 +138,33 @@ export type ResponsiveSection = { kind: 'responsive'; title: string; desktop: Im
 /** A handwritten letter on ruled paper, signed. */
 export type LetterSection = { kind: 'letter'; title: string; heading: string; paragraphs: string[]; signature: string }
 
+/* Clean near U: stage sections carry `stage` ('STAGE 1 OF 5'), shown after the section number. */
+/** Phones standing on a shelf, each at its tilt. */
+export type ShelfSection = { kind: 'shelf'; label: string; caption: string; phones: { image: ImageRef; tilt: number }[] }
+/** Fact tags hanging from a rail on strings (alternating string lengths). */
+export type TagsSection = { kind: 'tags'; title: string; stage?: string; intro: string; tags: string[] }
+/** A persona badge on a lanyard, with a quote bubble and a side note. */
+export type BadgeSection = {
+  kind: 'badge'; title: string; stage?: string; intro: string
+  persona: { kicker: string; name: string; age: string; role: string; desc: string; photo: ImageRef }
+  quote: Text; quoteNote?: string
+}
+/** How might we stickies, and an Impact / Effort matrix with feature pins (x, y: % of the plot). */
+export type HmwSection = {
+  kind: 'hmw'; title: string; stage?: string; questions: Text[]; note?: string; caption: string
+  quadrants: [string, string, string, string]; axes: { y: string; x: string }
+  pins: { id: string; name: Text; x: number; y: number }[]
+}
+/** An image beside layers that fan out as the section scrolls. */
+export type LayersSection = { kind: 'layers'; title: string; stage?: string; intro: string; flow: ImageRef; layers: { label: string; image: ImageRef }[] }
+/** Question bubbles and a framed certificate. */
+export type CertificateSection = { kind: 'certificate'; title: string; stage?: string; intro: string; questions: Text[]; note?: string; certificate: ImageRef; caption: string }
+
 export type Section = HeroSection | TriptychSection | ProblemGoalsSection | ProcessSection | BeforeAfterSection
   | VitrinesSection | ResultsSection | OverviewSection | JourneySection | PalettesSection | SalonSection | RecognitionSection
   | PhoneVitrineSection | IndexCardSection | ArchiveSection | PortraitsSection | SketchSection | GaugesSection
   | ScrollFrameSection | BriefSection | PostcardsSection | ResponsiveSection | LetterSection
+  | ShelfSection | TagsSection | BadgeSection | HmwSection | LayersSection | CertificateSection
 
 export type CaseStudy = {
   id: string
@@ -143,8 +175,11 @@ export type CaseStudy = {
   /** 'left': the HR-style plaque; 'centered': chapel plaque with inner border, flourish and wax seal.
    *  counter: a split-flap visitor counter beside the plaque (Flexible Benefits).
    *  'sketchbook': a spiral sketchbook spread, meta handwritten on the right page, `note` in red
-   *  under the summary (Hire Hub). */
-  plaque?: { style: 'left' | 'centered' | 'sketchbook'; seal?: string; note?: string; counter?: { label: string; value: number; digits: number; note?: string } }
+   *  under the summary (Hire Hub).
+   *  floorPlan: a floor plan of the stages beside the plaque; a pin marks the stage in view and
+   *  each room scrolls to its section (Clean near U). */
+  plaque?: { style: 'left' | 'centered' | 'sketchbook'; seal?: string; note?: string; counter?: { label: string; value: number; digits: number; note?: string }
+    floorPlan?: { title: string; note: string; rooms: { label: string; target: string }[] } }
   startNote?: string
   sections: Section[]
   /** door: 'folds' sways each curtain fold in turn on hover (Wedding annotation); note: the
@@ -460,9 +495,118 @@ const hire: CaseStudy = {
   ],
 }
 
+/* ── Clean near U (Figma 476:3012, "floor plan room") ── */
+const clean: CaseStudy = {
+  id: 'clean-near-u',
+  title: 'Clean near U',
+  summary: 'A clean food ordering app from a UX certification course. It helps busy people find, customise and order healthy meals nearby.',
+  // Figma year 2023 (the old page said 2025, the certificate is dated 2025); tools as in Figma
+  meta: { year: '2023', role: 'UX/UI Designer', tools: 'Figma, Prototyping', result: 'Design thinking, 5 stages', resultLabel: 'METHOD' },
+  plaque: {
+    style: 'left',
+    floorPlan: {
+      title: 'FLOOR PLAN',
+      note: 'you are here',
+      rooms: [
+        { label: 'Empathize', target: 'empathize' },
+        { label: 'Define', target: 'define' },
+        { label: 'Ideate', target: 'ideate' },
+        { label: 'Prototype', target: 'prototype' },
+        { label: 'Test', target: 'test' },
+      ],
+    },
+  },
+  door: { sway: 'whole' }, // wraps to the first open room; no hand note by the door
+  sections: [
+    {
+      kind: 'shelf',
+      label: 'App screens: discover, customise, order, track',
+      caption: 'Fig. 1   Discover, customise, order, track',
+      // UI screens from the old case study (Clean UI 4 to 7); 1, 3 and 4 are low resolution exports
+      phones: [
+        { tilt: -4, image: img(cleanDiscover, 'cleannearu/1.webp', 'Discover: daily calories and clean food nearby', 165, 351) },
+        { tilt: 2, image: img(cleanCustomise, 'cleannearu/2.webp', 'Customise: a restaurant menu', 306, 660) },
+        { tilt: -2, image: img(cleanOrder, 'cleannearu/3.webp', 'Order: the order summary', 221, 476) },
+        { tilt: 4, image: img(cleanTrack, 'cleannearu/4.webp', 'Track: the delivery on a map', 217, 475) },
+      ],
+    },
+    {
+      kind: 'tags',
+      title: 'Empathize',
+      stage: 'STAGE 1 OF 5',
+      intro: 'Desk research on how people try, and struggle, to live healthily.',
+      tags: ['Wants better eating habits', 'Curious about TDEE, BMR and BMI', 'Little time to exercise', 'Irregular water and sleep', 'Busy days make healthy choices hard'],
+    },
+    {
+      kind: 'badge',
+      title: 'Define',
+      stage: 'STAGE 2 OF 5',
+      intro: 'A clear persona kept every later decision focused on real problems.',
+      persona: {
+        kicker: 'PERSONA', name: 'Jane', age: '30 years old', role: 'Marketing Specialist',
+        desc: 'Health conscious but busy. Skips meals, relies on delivery apps, and struggles to stay on a diet or fitness plan.',
+        photo: slot('cleannearu/jane.webp', 'Portrait of Jane, the persona', 200, 240),
+      },
+      quote: ph('"I want to eat well, I just never have time to plan it."'),
+      quoteNote: 'quote is a placeholder',
+    },
+    {
+      kind: 'hmw',
+      title: 'How might we',
+      stage: 'STAGE 3 OF 5',
+      questions: [
+        ph('How might we make healthy food the easy choice?'),
+        ph('How might we help people understand their own numbers?'),
+        ph('How might we keep people motivated day to day?'),
+        ph('How might we save time when ordering?'),
+      ],
+      note: 'questions are placeholders',
+      caption: 'Ideate: each question became features, then the Impact Effort matrix decided what to build first. Feature pins are placeholders.',
+      quadrants: ['Quick wins', 'Big bets', 'Fill ins', 'Not now'],
+      axes: { y: 'IMPACT', x: 'EFFORT' },
+      // pin centres from the frame (% of the 460 x 460 plot inside the axes); names to come
+      pins: [
+        { id: 'A', name: ph('Feature A'), x: 16.3, y: 20.7 },
+        { id: 'B', name: ph('Feature B'), x: 33.7, y: 33.7 },
+        { id: 'C', name: ph('Feature C'), x: 68.5, y: 22.8 },
+        { id: 'D', name: ph('Feature D'), x: 22.8, y: 75 },
+        { id: 'E', name: ph('Feature E'), x: 79.3, y: 81.5 },
+        { id: 'F', name: ph('Feature F'), x: 40.2, y: 14.1 },
+      ],
+    },
+    {
+      kind: 'layers',
+      title: 'Prototype',
+      stage: 'STAGE 4 OF 5',
+      intro: 'IA flow, then mockup, wireframe and UI, each built on the one before.',
+      flow: img(cleanIaFlow, 'cleannearu/ia-flow.webp', 'Information architecture flow of the app', 1400, 987),
+      layers: [
+        { label: 'Mockup', image: img(cleanMockup, 'cleannearu/mockup.webp', 'Hand drawn mockups of the screens', 600, 794) },
+        { label: 'Wireframe', image: img(cleanWireframe, 'cleannearu/wireframe.webp', 'Wireframe of the home screen', 428, 1208) },
+        { label: 'UI design', image: img(cleanUi, 'cleannearu/ui-design.webp', 'UI design of the health goal screen', 428, 926) },
+      ],
+    },
+    {
+      kind: 'certificate',
+      title: 'Test',
+      stage: 'STAGE 5 OF 5',
+      intro: 'Final trigger questions at the end of each session caught what tasks alone could not.',
+      questions: [
+        ph('Anything you expected but did not find?'),
+        ph('How sure were you that your order went through?'),
+        ph('What would make you open this app again?'),
+      ],
+      note: 'questions are placeholders',
+      certificate: img(cleanCertificate, 'cleannearu/certificate.webp', 'Certificate of completion for the UX design course', 1200, 849),
+      caption: 'UX certification, the course this project came from.',
+    },
+  ],
+}
+
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   [hr.id]: hr,
   [wedding.id]: wedding,
   [flex.id]: flex,
   [hire.id]: hire,
+  [clean.id]: clean,
 }

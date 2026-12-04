@@ -2,7 +2,7 @@
  * Case study template (Figma "Case Study v2", one frame per project): the intro plaque, then
  * the page's own sections in data order (each kind is an exhibit), then the next-room door.
  * Section headers are numbered in the order they appear (from 02, as in Figma); the hero, the
- * triptych, the phone vitrine and the scrolling frame are unnumbered artworks.
+ * triptych, the phone vitrine, the scrolling frame and the phone shelf are unnumbered artworks.
  * Content: src/data/caseStudies.ts. Motion: src/components/case/motion.ts.
  *
  * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the older
@@ -48,6 +48,12 @@ const Brief = lazyTracked(() => import('../components/case/exhibits/Brief'))
 const Postcards = lazyTracked(() => import('../components/case/exhibits/Postcards'))
 const ResponsivePair = lazyTracked(() => import('../components/case/exhibits/ResponsivePair'))
 const Letter = lazyTracked(() => import('../components/case/exhibits/Letter'))
+const PhoneShelf = lazyTracked(() => import('../components/case/exhibits/PhoneShelf'))
+const FactTags = lazyTracked(() => import('../components/case/exhibits/FactTags'))
+const PersonaBadge = lazyTracked(() => import('../components/case/exhibits/PersonaBadge'))
+const HmwMatrix = lazyTracked(() => import('../components/case/exhibits/HmwMatrix'))
+const ExplodedLayers = lazyTracked(() => import('../components/case/exhibits/ExplodedLayers'))
+const TestCertificate = lazyTracked(() => import('../components/case/exhibits/TestCertificate'))
 
 /** Anchor id per section kind (ticket holes jump here). */
 const SECTION_ID: Record<Section['kind'], string> = {
@@ -56,6 +62,7 @@ const SECTION_ID: Record<Section['kind'], string> = {
   journey: 'journey', salon: 'ui-design', recognition: 'recognition',
   phoneVitrine: 'hero', indexCard: 'goal', archive: 'research', portraits: 'personas', sketch: 'prototype', gauges: 'usability',
   scrollFrame: 'hero', brief: 'overview', postcards: 'features', responsive: 'result', letter: 'learnings',
+  shelf: 'hero', tags: 'empathize', badge: 'define', hmw: 'ideate', layers: 'prototype', certificate: 'test',
 }
 
 export default function CaseStudyRoute() {
@@ -83,6 +90,7 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
     if (s.kind === 'triptych') return <Triptych key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     if (s.kind === 'phoneVitrine') return <PhoneVitrine key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     if (s.kind === 'scrollFrame') return <ScrollFrame key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
+    if (s.kind === 'shelf') return <PhoneShelf key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     const p = { no: nextNo(), sectionId, headingId: stop(sectionId, s.title) }
     switch (s.kind) {
       case 'problemGoals': return <ProblemGoals key={key} data={s} {...p} />
@@ -104,6 +112,11 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       case 'postcards': return <Postcards key={key} data={s} {...p} />
       case 'responsive': return <ResponsivePair key={key} data={s} {...p} />
       case 'letter': return <Letter key={key} data={s} {...p} />
+      case 'tags': return <FactTags key={key} data={s} {...p} />
+      case 'badge': return <PersonaBadge key={key} data={s} {...p} />
+      case 'hmw': return <HmwMatrix key={key} data={s} {...p} />
+      case 'layers': return <ExplodedLayers key={key} data={s} {...p} />
+      case 'certificate': return <TestCertificate key={key} data={s} {...p} />
     }
   }
 

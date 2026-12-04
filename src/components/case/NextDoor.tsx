@@ -22,6 +22,8 @@ export default function NextDoor({ currentId, door, headingId }: { currentId: st
   const next = nextId ? WORKS.find((w) => w.caseStudyId === nextId) : undefined
   if (!next || !nextId) return null
   const folds = door?.sway === 'folds'
+  // after the last open room the chain wraps to the first one (Clean near U annotation)
+  const wraps = WORKS.findIndex((w) => w.caseStudyId === nextId) < WORKS.findIndex((w) => w.caseStudyId === currentId)
   const note = door ? door.note : 'next room this way'
   return (
     <section className="cs-section cs-next" id="next" aria-labelledby={headingId} data-reveal="">
@@ -41,7 +43,7 @@ export default function NextDoor({ currentId, door, headingId }: { currentId: st
           <span className="cs-door-rule" aria-hidden="true" />
           <span className="cs-door-kicker">{t('NEXT ROOM')}&nbsp;&nbsp;{t('NO.')} {next.no}</span>
           <span className="cs-door-title">{t(next.title)}</span>
-          <span className="cs-door-hint">{t('Click the door, the curtain takes you there.')}</span>
+          <span className="cs-door-hint">{t(wraps ? 'Back to the first open room.' : 'Click the door, the curtain takes you there.')}</span>
         </span>
       </TransitionLink>
       {note && <HandNote className="cs-note--door" text={note} arrow={<ArrowToDoor className="cs-arrow cs-arrow--door" />} />}

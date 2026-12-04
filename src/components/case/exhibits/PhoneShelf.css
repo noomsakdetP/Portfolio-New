@@ -1,0 +1,57 @@
+/* Clean near U 2 hero: phones on a shelf. Timings: --cm-* / --cn-* from motion.ts.
+   Shelf wood is a primitive token (no semantic token yet), like gold. */
+.cs-shelf { padding: 110px 0 50px; }
+.cs-shelf-stage { position: relative; width: min(1160px, 100% - 48px); margin: 0 auto; }
+.cs-shelf-phones { display: flex; align-items: flex-end; justify-content: center; gap: 60px; margin: 0; padding: 0 0 0; list-style: none; }
+.cs-shelf-phones:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 6px; }
+.cs-shelf-item {
+  position: relative;
+  z-index: 1;
+  width: 236px;
+  margin-bottom: 8px;
+  opacity: 0;
+  translate: 0 calc(var(--cn-drop-from) * var(--cm-travel));
+  rotate: 0deg;
+  transition: opacity var(--cm-fast) linear calc(var(--cn-shelf-ms) + var(--i) * var(--cn-drop-stagger)),
+    translate var(--cn-drop-ms) var(--cm-bounce) calc(var(--cn-shelf-ms) + var(--i) * var(--cn-drop-stagger)),
+    rotate var(--cn-drop-ms) var(--cm-bounce) calc(var(--cn-shelf-ms) + var(--i) * var(--cn-drop-stagger));
+}
+.cs-shelf-item.is-wide { width: 252px; }
+.cs-shelf.is-in .cs-shelf-item { opacity: 1; translate: 0 0; rotate: var(--tilt); }
+@media (hover: hover) and (min-width: 900px) {
+  .cs-shelf.is-in .cs-shelf-item:hover { translate: 0 calc(-1 * var(--cn-phone-lift)); rotate: 0deg; transition: translate var(--cn-phone-hover-ms) var(--cm-out), rotate var(--cn-phone-hover-ms) var(--cm-out); }
+}
+.cs-shelf-phone { margin: 0; aspect-ratio: 236 / 477; padding: 9px; border-radius: 32px; background: var(--color-bg-inverse); box-shadow: 0 14px 24px color-mix(in srgb, var(--shadow) 26%, transparent); }
+.cs-shelf-item.is-wide .cs-shelf-phone { aspect-ratio: 252 / 484; padding: 10px; }
+.cs-shelf-screen { height: 100%; overflow: hidden; border-radius: 24px; background: var(--color-bg-card); }
+.cs-shelf-img { object-position: top; }
+.cs-shelf-board {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 22px;
+  border-top: 4px solid var(--gold);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--p-museum-burnt-umber) 85%, var(--p-museum-ochre));
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--shadow) 28%, transparent);
+  opacity: 0;
+  translate: calc(var(--cn-shelf-from) * var(--cm-travel)) 0;
+  transition: opacity var(--cn-shelf-ms) var(--cm-out), translate var(--cn-shelf-ms) var(--cm-out);
+}
+.cs-shelf.is-in .cs-shelf-board { opacity: 1; translate: 0 0; }
+.cs-caption.cs-shelf-caption { margin-top: 52px; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-shelf-item { translate: none; rotate: var(--tilt); transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-shelf-board { translate: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1199.98px) { .cs-shelf-phones { gap: 3%; } .cs-shelf-item, .cs-shelf-item.is-wide { width: 21%; } }
+@media (max-width: 899.98px) { /* swipe row on the shelf */
+  .cs-shelf { padding: 72px 0 40px; }
+  .cs-shelf-stage { width: 100%; }
+  .cs-shelf-phones { justify-content: flex-start; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 24px 22px; scroll-padding: 0 24px; scrollbar-width: thin; }
+  .cs-shelf-phones:focus-visible { outline-offset: -2px; }
+  .cs-shelf-item, .cs-shelf-item.is-wide { flex: none; width: min(200px, 56vw); scroll-snap-align: center; }
+  .cs-shelf-board { left: 12px; right: 12px; bottom: 6px; }
+  .cs-caption.cs-shelf-caption { margin-top: 28px; padding: 0 24px; }
+}

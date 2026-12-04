@@ -52,6 +52,7 @@
 /* ═══ shared type ═══ */
 .cs-head { margin-bottom: 0; }
 .cs-head-no { font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; color: var(--gold); }
+.cs-head-stage { margin-left: 2.2em; } /* Figma: '02   STAGE 1 OF 5' */
 .cs-head-title {
   position: relative;
   display: inline-block;
@@ -376,3 +377,19 @@
   .cs-flap-board { width: 100%; max-width: 280px; }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════════════
+   CLEAN NEAR U: the plaque beside the floor plan (FloorPlan.tsx, loaded with its own CSS).
+   ═══════════════════════════════════════════════════════════════════════════════════ */
+.cs-intro--plan { padding: 100px 0 60px; }
+.cs-intro--plan .cs-intro-row { gap: 60px; }
+.cs-plaque--compact.cs-plaque--plan { flex-basis: 560px; padding: 48px 40px 40px 48px; border-color: color-mix(in srgb, var(--gold) 30%, transparent); }
+.cs-plaque--plan .cs-plaque-title { font-style: italic; font-size: clamp(36px, 5.5vw, 64px); }
+.cs-plaque--plan .cs-plaque-summary { margin-top: 20px; }
+.cs-plaque--plan .cs-plaque-meta { grid-template-columns: repeat(2, minmax(0, 220px)); margin-top: 14px; padding-top: 21px; border-top-color: var(--p-yellow-500); }
+@media (max-width: 767.98px) {
+  .cs-intro--plan { padding: 80px 0 40px; }
+  .cs-plaque--compact.cs-plaque--plan { padding: 36px 24px 30px 30px; }
+}
+
+/* small grey line under placeholder content ('quote is a placeholder'), as in the Clean near U frame */
+.cs-ph-note { margin: 14px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 12px; line-height: 1.4; color: var(--color-text-muted); }

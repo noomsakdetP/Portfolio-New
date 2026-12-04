@@ -13,6 +13,8 @@ import { lazyTracked } from '../../transition/pageTransition'
 
 // the sketchbook spread (Hire Hub) loads on its own, with its styles; the curtain waits for it
 const SketchbookPlaque = lazyTracked(() => import('./SketchbookPlaque'))
+// the floor plan beside the plaque (Clean near U), same way
+const FloorPlan = lazyTracked(() => import('./FloorPlan'))
 
 /** Render a Text; placeholders keep the design text (data-placeholder), unconfirmed content gets data-tbc. */
 export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 'span' | 'p' | 'strong'; className?: string }) {
@@ -28,12 +30,15 @@ export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 's
  * plaque.counter (Flexible Benefits): a compact plaque (2 x 2 meta that fades in row by row)
  * with a split-flap visitor counter beside it, started once the page has `entered`.
  * plaque.style 'sketchbook' (Hire Hub): a spiral sketchbook spread (SketchbookPlaque.tsx).
+ * plaque.floorPlan (Clean near U): the same compact plaque with a floor plan of the stages
+ * beside it (FloorPlan.tsx).
  */
 export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; entered: boolean }) {
   const t = useT()
-  const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], ['RESULT', cs.meta.result]]
+  const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
   const centered = cs.plaque?.style === 'centered'
   const counter = cs.plaque?.counter
+  const plan = cs.plaque?.floorPlan
   if (cs.plaque?.style === 'sketchbook') {
     return (
       <section className="cs-intro cs-intro--sketchbook" aria-labelledby="cs-title">
@@ -43,7 +48,7 @@ export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; en
     )
   }
   const plaque = (
-      <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}${counter ? ' cs-plaque--compact' : ''}`}>
+      <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}${counter || plan ? ' cs-plaque--compact' : ''}${plan ? ' cs-plaque--plan' : ''}`}>
         {centered ? (
           <svg className="cs-plaque-border" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength={1} /></svg>
         ) : <span className="cs-plaque-rule" aria-hidden="true" />}
@@ -69,12 +74,17 @@ export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; en
       </div>
   )
   return (
-    <section className={`cs-intro${centered ? ' cs-intro--centered' : ''}${counter ? ' cs-intro--counter' : ''}`} aria-labelledby="cs-title">
+    <section className={`cs-intro${centered ? ' cs-intro--centered' : ''}${counter ? ' cs-intro--counter' : ''}${plan ? ' cs-intro--plan' : ''}`} aria-labelledby="cs-title">
       <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
       {counter ? (
         <div className="cs-intro-row">
           {plaque}
           <SplitFlap {...counter} start={entered} />
+        </div>
+      ) : plan ? (
+        <div className="cs-intro-row">
+          {plaque}
+          <Suspense fallback={null}><FloorPlan plan={plan} entered={entered} /></Suspense>
         </div>
       ) : plaque}
       {cs.startNote && (
@@ -84,12 +94,12 @@ export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; en
   )
 }
 
-/** Section header: number, plain title, hand-drawn underline (60% of the title width, as in Figma). */
-export function SectionHeader({ no, title, id }: { no: string; title: string; id: string }) {
+/** Section header: number (and an optional stage, 'STAGE 1 OF 5'), plain title, hand-drawn underline (60% of the title width, as in Figma). */
+export function SectionHeader({ no, title, id, stage }: { no: string; title: string; id: string; stage?: string }) {
   const t = useT()
   return (
     <header className="cs-head">
-      <p className="cs-head-no rv rv-num">{no}</p>
+      <p className="cs-head-no rv rv-num">{no}{stage && <span className="cs-head-stage">{t(stage)}</span>}</p>
       <h2 id={id} className="cs-head-title rv rv-title">
         {t(title)}
         <SectionUnderline className="cs-head-underline rv-underline" />
