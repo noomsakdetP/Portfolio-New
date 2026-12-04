@@ -48,7 +48,7 @@ export const CASE_MOTION = {
     triptych: { centerMs: 600, sideMs: 700, sideDelay: 200, rightExtra: 120, rotateFrom: 70, perspective: 1200, ropeMs: 800 },
     quote: { wordMs: 300, wordStagger: 40 },
     journey: { lineMs: 900, cardRise: 20, cardMs: 400, cardStagger: 80, hoverLift: 4, hoverMs: 200 },
-    palettes: { cardStagger: 100, chipMs: 300, chipStagger: 60, chosenLift: 12, liftMs: 400, rosetteFrom: -30, rosetteMs: 500 },
+    palettes: { cardStagger: 100, chipMs: 300, chipStagger: 60, chosenLift: 20, liftMs: 400, rosetteFrom: -30, rosetteMs: 500 },
     salon: { wireMs: 300, dropFrom: -24, swingFrom: 2, dropMs: 600, stagger: 120, hoverTilt: 1.5, hoverMs: 250 },
     award: { ms: 600, rotateFrom: -20, scaleFrom: 0.6, tailMs: 800, tailDeg: 4, textDelay: 200 },
   },

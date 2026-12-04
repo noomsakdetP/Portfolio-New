@@ -10,6 +10,24 @@ import { useT } from '../../i18n/lang'
 import type { ImageRef } from '../../data/caseStudies'
 import { ImageSlot } from './CaseKit'
 
+/** Parse rgb()/rgba()/color(srgb ...) into 0..255 channels + alpha. */
+function parseColor(c: string): [number, number, number, number] | null {
+  const n = c.match(/-?[\d.]+/g)?.map(Number)
+  if (!n || n.length < 3) return null
+  const srgb = c.startsWith('color(')
+  const [r, g, b] = srgb ? n.slice(0, 3).map((v) => v * 255) : n.slice(0, 3)
+  return [r, g, b, n[3] ?? 1]
+}
+
+/** The opaque colour a translucent `top` shows over `under` (falls back to `top`). */
+function renderedOver(top: string, under: string): string {
+  const a = parseColor(top), b = parseColor(under)
+  if (!a) return top
+  const base = b && b[3] > 0 ? b : [255, 255, 255, 1]
+  const mix = (i: number) => Math.round(a[i] * a[3] + base[i] * (1 - a[3]))
+  return `rgb(${mix(0)}, ${mix(1)}, ${mix(2)})`
+}
+
 export default function Lightbox({ images, index, onIndex, onClose, label }: {
   images: ImageRef[]; index: number; onIndex: (i: number) => void; onClose: () => void; label: string
 }) {
@@ -23,9 +41,20 @@ export default function Lightbox({ images, index, onIndex, onClose, label }: {
     const opener = document.activeElement as HTMLElement | null
     const html = document.documentElement
     const prevOverflow = html.style.overflow
+    const prevBg = html.style.background
     html.style.overflow = 'hidden'
+    // the scrollbar gutter (scrollbar-gutter: stable) sits outside the fixed backdrop:
+    // paint <html> with the backdrop's rendered colour so the strip matches
+    const backdrop = dialog.current?.parentElement
+    if (backdrop) {
+      // what the backdrop sits on: the case page's wall colour, else the canvas (html, then body)
+      const under = [document.querySelector('.cs-page'), html, document.body]
+        .map((el) => (el ? getComputedStyle(el).backgroundColor : ''))
+        .find((c) => (parseColor(c)?.[3] ?? 0) > 0) ?? 'rgb(255, 255, 255)'
+      html.style.background = renderedOver(getComputedStyle(backdrop).backgroundColor, under)
+    }
     closeBtn.current?.focus()
-    return () => { html.style.overflow = prevOverflow; opener?.focus() }
+    return () => { html.style.overflow = prevOverflow; html.style.background = prevBg; opener?.focus() }
   }, [])
 
   useEffect(() => {

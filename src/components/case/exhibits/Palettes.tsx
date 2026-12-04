@@ -1,7 +1,7 @@
 /**
  * Wedding 5 Design System (Figma 473:2883): three palette cards and a type specimen.
  * Cards fade up (100ms stagger); each card's colour chips fill left to right (scaleX 0 -> 1,
- * 300ms, 60ms stagger). The chosen card then lifts 12px (400ms out) and its rosette spins in
+ * 300ms, 60ms stagger). The chosen card then lifts 20px to rest above the others (400ms out) and its rosette spins in
  * (rotate -30deg -> 0 + scale 0 -> 1, 500ms bounce). The "Aa" specimen fades in last.
  * Chip colours are page-local (allowed by the brief) and still placeholders in the data.
  */

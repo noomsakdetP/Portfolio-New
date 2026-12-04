@@ -3,7 +3,8 @@
  * own picture wire. The wires draw first (300ms), then each screen drops from y -24 to 0 on its
  * wire with a small swing (rotate 2deg -> 0, 600ms bounce), 120ms stagger.
  * Hover (desktop): tilt 1.5deg + lift, 250ms. Click: lightbox carousel through every screen.
- * Mobile: the screens stack in one column, no wires.
+ * Mobile: the screens stack in one column, no wires; small screens (under a third of the
+ * stage width) pair up two to a row.
  */
 import { useState, type CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
@@ -27,7 +28,7 @@ export default function SalonHang({ data, no, headingId, sectionId }: { data: Sa
         <p className="cs-lede cs-salon-intro rv rv-body">{t(data.intro)}</p>
         <ul className="cs-salon-stage" style={{ aspectRatio: `${W} / ${H}` }}>
           {data.screens.map((s, i) => (
-            <li key={i} className="cs-salon-item"
+            <li key={i} className={`cs-salon-item${s.w * 3 < W ? ' is-small' : ''}`}
               style={{
                 left: pct(s.x, W), top: pct(s.y - WIRE_H, H), width: pct(s.w, W), height: pct(s.h + WIRE_H, H),
                 '--wire-h': pct(WIRE_H, s.h + WIRE_H), '--drop-at': `${m.wireMs + i * m.stagger}ms`,
