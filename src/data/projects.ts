@@ -25,7 +25,7 @@ export const WORKS: Work[] = [
   { no: '01', title: 'Grant Management System', year: '2026', role: 'Design Technologist', tools: 'Figma, Angular, PrimeNG', caseStudyId: null, image: null },
   { no: '02', title: 'Student Activity System', year: '2026', role: 'Full-Stack Designer', tools: 'Figma, React', caseStudyId: null, image: null },
   { no: '03', title: 'HR System', year: '2025 to present', role: 'Junior UX/UI Designer', tools: 'Figma, Angular, PrimeNG', caseStudyId: 'hr-system', image: imgHrSystem },
-  { no: '04', title: 'IMPACT Wedding', year: '2024', role: 'UX/UI Intern', tools: 'Figma', caseStudyId: 'impact-wedding', image: imgImpactWedding },
+  { no: '04', title: 'IMPACT Wedding', year: '2024', role: 'Freelance during internship', tools: 'Figma', caseStudyId: 'impact-wedding', image: imgImpactWedding },
   { no: '05', title: 'Flexible Benefits Awareness', year: '2024', role: 'UX/UI Design Intern', tools: 'Figma, Usability testing', caseStudyId: 'flexible-benefits', image: imgFlexibleBenefits },
   { no: '06', title: 'IMPACT Hire Hub', year: '2024', role: 'UX/UI Design Intern', tools: 'Figma, Usability testing', caseStudyId: 'impact-hire-hub', image: imgImpactHireHub },
   { no: '07', title: 'Clean near U', year: '2023', role: 'UX/UI Designer', tools: 'Figma, Prototyping', caseStudyId: 'clean-near-u', image: imgCleanNearU },

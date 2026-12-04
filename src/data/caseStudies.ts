@@ -182,9 +182,9 @@ const hr: CaseStudy = {
 const wedding: CaseStudy = {
   id: 'impact-wedding',
   title: 'IMPACT Wedding',
-  // Figma says freelance; the gallery label says UX/UI Intern (the frame annotation asks to confirm)
-  summary: tbc('A freelance project that helps couples choose wedding decorations and tell the organizer team exactly what they want.'),
-  meta: { year: '2024', role: tbc('UX/UI Designer'), tools: 'Figma', result: 'Popular Vote, R2i' },
+  // confirmed by the owner: a freelance project done during the internship
+  summary: 'A freelance project I took on during my internship. It helps couples choose wedding decorations and tell the organizer team exactly what they want.',
+  meta: { year: '2024', role: 'Freelance, during internship', tools: 'Figma', result: 'Popular Vote, R2i' },
   plaque: { style: 'centered', seal: 'W' },
   door: { sway: 'folds' }, // no hand note by the door in this frame
   sections: [
