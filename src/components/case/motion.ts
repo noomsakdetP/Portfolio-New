@@ -52,6 +52,18 @@ export const CASE_MOTION = {
     salon: { wireMs: 300, dropFrom: -24, swingFrom: 2, dropMs: 600, stagger: 120, hoverTilt: 1.5, hoverMs: 250 },
     award: { ms: 600, rotateFrom: -20, scaleFrom: 0.6, tailMs: 800, tailDeg: 4, textDelay: 200 },
   },
+
+  /** Flexible Benefits Awareness (Figma 474:2926) */
+  flex: {
+    meta: { stagger: 60 },                                   // plaque meta rows fade in after the description
+    counter: { stepMs: 60, startAfterPlaque: 300 },          // split flap: 60ms per flip, starts 300ms after the plaque
+    vitrine: { riseFrom: 40, riseMs: 500, stagger: 100, glintMs: 900, scrollMs: 8000, scrollPauseMs: 1000, scrollTo: -60 },
+    card: { fromX: -40, fromRotate: -3, restRotate: 0.8, ms: 500, writeMs: 900 },
+    drawer: { slideFrom: 40, slideMs: 500, cardFrom: 80, cardMs: 400, cardStagger: 120, hoverRise: 40, hoverMs: 250, dim: 0.8 },
+    portraits: { scaleFrom: 0.9, ms: 500, stagger: 120, plateRise: 10, flipMs: 600 },
+    sketch: { dropFrom: -20, rotateFrom: -6, restRotate: -3, dropMs: 500, arrowMs: 600, phoneFrom: 40, phoneMs: 500 },
+    gauges: { ms: 1200, overshootDeg: 4, stagger: 150 },
+  },
 } as const
 
 /** CSS custom properties for the page root. */
@@ -135,6 +147,41 @@ export function caseMotionVars(): CSSProperties {
     '--wd-tail-ms': `${m.wedding.award.tailMs}ms`,
     '--wd-tail-deg': `${m.wedding.award.tailDeg}deg`,
     '--wd-award-text-delay': `${m.wedding.award.textDelay}ms`,
+    // flexible benefits
+    '--fx-meta-stagger': `${m.flex.meta.stagger}ms`,
+    '--fx-rise-from': `${m.flex.vitrine.riseFrom}px`,
+    '--fx-rise-ms': `${m.flex.vitrine.riseMs}ms`,
+    '--fx-rise-stagger': `${m.flex.vitrine.stagger}ms`,
+    '--fx-glint-ms': `${m.flex.vitrine.glintMs}ms`,
+    '--fx-scroll-ms': `${m.flex.vitrine.scrollMs + m.flex.vitrine.scrollPauseMs}ms`,
+    '--fx-scroll-end': `${(m.flex.vitrine.scrollMs / (m.flex.vitrine.scrollMs + m.flex.vitrine.scrollPauseMs)) * 100}%`,
+    '--fx-scroll-to': `${m.flex.vitrine.scrollTo}%`,
+    '--fx-card-x': `${m.flex.card.fromX}px`,
+    '--fx-card-from': `${m.flex.card.fromRotate}deg`,
+    '--fx-card-rest': `${m.flex.card.restRotate}deg`,
+    '--fx-card-ms': `${m.flex.card.ms}ms`,
+    '--fx-write-ms': `${m.flex.card.writeMs}ms`,
+    '--fx-drawer-from': `${m.flex.drawer.slideFrom}px`,
+    '--fx-drawer-ms': `${m.flex.drawer.slideMs}ms`,
+    '--fx-dcard-from': `${m.flex.drawer.cardFrom}px`,
+    '--fx-dcard-ms': `${m.flex.drawer.cardMs}ms`,
+    '--fx-dcard-stagger': `${m.flex.drawer.cardStagger}ms`,
+    '--fx-dcard-rise': `${m.flex.drawer.hoverRise}px`,
+    '--fx-dcard-hover-ms': `${m.flex.drawer.hoverMs}ms`,
+    '--fx-dcard-dim': String(m.flex.drawer.dim),
+    '--fx-oval-from': String(m.flex.portraits.scaleFrom),
+    '--fx-oval-ms': `${m.flex.portraits.ms}ms`,
+    '--fx-oval-stagger': `${m.flex.portraits.stagger}ms`,
+    '--fx-plate-rise': `${m.flex.portraits.plateRise}px`,
+    '--fx-flip-ms': `${m.flex.portraits.flipMs}ms`,
+    '--fx-paper-from': `${m.flex.sketch.dropFrom}px`,
+    '--fx-paper-rot-from': `${m.flex.sketch.rotateFrom}deg`,
+    '--fx-paper-rot': `${m.flex.sketch.restRotate}deg`,
+    '--fx-paper-ms': `${m.flex.sketch.dropMs}ms`,
+    '--fx-arrow-ms': `${m.flex.sketch.arrowMs}ms`,
+    '--fx-phone-from': `${m.flex.sketch.phoneFrom}px`,
+    '--fx-phone-ms': `${m.flex.sketch.phoneMs}ms`,
+    '--fx-gauge-ms': `${m.flex.gauges.ms}ms`,
   } as CSSProperties
 }
 

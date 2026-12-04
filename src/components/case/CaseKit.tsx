@@ -3,11 +3,12 @@
  * intro plaque, section header, gold frame, image slot, hand note.
  * Reveal classes (.rv-*) animate once their [data-reveal] ancestor gets .is-in (case.css).
  */
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { useT } from '../../i18n/lang'
 import TransitionLink from '../../transition/TransitionLink'
 import { isPh, isTbc, textOf, type CaseStudy, type ImageRef, type Text } from '../../data/caseStudies'
 import { ArrowToPlaque, SectionUnderline } from './CaseArt'
+import SplitFlap from './SplitFlap'
 
 /** Render a Text; placeholders keep the design text (data-placeholder), unconfirmed content gets data-tbc. */
 export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 'span' | 'p' | 'strong'; className?: string }) {
@@ -20,15 +21,16 @@ export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 's
  * 1 Intro: back link, plaque (title, summary, Year / Role / Tools / Result), "start here" note.
  * plaque.style 'centered' (Wedding chapel plaque): centred text, an inner border that draws
  * around, a flourish that draws left to right and a wax seal that drops on last.
+ * plaque.counter (Flexible Benefits): a compact plaque (2 x 2 meta that fades in row by row)
+ * with a split-flap visitor counter beside it, started once the page has `entered`.
  */
-export function IntroPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
+export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; entered: boolean }) {
   const t = useT()
   const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], ['RESULT', cs.meta.result]]
   const centered = cs.plaque?.style === 'centered'
-  return (
-    <section className={`cs-intro${centered ? ' cs-intro--centered' : ''}`} aria-labelledby="cs-title">
-      <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
-      <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}`}>
+  const counter = cs.plaque?.counter
+  const plaque = (
+      <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}${counter ? ' cs-plaque--compact' : ''}`}>
         {centered ? (
           <svg className="cs-plaque-border" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength={1} /></svg>
         ) : <span className="cs-plaque-rule" aria-hidden="true" />}
@@ -41,8 +43,8 @@ export function IntroPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
           </svg>
         )}
         <dl className="cs-plaque-meta">
-          {meta.map(([label, value]) => (
-            <div key={label} className="cs-plaque-meta-item">
+          {meta.map(([label, value], i) => (
+            <div key={label} className="cs-plaque-meta-item" style={{ '--i': i >> 1 } as CSSProperties}>
               <dt>{t(label)}</dt>
               <dd><T value={value} /></dd>
             </div>
@@ -52,6 +54,16 @@ export function IntroPlaque({ cs, no }: { cs: CaseStudy; no: string }) {
           <span className="cs-seal" aria-hidden="true"><span className="cs-seal-ring" />{cs.plaque.seal}</span>
         )}
       </div>
+  )
+  return (
+    <section className={`cs-intro${centered ? ' cs-intro--centered' : ''}${counter ? ' cs-intro--counter' : ''}`} aria-labelledby="cs-title">
+      <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
+      {counter ? (
+        <div className="cs-intro-row">
+          {plaque}
+          <SplitFlap {...counter} start={entered} />
+        </div>
+      ) : plaque}
       {cs.startNote && (
         <HandNote className="cs-note--start" text={cs.startNote} arrow={<ArrowToPlaque className="cs-arrow cs-arrow--plaque" />} immediate />
       )}

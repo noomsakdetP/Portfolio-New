@@ -1,8 +1,8 @@
 /**
  * Case study template (Figma "Case Study v2", one frame per project): the intro plaque, then
  * the page's own sections in data order (each kind is an exhibit), then the next-room door.
- * Section headers are numbered in the order they appear (from 02, as in Figma); the hero and
- * the triptych are unnumbered artworks.
+ * Section headers are numbered in the order they appear (from 02, as in Figma); the hero, the
+ * triptych and the phone vitrine are unnumbered artworks.
  * Content: src/data/caseStudies.ts. Motion: src/components/case/motion.ts.
  *
  * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the older
@@ -37,12 +37,19 @@ const Filmstrip = lazyTracked(() => import('../components/case/exhibits/Filmstri
 const Palettes = lazyTracked(() => import('../components/case/exhibits/Palettes'))
 const SalonHang = lazyTracked(() => import('../components/case/exhibits/SalonHang'))
 const AwardRosette = lazyTracked(() => import('../components/case/exhibits/AwardRosette'))
+const PhoneVitrine = lazyTracked(() => import('../components/case/exhibits/PhoneVitrine'))
+const IndexCard = lazyTracked(() => import('../components/case/exhibits/IndexCard'))
+const ArchiveDrawer = lazyTracked(() => import('../components/case/exhibits/ArchiveDrawer'))
+const Portraits = lazyTracked(() => import('../components/case/exhibits/Portraits'))
+const SketchToPrototype = lazyTracked(() => import('../components/case/exhibits/SketchToPrototype'))
+const Gauges = lazyTracked(() => import('../components/case/exhibits/Gauges'))
 
 /** Anchor id per section kind (ticket holes jump here). */
 const SECTION_ID: Record<Section['kind'], string> = {
   hero: 'hero', triptych: 'hero', problemGoals: 'problem', process: 'process', beforeAfter: 'before-after',
   vitrines: 'design-system', palettes: 'design-system', results: 'results', overview: 'overview',
   journey: 'journey', salon: 'ui-design', recognition: 'recognition',
+  phoneVitrine: 'hero', indexCard: 'goal', archive: 'research', portraits: 'personas', sketch: 'prototype', gauges: 'usability',
 }
 
 export default function CaseStudyRoute() {
@@ -68,6 +75,7 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
     const key = `${s.kind}-${i}`
     if (s.kind === 'hero') return <HeroArtwork key={key} hero={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     if (s.kind === 'triptych') return <Triptych key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
+    if (s.kind === 'phoneVitrine') return <PhoneVitrine key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     const p = { no: nextNo(), sectionId, headingId: stop(sectionId, s.title) }
     switch (s.kind) {
       case 'problemGoals': return <ProblemGoals key={key} data={s} {...p} />
@@ -80,6 +88,11 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       case 'palettes': return <Palettes key={key} data={s} {...p} />
       case 'salon': return <SalonHang key={key} data={s} {...p} />
       case 'recognition': return <AwardRosette key={key} data={s} {...p} />
+      case 'indexCard': return <IndexCard key={key} data={s} {...p} />
+      case 'archive': return <ArchiveDrawer key={key} data={s} {...p} />
+      case 'portraits': return <Portraits key={key} data={s} {...p} />
+      case 'sketch': return <SketchToPrototype key={key} data={s} {...p} />
+      case 'gauges': return <Gauges key={key} data={s} {...p} />
     }
   }
 
@@ -87,7 +100,7 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
     <div ref={root} className={`cs-page cs-page--${cs.id}${entered ? ' is-entered' : ''}`} style={caseMotionVars()}>
       <SiteNav />
       <main>
-        <IntroPlaque cs={cs} no={no} />
+        <IntroPlaque cs={cs} no={no} entered={entered} />
         <Suspense fallback={null}>
           {cs.sections.map(render)}
         </Suspense>

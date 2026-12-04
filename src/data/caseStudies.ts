@@ -24,6 +24,15 @@ import weddingPdf from '../assets/UI-wedding6.webp'
 import weddingPreview from '../assets/UI-wedding7.webp'
 import weddingWfPdf from '../assets/wireframe-wedding1.webp'
 import weddingWfMain from '../assets/wireframe-wedding3.webp'
+import flexOnboarding from '../assets/UI Design6.webp'
+import flexBrowse from '../assets/UI Design5.webp'
+import flexClaim from '../assets/UI Design2.webp'
+import flexHome from '../assets/UI Design4.webp'
+import flexIaFlow from '../assets/cases/flex/ia-flow.webp'
+import flexSketch from '../assets/cases/flex/sketch.webp'
+import flexPersona1 from '../assets/cases/flex/persona-1.webp'
+import flexPersona2 from '../assets/cases/flex/persona-2.webp'
+import flexPersona3 from '../assets/cases/flex/persona-3.webp'
 
 /** A placeholder from the design, kept as-is until the real content exists. */
 export type Ph = { ph: string }
@@ -71,16 +80,41 @@ export type PalettesSection = {
 export type SalonSection = { kind: 'salon'; title: string; intro: string; stage: { w: number; h: number }; screens: { image: ImageRef; x: number; y: number; w: number; h: number }[] }
 export type RecognitionSection = { kind: 'recognition'; title: string; award: { kicker: string; title: string; sub: string }; heading: string; body: string }
 
+/** Phones in one vitrine (Flexible Benefits hero). `featured`: the middle, highest phone; its
+ *  screen auto scrolls when `scroll` is set (a long screenshot). */
+export type PhoneVitrineSection = { kind: 'phoneVitrine'; label: string; featured: number; phones: { label: string; image: ImageRef; scroll?: boolean }[] }
+/** A single handwritten goal on a ruled index card. */
+export type IndexCardSection = { kind: 'indexCard'; title: string; kicker: string; text: string }
+/** Research as index cards in an archive drawer, with an optional image beside it. */
+export type ArchiveSection = { kind: 'archive'; title: string; intro: string; cards: { title: string; text: string }[]; aside?: { image: ImageRef; caption: string } }
+/** Oval persona portraits; each flips to a back with labelled notes (goals, pains, habits). */
+export type PortraitsSection = {
+  kind: 'portraits'; title: string; intro: string
+  people: { name: Text; desc: Text; image: ImageRef; back: { label: string; text: Text }[] }[]
+}
+/** Paper sketch, an arrow, then the prototype phone (poster image, optional screen recording). */
+export type SketchSection = {
+  kind: 'sketch'; title: string; sketch: ImageRef; phone: ImageRef; video?: string; caption: string
+  link: { label: string; href: string | null } // href null: link still to come (shown as a placeholder)
+}
+/** Gauge dials. `fraction` (0..1) is how far the arc and needle go; `count` animates the number. */
+export type GaugesSection = {
+  kind: 'gauges'; title: string; intro: string; note?: string
+  gauges: { label: string; value: Text; count?: number; suffix?: string; fraction: number }[]
+}
+
 export type Section = HeroSection | TriptychSection | ProblemGoalsSection | ProcessSection | BeforeAfterSection
   | VitrinesSection | ResultsSection | OverviewSection | JourneySection | PalettesSection | SalonSection | RecognitionSection
+  | PhoneVitrineSection | IndexCardSection | ArchiveSection | PortraitsSection | SketchSection | GaugesSection
 
 export type CaseStudy = {
   id: string
   title: string
   summary: Text
   meta: { year: string; role: Text; tools: string; result: Text }
-  /** 'left': the HR-style plaque; 'centered': chapel plaque with inner border, flourish and wax seal */
-  plaque?: { style: 'left' | 'centered'; seal?: string }
+  /** 'left': the HR-style plaque; 'centered': chapel plaque with inner border, flourish and wax seal.
+   *  counter: a split-flap visitor counter beside the plaque (Flexible Benefits). */
+  plaque?: { style: 'left' | 'centered'; seal?: string; counter?: { label: string; value: number; digits: number; note?: string } }
   startNote?: string
   sections: Section[]
   /** door: 'folds' sways each curtain fold in turn on hover (Wedding annotation); note: the
@@ -249,7 +283,87 @@ const wedding: CaseStudy = {
   ],
 }
 
+/* ── Flexible Benefits Awareness (Figma 474:2926, "research room") ── */
+const backTbd = (who: string) => [
+  { label: 'Goals', text: ph(`${who}: goals to come.`) },
+  { label: 'Pains', text: ph(`${who}: pains to come.`) },
+  { label: 'Habits', text: ph(`${who}: habits to come.`) },
+]
+const flex: CaseStudy = {
+  id: 'flexible-benefits',
+  title: 'Flexible Benefits Awareness',
+  summary: 'A mobile app that helps employees understand their flexible benefits and actually use them. I led research, ideation and design.',
+  meta: { year: '2024', role: 'UX/UI Design Intern', tools: 'Figma, Usability testing', result: 'Tested with 17 people' },
+  plaque: { style: 'left', counter: { label: 'PARTICIPANTS TESTED', value: 17, digits: 3, note: 'real people, real tasks, real numbers' } },
+  door: { sway: 'whole' }, // no hand note by the door in this frame
+  sections: [
+    {
+      kind: 'phoneVitrine',
+      label: 'App screens: onboarding, browsing benefits and claiming one',
+      featured: 1,
+      phones: [
+        { label: 'Onboarding', image: img(flexOnboarding, 'flex/1.webp', 'Onboarding: pick the topics you care about', 390, 844) },
+        { label: 'Browse benefits', scroll: true, image: img(flexBrowse, 'flex/2.webp', 'Browse benefits: the full list of coupons and benefits', 390, 1722) },
+        { label: 'Claim a benefit', image: img(flexClaim, 'flex/3.webp', 'Claim a benefit: the coupon with its barcode', 390, 1196) },
+      ],
+    },
+    {
+      kind: 'indexCard',
+      title: 'Goal',
+      kicker: 'GOAL',
+      text: 'Validate the usability and effectiveness of the design with key UX metrics, so employees understand their benefits and how to use them.',
+    },
+    {
+      kind: 'archive',
+      title: 'Research',
+      intro: 'Personas were built from internal data. Three cuts of the data shaped everything after.',
+      cards: [
+        { title: 'By gender', text: 'Split the data to see how needs differ.' },
+        { title: 'By generation', text: 'Gen Z, Millennials and Gen X use benefits differently.' },
+        { title: 'Top 5 activities', text: 'The five most joined activities from last year.' },
+      ],
+      aside: { image: img(flexIaFlow, 'flex/ia-flow.webp', 'Information architecture flow', 1200, 1345), caption: 'Information architecture flow' },
+    },
+    {
+      kind: 'portraits',
+      title: 'Personas',
+      intro: 'Three people at different life stages, each with different reasons to care about benefits.',
+      people: [
+        // portraits cropped from the old persona cards (Persona 1 to 3.png), low resolution
+        { name: 'Recent Graduate', desc: 'Early career, wants to grow. Tech savvy, explores new features, values learning, wellness and networking.',
+          image: img(flexPersona1, 'flex/persona-1.webp', 'Portrait of the recent graduate persona', 195, 170), back: backTbd('Recent Graduate') },
+        { name: ph('Persona 02'), desc: ph('Short description of the second persona goes here.'),
+          image: img(flexPersona2, 'flex/persona-2.webp', 'Portrait of the second persona', 194, 171), back: backTbd('Persona 02') },
+        { name: ph('Persona 03'), desc: ph('Short description of the third persona goes here.'),
+          image: img(flexPersona3, 'flex/persona-3.webp', 'Portrait of the third persona', 196, 171), back: backTbd('Persona 03') },
+      ],
+    },
+    {
+      kind: 'sketch',
+      title: 'From sketch to prototype',
+      sketch: img(flexSketch, 'flex/sketch.webp', 'Hand sketches of the mobile screens', 752, 625),
+      // poster until the screen recording exists (flex/prototype.mp4)
+      phone: img(flexHome, 'flex/prototype.webp', 'Prototype home screen with points and benefits', 391, 843),
+      caption: 'Sketches first, for clarity on a small screen. Then a clean UI in the company style, with claiming and onboarding simplified.',
+      link: { label: 'Open Figma prototype', href: null },
+    },
+    {
+      kind: 'gauges',
+      title: 'Usability testing',
+      intro: '17 participants completed real tasks before the design moved forward.',
+      note: 'values are placeholders, fill from the test report',
+      // fraction 0.84: the arc drawn in the Figma frame (placeholder until the real values are in)
+      gauges: [
+        { label: 'Task success', value: ph('XX%'), fraction: 0.84 },
+        { label: 'SUS score', value: ph('XX'), fraction: 0.84 },
+        { label: 'Avg. time on task', value: ph('XXs'), fraction: 0.84 },
+      ],
+    },
+  ],
+}
+
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   [hr.id]: hr,
   [wedding.id]: wedding,
+  [flex.id]: flex,
 }
