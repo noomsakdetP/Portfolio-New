@@ -2,7 +2,7 @@
  * Case study template (Figma "Case Study v2", one frame per project): the intro plaque, then
  * the page's own sections in data order (each kind is an exhibit), then the next-room door.
  * Section headers are numbered in the order they appear (from 02, as in Figma); the hero, the
- * triptych and the phone vitrine are unnumbered artworks.
+ * triptych, the phone vitrine and the scrolling frame are unnumbered artworks.
  * Content: src/data/caseStudies.ts. Motion: src/components/case/motion.ts.
  *
  * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the older
@@ -43,6 +43,11 @@ const ArchiveDrawer = lazyTracked(() => import('../components/case/exhibits/Arch
 const Portraits = lazyTracked(() => import('../components/case/exhibits/Portraits'))
 const SketchToPrototype = lazyTracked(() => import('../components/case/exhibits/SketchToPrototype'))
 const Gauges = lazyTracked(() => import('../components/case/exhibits/Gauges'))
+const ScrollFrame = lazyTracked(() => import('../components/case/exhibits/ScrollFrame'))
+const Brief = lazyTracked(() => import('../components/case/exhibits/Brief'))
+const Postcards = lazyTracked(() => import('../components/case/exhibits/Postcards'))
+const ResponsivePair = lazyTracked(() => import('../components/case/exhibits/ResponsivePair'))
+const Letter = lazyTracked(() => import('../components/case/exhibits/Letter'))
 
 /** Anchor id per section kind (ticket holes jump here). */
 const SECTION_ID: Record<Section['kind'], string> = {
@@ -50,6 +55,7 @@ const SECTION_ID: Record<Section['kind'], string> = {
   vitrines: 'design-system', palettes: 'design-system', results: 'results', overview: 'overview',
   journey: 'journey', salon: 'ui-design', recognition: 'recognition',
   phoneVitrine: 'hero', indexCard: 'goal', archive: 'research', portraits: 'personas', sketch: 'prototype', gauges: 'usability',
+  scrollFrame: 'hero', brief: 'overview', postcards: 'features', responsive: 'result', letter: 'learnings',
 }
 
 export default function CaseStudyRoute() {
@@ -76,6 +82,7 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
     if (s.kind === 'hero') return <HeroArtwork key={key} hero={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     if (s.kind === 'triptych') return <Triptych key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     if (s.kind === 'phoneVitrine') return <PhoneVitrine key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
+    if (s.kind === 'scrollFrame') return <ScrollFrame key={key} data={s} sectionId={sectionId} headingId={stop(sectionId, 'Artwork')} />
     const p = { no: nextNo(), sectionId, headingId: stop(sectionId, s.title) }
     switch (s.kind) {
       case 'problemGoals': return <ProblemGoals key={key} data={s} {...p} />
@@ -93,6 +100,10 @@ function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       case 'portraits': return <Portraits key={key} data={s} {...p} />
       case 'sketch': return <SketchToPrototype key={key} data={s} {...p} />
       case 'gauges': return <Gauges key={key} data={s} {...p} />
+      case 'brief': return <Brief key={key} data={s} {...p} />
+      case 'postcards': return <Postcards key={key} data={s} {...p} />
+      case 'responsive': return <ResponsivePair key={key} data={s} {...p} />
+      case 'letter': return <Letter key={key} data={s} {...p} />
     }
   }
 

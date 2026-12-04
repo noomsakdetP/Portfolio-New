@@ -33,6 +33,12 @@ import flexSketch from '../assets/cases/flex/sketch.webp'
 import flexPersona1 from '../assets/cases/flex/persona-1.webp'
 import flexPersona2 from '../assets/cases/flex/persona-2.webp'
 import flexPersona3 from '../assets/cases/flex/persona-3.webp'
+import hireLanding from '../assets/cases/hirehub/landing-full.webp'
+import hireDesktop from '../assets/cases/hirehub/desktop.webp'
+import hireFeature1 from '../assets/cases/hirehub/feature-1.webp'
+import hireFeature2 from '../assets/cases/hirehub/feature-2.webp'
+import hireFeature3 from '../assets/cases/hirehub/feature-3.webp'
+import hireFeature4 from '../assets/cases/hirehub/feature-4.webp'
 
 /** A placeholder from the design, kept as-is until the real content exists. */
 export type Ph = { ph: string }
@@ -104,18 +110,38 @@ export type SketchSection = {
 export type Gauge = { label: string; value: Text; count?: number; decimals?: number; time?: boolean; suffix?: string; fraction?: number }
 export type GaugesSection = { kind: 'gauges'; title: string; intro: string; note?: string; gauges: Gauge[] }
 
+/** A long screenshot in a gold frame that pans on hover, with handwritten callouts around it.
+ *  Callout geometry is in frame pixels (Figma frame 452 x 872): the note box, and its line
+ *  (an SVG box plus a path drawn from the note towards the frame). */
+export type ScrollFrameSection = {
+  kind: 'scrollFrame'; image: ImageRef; caption: string; label: string
+  callouts: { text: string; x: number; y: number; w: number; line: { x: number; y: number; w: number; h: number; d: string } }[]
+}
+/** Overview paragraph with a sticky note for the brief. */
+export type BriefSection = { kind: 'brief'; title: string; body: string; note: { kicker: string; text: string } }
+/** Postcards pinned to the wall: a feature screen, a numbered stamp, the feature name. */
+export type PostcardsSection = { kind: 'postcards'; title: string; note?: string; cards: { title: Text; image: ImageRef }[] }
+/** A desktop screen on a stand with a phone beside it. */
+export type ResponsiveSection = { kind: 'responsive'; title: string; desktop: ImageRef; mobile: ImageRef; caption: string }
+/** A handwritten letter on ruled paper, signed. */
+export type LetterSection = { kind: 'letter'; title: string; heading: string; paragraphs: string[]; signature: string }
+
 export type Section = HeroSection | TriptychSection | ProblemGoalsSection | ProcessSection | BeforeAfterSection
   | VitrinesSection | ResultsSection | OverviewSection | JourneySection | PalettesSection | SalonSection | RecognitionSection
   | PhoneVitrineSection | IndexCardSection | ArchiveSection | PortraitsSection | SketchSection | GaugesSection
+  | ScrollFrameSection | BriefSection | PostcardsSection | ResponsiveSection | LetterSection
 
 export type CaseStudy = {
   id: string
   title: string
   summary: Text
-  meta: { year: string; role: Text; tools: string; result: Text }
+  /** resultLabel: the 4th meta label (default RESULT; Hire Hub: FOCUS) */
+  meta: { year: string; role: Text; tools: string; result: Text; resultLabel?: string }
   /** 'left': the HR-style plaque; 'centered': chapel plaque with inner border, flourish and wax seal.
-   *  counter: a split-flap visitor counter beside the plaque (Flexible Benefits). */
-  plaque?: { style: 'left' | 'centered'; seal?: string; counter?: { label: string; value: number; digits: number; note?: string } }
+   *  counter: a split-flap visitor counter beside the plaque (Flexible Benefits).
+   *  'sketchbook': a spiral sketchbook spread, meta handwritten on the right page, `note` in red
+   *  under the summary (Hire Hub). */
+  plaque?: { style: 'left' | 'centered' | 'sketchbook'; seal?: string; note?: string; counter?: { label: string; value: number; digits: number; note?: string } }
   startNote?: string
   sections: Section[]
   /** door: 'folds' sways each curtain fold in turn on hover (Wedding annotation); note: the
@@ -364,8 +390,69 @@ const flex: CaseStudy = {
   ],
 }
 
+/* ── IMPACT Hire Hub (Figma 475:2969, "sketchbook room") ── */
+const hire: CaseStudy = {
+  id: 'impact-hire-hub',
+  title: 'IMPACT Hire Hub',
+  summary: 'A recruitment landing page for IMPACT Exhibition Management. One place for job seekers to find roles and apply.',
+  // Figma: tools include usability testing (the old page said no testing was done; Figma wins)
+  meta: { year: '2024', role: 'UX/UI Design Intern, in a team', tools: 'Figma, Usability testing', result: 'User flows, responsive layout', resultLabel: 'FOCUS' },
+  plaque: { style: 'sketchbook', note: 'my very first real UX/UI project!' },
+  door: { sway: 'whole' }, // no hand note by the door in this frame
+  sections: [
+    {
+      kind: 'scrollFrame',
+      label: 'The IMPACT Hire Hub landing page',
+      // the full landing page capture from the old case study (feature-01.png)
+      image: img(hireLanding, 'hirehub/landing-full.webp', 'The full IMPACT Hire Hub landing page: job search, job categories and footer', 800, 2125),
+      caption: 'Fig. 1   Hover the frame to scroll the whole page',
+      callouts: [
+        { text: 'clear job categories up top', x: -354, y: 146, w: 240, line: { x: -264, y: 218, w: 300, h: 40, d: 'M 0 0 C 80 10 180 20 300 40' } },
+        { text: 'short apply form, fewer steps', x: 506, y: 376, w: 240, line: { x: 386, y: 420, w: 110, h: 8, d: 'M 110 7.5 C 70 -2.5 30 -2.5 0 7.5' } },
+        { text: 'works on mobile too', x: -354, y: 726, w: 240, line: { x: -264, y: 696, w: 280, h: 30, d: 'M 0 30 C 100 20 200 10 280 0' } },
+      ],
+    },
+    {
+      kind: 'brief',
+      title: 'Overview',
+      body: 'IMPACT Exhibition Management needed one clear place for external job seekers. The old process was long and spread across channels, so the brief was a recruitment landing page that makes applying feel simple.',
+      note: { kicker: 'THE BRIEF', text: 'Better application experience + one hub for every opening.' },
+    },
+    {
+      kind: 'postcards',
+      title: 'Key features',
+      note: 'Feature names are placeholders, confirm them against the final design.',
+      // screens reused from the old case study, matched to the placeholder names
+      cards: [
+        { title: ph('Job listings by category'), image: img(hireFeature1, 'hirehub/feature-1.webp', 'Job listings grouped by category on the landing page', 600, 584) },
+        { title: ph('Short application form'), image: img(hireFeature2, 'hirehub/feature-2.webp', 'Three step application header with the job search', 855, 417) },
+        { title: ph('Application status'), image: img(hireFeature3, 'hirehub/feature-3.webp', 'Application history with the status of each step', 600, 600) },
+        { title: ph('Responsive layout'), image: img(hireFeature4, 'hirehub/feature-4.webp', 'The landing page on desktop and mobile', 900, 600) },
+      ],
+    },
+    {
+      kind: 'responsive',
+      title: 'Result',
+      desktop: img(hireDesktop, 'hirehub/desktop.webp', 'The landing page on desktop', 1200, 742),
+      mobile: slot('hirehub/mobile.webp', 'The landing page on mobile', 420, 880),
+      caption: 'One design, desktop and mobile.',
+    },
+    {
+      kind: 'letter',
+      title: 'Learnings',
+      heading: 'Note to myself, 2024',
+      paragraphs: [
+        'This was my first real UX/UI project and my first time working as part of a design team. I learned how to structure user flows, design responsive layouts and think critically about making a long, complex process shorter.',
+        'It was a live internship project, so some data was incomplete. Usability testing showed me how much real feedback changes a design, and I keep improving with that in mind.',
+      ],
+      signature: 'Noom',
+    },
+  ],
+}
+
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   [hr.id]: hr,
   [wedding.id]: wedding,
   [flex.id]: flex,
+  [hire.id]: hire,
 }

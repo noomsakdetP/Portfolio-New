@@ -64,6 +64,16 @@ export const CASE_MOTION = {
     sketch: { dropFrom: -20, rotateFrom: -6, restRotate: -3, dropMs: 500, arrowMs: 600, phoneFrom: 40, phoneMs: 500 },
     gauges: { ms: 1200, overshootDeg: 4, stagger: 150 },
   },
+
+  /** IMPACT Hire Hub (Figma 475:2969) */
+  hire: {
+    book: { openMs: 700, writeMs: 300, writeStagger: 120, squiggleMs: 500 },  // right page opens, meta writes in line by line
+    frame: { noteMs: 500, lineMs: 400, stagger: 250, panMs: 6000, returnMs: 800 }, // callouts; hover pans the long screenshot
+    sticky: { rotateFrom: 10, rest: 3, dropFrom: -12, ms: 400, hoverTilt: 2, hoverMs: 200 },
+    postcards: { dropFrom: -30, settleFrom: 3,  /* x the rest angle */ ms: 500, stagger: 100, stampFrom: 1.4, stampMs: 200 },
+    pair: { riseFrom: 24, ms: 500, mobileFrom: 60, mobileDelay: 200 },
+    letter: { riseFrom: 20, rotateFrom: -3, rest: -1, ms: 500, writeMs: 900, signMs: 600 },
+  },
 } as const
 
 /** CSS custom properties for the page root. */
@@ -182,6 +192,38 @@ export function caseMotionVars(): CSSProperties {
     '--fx-phone-from': `${m.flex.sketch.phoneFrom}px`,
     '--fx-phone-ms': `${m.flex.sketch.phoneMs}ms`,
     '--fx-gauge-ms': `${m.flex.gauges.ms}ms`,
+    // impact hire hub
+    '--hh-open-ms': `${m.hire.book.openMs}ms`,
+    '--hh-write-ms': `${m.hire.book.writeMs}ms`,
+    '--hh-write-stagger': `${m.hire.book.writeStagger}ms`,
+    '--hh-squiggle-ms': `${m.hire.book.squiggleMs}ms`,
+    '--hh-note-ms': `${m.hire.frame.noteMs}ms`,
+    '--hh-line-ms': `${m.hire.frame.lineMs}ms`,
+    '--hh-callout-stagger': `${m.hire.frame.stagger}ms`,
+    '--hh-pan-ms': `${m.hire.frame.panMs}ms`,
+    '--hh-return-ms': `${m.hire.frame.returnMs}ms`,
+    '--hh-sticky-from': `${m.hire.sticky.rotateFrom}deg`,
+    '--hh-sticky-rest': `${m.hire.sticky.rest}deg`,
+    '--hh-sticky-drop': `${m.hire.sticky.dropFrom}px`,
+    '--hh-sticky-ms': `${m.hire.sticky.ms}ms`,
+    '--hh-sticky-tilt': `${m.hire.sticky.hoverTilt}deg`,
+    '--hh-sticky-hover-ms': `${m.hire.sticky.hoverMs}ms`,
+    '--hh-card-drop': `${m.hire.postcards.dropFrom}px`,
+    '--hh-card-settle': String(m.hire.postcards.settleFrom),
+    '--hh-card-ms': `${m.hire.postcards.ms}ms`,
+    '--hh-card-stagger': `${m.hire.postcards.stagger}ms`,
+    '--hh-stamp-from': String(m.hire.postcards.stampFrom),
+    '--hh-stamp-ms': `${m.hire.postcards.stampMs}ms`,
+    '--hh-pair-rise': `${m.hire.pair.riseFrom}px`,
+    '--hh-pair-ms': `${m.hire.pair.ms}ms`,
+    '--hh-mobile-from': `${m.hire.pair.mobileFrom}px`,
+    '--hh-mobile-delay': `${m.hire.pair.mobileDelay}ms`,
+    '--hh-letter-rise': `${m.hire.letter.riseFrom}px`,
+    '--hh-letter-from': `${m.hire.letter.rotateFrom}deg`,
+    '--hh-letter-rest': `${m.hire.letter.rest}deg`,
+    '--hh-letter-ms': `${m.hire.letter.ms}ms`,
+    '--hh-letter-write-ms': `${m.hire.letter.writeMs}ms`,
+    '--hh-sign-ms': `${m.hire.letter.signMs}ms`,
   } as CSSProperties
 }
 

@@ -1,0 +1,34 @@
+/* IMPACT Hire Hub 5 result: desktop + phone. Timings: --cm-* / --hh-* from motion.ts. */
+.cs-pair { padding: 64px 0 70px; }
+.cs-pair-stage { display: grid; grid-template-columns: minmax(0, 760px) 230px; justify-content: space-between; align-items: start; margin: 61px 0 0; }
+.cs-pair-desktop { display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(calc(var(--hh-pair-rise) * var(--cm-travel))); transition: opacity var(--hh-pair-ms) var(--cm-out), transform var(--hh-pair-ms) var(--cm-out); }
+.cs-pair-monitor { width: 100%; aspect-ratio: 760 / 480; padding: 14px; border-radius: 14px; background: var(--color-bg-inverse); box-shadow: 0 16px 30px color-mix(in srgb, var(--shadow) 25%, transparent); }
+.cs-pair-stand { width: 200px; height: 14px; border-radius: 0 0 7px 7px; background: var(--color-bg-inverse); }
+.cs-pair-mobile { margin-top: 100px; opacity: 0; transform: translateX(calc(var(--hh-mobile-from) * var(--cm-travel))); transition: opacity var(--hh-pair-ms) var(--cm-out) var(--hh-mobile-delay), transform var(--hh-pair-ms) var(--cm-out) var(--hh-mobile-delay); }
+.cs-pair-phone { aspect-ratio: 230 / 460; padding: 10px; border-radius: 34px; background: var(--color-bg-inverse); box-shadow: 0 16px 30px color-mix(in srgb, var(--shadow) 30%, transparent); }
+.cs-pair-phone .cs-pair-screen { border-radius: 26px; }
+.cs-pair-screen { width: 100%; height: 100%; overflow: hidden; background: var(--color-bg-card); }
+.cs-pair-img { object-position: top; }
+.cs-pair.is-in .cs-pair-desktop, .cs-pair.is-in .cs-pair-mobile { opacity: 1; transform: none; }
+.cs-pair-caption { grid-column: 1 / -1; margin-top: -14px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 16px; line-height: 1.5; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-pair-desktop, .cs-pair-mobile { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1099.98px) {
+  /* the phone overlaps the desktop's lower right corner */
+  /* margins in % follow the stage width, so the phone tracks the desktop at any size */
+  .cs-pair-stage { position: relative; grid-template-columns: 1fr; }
+  .cs-pair-mobile { position: absolute; right: 0; top: 0; width: 24%; margin: 8% 0 0; }
+  .cs-pair-desktop { width: 88%; }
+  .cs-pair-caption { margin-top: 6%; }
+}
+@media (max-width: 767.98px) {
+  .cs-pair { padding: 56px 0 56px; }
+  .cs-pair-stage { margin-top: 36px; }
+  .cs-pair-monitor { padding: 6px; border-radius: 8px; }
+  .cs-pair-stand { width: 30%; height: 8px; }
+  .cs-pair-mobile { width: 28%; margin-top: 10%; }
+  .cs-pair-caption { margin-top: 12%; }
+  .cs-pair-phone { padding: 5px; border-radius: 16px; }
+  .cs-pair-phone .cs-pair-screen { border-radius: 12px; }
+}

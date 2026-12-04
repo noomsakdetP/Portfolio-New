@@ -3,12 +3,16 @@
  * intro plaque, section header, gold frame, image slot, hand note.
  * Reveal classes (.rv-*) animate once their [data-reveal] ancestor gets .is-in (case.css).
  */
-import type { CSSProperties, ReactNode } from 'react'
+import { Suspense, type CSSProperties, type ReactNode } from 'react'
 import { useT } from '../../i18n/lang'
 import TransitionLink from '../../transition/TransitionLink'
 import { isPh, isTbc, textOf, type CaseStudy, type ImageRef, type Text } from '../../data/caseStudies'
 import { ArrowToPlaque, SectionUnderline } from './CaseArt'
 import SplitFlap from './SplitFlap'
+import { lazyTracked } from '../../transition/pageTransition'
+
+// the sketchbook spread (Hire Hub) loads on its own, with its styles; the curtain waits for it
+const SketchbookPlaque = lazyTracked(() => import('./SketchbookPlaque'))
 
 /** Render a Text; placeholders keep the design text (data-placeholder), unconfirmed content gets data-tbc. */
 export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 'span' | 'p' | 'strong'; className?: string }) {
@@ -23,12 +27,21 @@ export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 's
  * around, a flourish that draws left to right and a wax seal that drops on last.
  * plaque.counter (Flexible Benefits): a compact plaque (2 x 2 meta that fades in row by row)
  * with a split-flap visitor counter beside it, started once the page has `entered`.
+ * plaque.style 'sketchbook' (Hire Hub): a spiral sketchbook spread (SketchbookPlaque.tsx).
  */
 export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; entered: boolean }) {
   const t = useT()
   const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], ['RESULT', cs.meta.result]]
   const centered = cs.plaque?.style === 'centered'
   const counter = cs.plaque?.counter
+  if (cs.plaque?.style === 'sketchbook') {
+    return (
+      <section className="cs-intro cs-intro--sketchbook" aria-labelledby="cs-title">
+        <TransitionLink to="/projects" className="cs-back cs-back--top">{'←  '}{t('Back to gallery')}</TransitionLink>
+        <Suspense fallback={null}><SketchbookPlaque cs={cs} no={no} /></Suspense>
+      </section>
+    )
+  }
   const plaque = (
       <div className={`cs-plaque${centered ? ' cs-plaque--centered' : ''}${counter ? ' cs-plaque--compact' : ''}`}>
         {centered ? (
