@@ -4,6 +4,7 @@
  * slides across and the vitrine lifts 4px. Storybook link opens in a new tab.
  * Not yet: the "Try it live" iframe (story ids are kept in data for it).
  */
+import './Vitrines.css'
 import { useT } from '../../../i18n/lang'
 import type { VitrinesSection } from '../../../data/caseStudies'
 import { GlassGlint } from '../CaseArt'

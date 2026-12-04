@@ -4,6 +4,7 @@
  * (rotate 0 -> 4deg -> 0, 800ms in-out) and again on hover. Title and text follow the global
  * reveal, 200ms later.
  */
+import './AwardRosette.css'
 import { useT } from '../../../i18n/lang'
 import type { RecognitionSection } from '../../../data/caseStudies'
 import { SectionHeader } from '../CaseKit'

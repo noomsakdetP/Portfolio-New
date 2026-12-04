@@ -5,6 +5,7 @@
  * (y 80 -> 0, 400ms bounce, 120ms stagger). Hover or focus a card: it rises 40px (250ms out)
  * and the others dim to 80%. Mobile: a simple stack.
  */
+import './ArchiveDrawer.css'
 import type { CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { ArchiveSection } from '../../../data/caseStudies'

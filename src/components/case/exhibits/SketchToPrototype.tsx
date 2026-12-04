@@ -6,6 +6,7 @@
  * looping screen recording that plays only while in view (data.video). The link opens the
  * Figma prototype in a new tab (shown as a placeholder until the link exists).
  */
+import './SketchToPrototype.css'
 import { useEffect, useRef } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { SketchSection } from '../../../data/caseStudies'

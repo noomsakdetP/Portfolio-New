@@ -3,6 +3,7 @@
  * with the section header inside, the problems and the goals as hand-numbered lists;
  * "Goals" is circled by hand. Phones: one column.
  */
+import './ProblemGoals.css'
 import { useT } from '../../../i18n/lang'
 import type { ProblemGoalsSection } from '../../../data/caseStudies'
 import { HandCircle } from '../CaseArt'

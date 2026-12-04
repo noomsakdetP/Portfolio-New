@@ -5,6 +5,7 @@
  * (rotate -30deg -> 0 + scale 0 -> 1, 500ms bounce). The "Aa" specimen fades in last.
  * Chip colours are page-local (allowed by the brief) and still placeholders in the data.
  */
+import './Palettes.css'
 import type { CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import { textOf, isPh, type PalettesSection } from '../../../data/caseStudies'

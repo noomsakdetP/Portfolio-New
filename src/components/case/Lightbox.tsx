@@ -4,6 +4,7 @@
  * arrow keys step through a carousel. Page scroll is locked while open
  * (html has scrollbar-gutter: stable, so nothing shifts).
  */
+import './Lightbox.css'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useT } from '../../i18n/lang'

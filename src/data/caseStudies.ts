@@ -83,25 +83,26 @@ export type RecognitionSection = { kind: 'recognition'; title: string; award: { 
 /** Phones in one vitrine (Flexible Benefits hero). `featured`: the middle, highest phone; its
  *  screen auto scrolls when `scroll` is set (a long screenshot). */
 export type PhoneVitrineSection = { kind: 'phoneVitrine'; label: string; featured: number; phones: { label: string; image: ImageRef; scroll?: boolean }[] }
-/** A single handwritten goal on a ruled index card. */
-export type IndexCardSection = { kind: 'indexCard'; title: string; kicker: string; text: string }
+/** Handwritten goals on a ruled index card, one per line. */
+export type IndexCardSection = { kind: 'indexCard'; title: string; kicker: string; lines: string[] }
 /** Research as index cards in an archive drawer, with an optional image beside it. */
 export type ArchiveSection = { kind: 'archive'; title: string; intro: string; cards: { title: string; text: string }[]; aside?: { image: ImageRef; caption: string } }
-/** Oval persona portraits; each flips to a back with labelled notes (goals, pains, habits). */
+/** Oval persona portraits; a portrait with `back` notes (goals, pains, habits) flips to show
+ *  them. Without `back` the portrait is static (no empty backs). */
 export type PortraitsSection = {
   kind: 'portraits'; title: string; intro: string
-  people: { name: Text; desc: Text; image: ImageRef; back: { label: string; text: Text }[] }[]
+  people: { name: Text; desc: Text; image: ImageRef; back?: { label: string; text: Text }[] }[]
 }
 /** Paper sketch, an arrow, then the prototype phone (poster image, optional screen recording). */
 export type SketchSection = {
   kind: 'sketch'; title: string; sketch: ImageRef; phone: ImageRef; video?: string; caption: string
   link: { label: string; href: string | null } // href null: link still to come (shown as a placeholder)
 }
-/** Gauge dials. `fraction` (0..1) is how far the arc and needle go; `count` animates the number. */
-export type GaugesSection = {
-  kind: 'gauges'; title: string; intro: string; note?: string
-  gauges: { label: string; value: Text; count?: number; suffix?: string; fraction: number }[]
-}
+/** Gauge dials. `fraction` (0..1) is how far the arc and needle go; `count` animates the number
+ *  (`decimals` places, or `time`: count is seconds shown as m:ss). A gauge without `fraction`
+ *  (nothing to measure it against) is a stopwatch card: the number and a small clock, no arc. */
+export type Gauge = { label: string; value: Text; count?: number; decimals?: number; time?: boolean; suffix?: string; fraction?: number }
+export type GaugesSection = { kind: 'gauges'; title: string; intro: string; note?: string; gauges: Gauge[] }
 
 export type Section = HeroSection | TriptychSection | ProblemGoalsSection | ProcessSection | BeforeAfterSection
   | VitrinesSection | ResultsSection | OverviewSection | JourneySection | PalettesSection | SalonSection | RecognitionSection
@@ -284,16 +285,11 @@ const wedding: CaseStudy = {
 }
 
 /* ── Flexible Benefits Awareness (Figma 474:2926, "research room") ── */
-const backTbd = (who: string) => [
-  { label: 'Goals', text: ph(`${who}: goals to come.`) },
-  { label: 'Pains', text: ph(`${who}: pains to come.`) },
-  { label: 'Habits', text: ph(`${who}: habits to come.`) },
-]
 const flex: CaseStudy = {
   id: 'flexible-benefits',
   title: 'Flexible Benefits Awareness',
   summary: 'A mobile app that helps employees understand their flexible benefits and actually use them. I led research, ideation and design.',
-  meta: { year: '2024', role: 'UX/UI Design Intern', tools: 'Figma, Usability testing', result: 'Tested with 17 people' },
+  meta: { year: 'May 2024 to Feb 2025', role: 'UX/UI Design Intern', tools: 'Figma, FigJam, Google Forms, Power BI', result: 'Tested with 17 people' },
   plaque: { style: 'left', counter: { label: 'PARTICIPANTS TESTED', value: 17, digits: 3, note: 'real people, real tasks, real numbers' } },
   door: { sway: 'whole' }, // no hand note by the door in this frame
   sections: [
@@ -311,7 +307,12 @@ const flex: CaseStudy = {
       kind: 'indexCard',
       title: 'Goal',
       kicker: 'GOAL',
-      text: 'Validate the usability and effectiveness of the design with key UX metrics, so employees understand their benefits and how to use them.',
+      // the 3 goals from the old case study (Figma still shows a single goal sentence)
+      lines: [
+        'Measure the average time users take to complete essential tasks during usability testing.',
+        'Measure the percentage of users who can complete tasks without assistance.',
+        'Evaluate overall user satisfaction with a standard SUS questionnaire.',
+      ],
     },
     {
       kind: 'archive',
@@ -328,14 +329,15 @@ const flex: CaseStudy = {
       kind: 'portraits',
       title: 'Personas',
       intro: 'Three people at different life stages, each with different reasons to care about benefits.',
+      // portraits cropped from the old persona cards (Persona 1 to 3.png), low resolution until
+      // sharper photos arrive. No goals / pains / habits exist yet, so the portraits do not flip.
       people: [
-        // portraits cropped from the old persona cards (Persona 1 to 3.png), low resolution
         { name: 'Recent Graduate', desc: 'Early career, wants to grow. Tech savvy, explores new features, values learning, wellness and networking.',
-          image: img(flexPersona1, 'flex/persona-1.webp', 'Portrait of the recent graduate persona', 195, 170), back: backTbd('Recent Graduate') },
-        { name: ph('Persona 02'), desc: ph('Short description of the second persona goes here.'),
-          image: img(flexPersona2, 'flex/persona-2.webp', 'Portrait of the second persona', 194, 171), back: backTbd('Persona 02') },
-        { name: ph('Persona 03'), desc: ph('Short description of the third persona goes here.'),
-          image: img(flexPersona3, 'flex/persona-3.webp', 'Portrait of the third persona', 196, 171), back: backTbd('Persona 03') },
+          image: img(flexPersona1, 'flex/persona-1.webp', 'Portrait of the recent graduate persona', 195, 170) },
+        { name: 'Mid-Career with Family', desc: 'Puts work-life balance first and wants benefits that support the family: healthcare, flexible hours and education. Practical, and favours features that save time.',
+          image: img(flexPersona2, 'flex/persona-2.webp', 'Portrait of the mid-career persona with family', 194, 171) },
+        { name: 'Near Retirement', desc: 'Values security, medical cover and clear processes. Slower to adopt new technology, so simple, accessible screens matter most.',
+          image: img(flexPersona3, 'flex/persona-3.webp', 'Portrait of the near retirement persona', 196, 171) },
       ],
     },
     {
@@ -351,12 +353,12 @@ const flex: CaseStudy = {
       kind: 'gauges',
       title: 'Usability testing',
       intro: '17 participants completed real tasks before the design moved forward.',
-      note: 'values are placeholders, fill from the test report',
-      // fraction 0.84: the arc drawn in the Figma frame (placeholder until the real values are in)
+      // real results from the old case study (16 of 17 succeeded). The time has no target or limit
+      // (it is a baseline), so it is a stopwatch card rather than a dial.
       gauges: [
-        { label: 'Task success', value: ph('XX%'), fraction: 0.84 },
-        { label: 'SUS score', value: ph('XX'), fraction: 0.84 },
-        { label: 'Avg. time on task', value: ph('XXs'), fraction: 0.84 },
+        { label: 'Task success', value: '94.12%', count: 94.12, decimals: 2, suffix: '%', fraction: 0.9412 },
+        { label: 'SUS score (out of 100)', value: '69', count: 69, fraction: 0.69 },
+        { label: 'Avg. time on task', value: '1:38', count: 98, time: true },
       ],
     },
   ],

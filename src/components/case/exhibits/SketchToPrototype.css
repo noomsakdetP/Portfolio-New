@@ -1,0 +1,56 @@
+/* Flexible Benefits 6 sketch to prototype. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 6 from sketch to prototype ── */
+.cs-sketch { padding: 64px 0 52px; }
+.cs-sketch-row { display: grid; grid-template-columns: 420px 260px 280px; align-items: start; margin-top: 40px; }
+.cs-paper {
+  position: relative;
+  width: 420px;
+  height: 500px;
+  margin: 40px 0 0 -13px;
+  padding: 31px 9px 16px;
+  background: var(--cream);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--shadow) 18%, transparent);
+  opacity: 0;
+  transform: translateY(calc(var(--fx-paper-from) * var(--cm-travel))) rotate(var(--fx-paper-rot-from));
+  transition: opacity var(--cm-fast) linear, transform var(--fx-paper-ms) var(--cm-bounce);
+}
+.cs-sketch.is-in .cs-paper { opacity: 1; transform: rotate(var(--fx-paper-rot)); }
+.cs-paper-tape { position: absolute; left: 50%; top: -14px; z-index: 1; width: 121px; height: 34px; margin-left: -60px; background: color-mix(in srgb, var(--gold) 85%, transparent); }
+.cs-paper-img { object-fit: contain; }
+.cs-sketch-caption { max-width: 420px; margin-top: 14px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 16px; line-height: 1.5; color: var(--color-text-muted); }
+.cs-sketch-arrow { width: 194px; height: 42px; margin: 246px 0 0 28px; overflow: visible; }
+.cs-sketch-arrow path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--fx-arrow-ms) var(--cm-out) var(--fx-paper-ms); }
+.cs-sketch-arrow path + path { transition-duration: var(--cm-fast); transition-delay: calc(var(--fx-paper-ms) + var(--fx-arrow-ms)); }
+.cs-sketch.is-in .cs-sketch-arrow path { stroke-dashoffset: 0; }
+.cs-sketch-right {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(calc(var(--fx-phone-from) * var(--cm-travel)));
+  transition: opacity var(--fx-phone-ms) var(--cm-out) calc(var(--fx-paper-ms) + var(--fx-arrow-ms)), transform var(--fx-phone-ms) var(--cm-out) calc(var(--fx-paper-ms) + var(--fx-arrow-ms));
+}
+.cs-sketch.is-in .cs-sketch-right { opacity: 1; transform: none; }
+.cs-proto-phone { width: 280px; aspect-ratio: 280 / 580; padding: 12px; border-radius: 40px; background: var(--color-bg-inverse); box-shadow: 0 16px 30px color-mix(in srgb, var(--shadow) 30%, transparent); }
+.cs-proto-screen { width: 100%; height: 100%; overflow: hidden; border-radius: 30px; background: var(--color-bg-card); }
+.cs-proto-img { object-position: top; }
+.cs-proto-link { align-self: flex-start; margin-top: 20px; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--color-primary); text-decoration: none; white-space: pre; }
+a.cs-proto-link:hover { text-decoration: underline; }
+a.cs-proto-link:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-paper { transform: rotate(var(--fx-paper-rot)); transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-sketch-arrow path { transition: none; stroke-dashoffset: 0; }
+  .cs-sketch-right { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1099.98px) {
+  .cs-sketch-row { grid-template-columns: 1fr; justify-items: center; gap: 8px; }
+  .cs-paper { margin: 24px 0 0; }
+  /* turned to point down: its 120px length becomes height, so reserve that space */
+  .cs-sketch-arrow { width: 120px; height: 32px; margin: 60px 0 52px; transform: rotate(80deg); }
+}
+@media (max-width: 767.98px) {
+  .cs-sketch { padding: 56px 0 56px; }
+  .cs-sketch-left { width: 100%; }
+  .cs-paper { width: min(420px, 100% - 16px); height: auto; aspect-ratio: 420 / 500; margin: 24px auto 0; padding: 24px 8px 12px; }
+  .cs-proto-phone { width: min(260px, 72vw); }
+}

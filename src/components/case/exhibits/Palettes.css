@@ -1,0 +1,52 @@
+/* IMPACT Wedding 5 palettes. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 5 design system: palette cards, chips fill, the chosen card lifts, rosette spins in ── */
+.cs-palettes { padding: 70px 0 110px; }
+.cs-palettes-intro { max-width: 700px; }
+.cs-palettes-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 50px; margin-top: 70px; }
+.cs-palette-list { display: flex; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.cs-palette {
+  position: relative;
+  flex: none;
+  width: 260px;
+  min-height: 340px;
+  padding: 20px;
+  border-radius: 6px;
+  background: var(--color-bg-card);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--shadow) 16%, transparent);
+  opacity: 0;
+  transform: translateY(calc(16px * var(--cm-travel)));
+  transition: opacity var(--cm-base) var(--cm-out) var(--card-at), transform var(--cm-base) var(--cm-out) var(--card-at),
+    translate var(--wd-lift-ms) var(--cm-out) var(--lift-at), box-shadow var(--wd-lift-ms) var(--cm-out) var(--lift-at);
+}
+.cs-palettes.is-in .cs-palette { opacity: 1; transform: none; }
+.cs-palettes.is-in .cs-palette.is-chosen { translate: 0 calc(-1 * var(--wd-chosen-lift)); box-shadow: 0 16px 30px color-mix(in srgb, var(--shadow) 22%, transparent); }
+.cs-chips { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs-chip-swatch { height: 50px; border-radius: 4px; background: var(--chip); transform: scaleX(0); transform-origin: left center; transition: transform var(--wd-chip-ms) var(--cm-out) var(--chip-at); }
+.cs-palettes.is-in .cs-chip-swatch { transform: none; }
+.cs-palette-name { margin: 18px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--color-text-primary); }
+.cs-palette-note { margin: 4px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 12px; line-height: 1.6; color: var(--color-text-muted); }
+.cs-rosette { position: absolute; left: 200px; top: -20px; width: 80px; height: 80px; opacity: 0; transform: rotate(var(--wd-rosette-from)) scale(0);
+  transition: transform var(--wd-rosette-ms) var(--cm-bounce) var(--rosette-at), opacity var(--cm-fast) linear var(--rosette-at); }
+.cs-palettes.is-in .cs-rosette { opacity: 1; transform: none; }
+.cs-rosette-disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--gold); box-shadow: 0 4px 10px color-mix(in srgb, var(--shadow) 25%, transparent); }
+.cs-rosette-inner { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--cream); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: var(--gold); }
+.cs-rosette-tail { position: absolute; top: 52px; width: 22px; height: 46px; background: var(--color-primary); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transform-origin: top center; }
+.cs-rosette-tail--l { left: 16px; transform: rotate(15deg); }
+.cs-rosette-tail--r { left: 42px; transform: rotate(-15deg); }
+.cs-specimen { flex: none; width: 150px; opacity: 0; transition: opacity var(--cm-base) var(--cm-out) var(--specimen-at); }
+.cs-palettes.is-in .cs-specimen { opacity: 1; }
+.cs-specimen-glyph { margin: 0; font-family: 'Hanken Grotesk', sans-serif; font-weight: 700; font-size: 80px; line-height: 1; color: var(--color-text-primary); }
+.cs-specimen-name { margin: 30px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--color-text-primary); }
+.cs-specimen-desc { margin: 6px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 13px; line-height: 1.6; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-palette, .cs-rosette { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-chip-swatch { transform: none; transition: none; }
+  .cs-specimen { transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 919.98px) {
+  .cs-palette-list { flex-direction: column; gap: 36px; width: 100%; }
+  .cs-palette { width: min(320px, 100% - 20px); min-height: 0; }
+  .cs-rosette { left: auto; right: -20px; }
+}
+@media (max-width: 767.98px) { .cs-palettes { padding: 56px 0 64px; } .cs-palettes-row { margin-top: 48px; } }

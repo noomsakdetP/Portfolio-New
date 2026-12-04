@@ -6,6 +6,7 @@
  * Mobile: the screens stack in one column, no wires; small screens (under a third of the
  * stage width) pair up two to a row.
  */
+import './SalonHang.css'
 import { useState, type CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { SalonSection } from '../../../data/caseStudies'

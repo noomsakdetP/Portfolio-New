@@ -9,6 +9,7 @@
  * pins. Cards grow with their text. Below 1280px the cards stack and the thread runs down
  * the left side.
  */
+import './ProcessBoard.css'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { ProcessSection } from '../../../data/caseStudies'

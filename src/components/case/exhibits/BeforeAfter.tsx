@@ -4,6 +4,7 @@
  * the handle is role="slider", arrows move 5%, Home / End jump to the ends. Starts at 50%; on
  * first view it eases from 30% to 50% to hint that it moves (not with reduced motion).
  */
+import './BeforeAfter.css'
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { BeforeAfterSection } from '../../../data/caseStudies'

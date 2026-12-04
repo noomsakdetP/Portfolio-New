@@ -4,6 +4,7 @@
  * when the line reaches it. Hover: lift 4px, shadow grows (200ms).
  * Mobile: a horizontal scroll-snap strip (focusable, arrow keys scroll), no line animation.
  */
+import './Filmstrip.css'
 import type { CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { JourneySection } from '../../../data/caseStudies'

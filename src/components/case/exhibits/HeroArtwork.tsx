@@ -9,6 +9,7 @@
  * - Magnifier: desktop pointer only, 170px lens at 2x following the cursor. Off on touch,
  *   with reduced motion, and while the artwork is still an image slot.
  */
+import './HeroArtwork.css'
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useT } from '../../../i18n/lang'

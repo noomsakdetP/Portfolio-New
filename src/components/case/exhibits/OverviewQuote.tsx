@@ -2,6 +2,7 @@
  * Wedding 3 Overview (Figma 473:2883): a pull quote on the left, the story on the right.
  * The quote's words fade in one by one (opacity 0 -> 1, 300ms each, 40ms stagger).
  */
+import './OverviewQuote.css'
 import type { CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { OverviewSection } from '../../../data/caseStudies'

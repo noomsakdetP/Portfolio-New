@@ -4,13 +4,35 @@
  * after its frame. Click a portrait (or Enter / Space): the card flips (rotateY 180deg, 600ms
  * in-out) to its back with goals, pains and habits; focus moves to the back's close button.
  * Esc, the close button or a click on the back flips it again and returns focus.
+ * A person without back notes is a static portrait (no button, no empty back).
  */
+import './Portraits.css'
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
 import { textOf, type PortraitsSection } from '../../../data/caseStudies'
 import { ImageSlot, SectionHeader, T } from '../CaseKit'
 
 type Person = PortraitsSection['people'][number]
+
+function Face({ person }: { person: Person }) {
+  return (
+    <>
+      <span className="cs-oval">
+        <span className="cs-oval-mat"><ImageSlot image={person.image} className="cs-oval-img" /></span>
+      </span>
+      <span className="cs-plate"><T value={person.name} /></span>
+    </>
+  )
+}
+
+function StaticPortrait({ person, i }: { person: Person; i: number }) {
+  return (
+    <li className="cs-portrait" style={{ '--i': i } as CSSProperties}>
+      <div className="cs-flip is-static"><div className="cs-flip-face cs-flip-front"><Face person={person} /></div></div>
+      <T value={person.desc} as="p" className="cs-portrait-desc" />
+    </li>
+  )
+}
 
 function Portrait({ person, i }: { person: Person; i: number }) {
   const t = useT()
@@ -43,15 +65,12 @@ function Portrait({ person, i }: { person: Person; i: number }) {
         <button ref={front} type="button" className="cs-flip-face cs-flip-front" inert={flipped}
           aria-expanded={flipped} aria-controls={backId} aria-label={`${name}: ${t('show goals, pains and habits')}`}
           onClick={() => flip(true)}>
-          <span className="cs-oval">
-            <span className="cs-oval-mat"><ImageSlot image={person.image} className="cs-oval-img" /></span>
-          </span>
-          <span className="cs-plate"><T value={person.name} /></span>
+          <Face person={person} />
         </button>
         <div id={backId} className="cs-flip-face cs-flip-back" inert={!flipped} onClick={() => flip(false)}>
           <p className="cs-flip-name"><T value={person.name} /></p>
           <dl className="cs-flip-notes">
-            {person.back.map((b) => (
+            {(person.back ?? []).map((b) => (
               <div key={b.label}><dt>{t(b.label)}</dt><dd><T value={b.text} /></dd></div>
             ))}
           </dl>
@@ -72,7 +91,9 @@ export default function Portraits({ data, no, headingId, sectionId }: { data: Po
         <SectionHeader no={no} title={data.title} id={headingId} />
         <p className="cs-lede rv rv-body">{t(data.intro)}</p>
         <ul className="cs-portraits">
-          {data.people.map((p, i) => <Portrait key={i} person={p} i={i} />)}
+          {data.people.map((p, i) => p.back?.length
+            ? <Portrait key={i} person={p} i={i} />
+            : <StaticPortrait key={i} person={p} i={i} />)}
         </ul>
       </div>
     </section>

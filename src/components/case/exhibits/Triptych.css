@@ -1,0 +1,52 @@
+/* IMPACT Wedding 2 triptych. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 2 triptych: centre scales in, the wings swing open on their inner hinge, then the rope ── */
+.cs-trip { padding: 83px 0 34px; }
+.cs-trip-stage {
+  display: grid;
+  grid-template-columns: 304fr 494fr 304fr;
+  column-gap: 3.46%;
+  align-items: center;
+  width: min(1184px, 100% - 48px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  perspective: var(--wd-perspective);
+}
+.cs-trip-panel { display: block; width: 100%; border: 0; background: var(--color-bg-card); cursor: zoom-in; }
+.cs-trip-panel--left, .cs-trip-panel--right { --gf-border: 47px; --gf-pad: 22px; }
+.cs-trip-panel--center { --gf-border: 57px; --gf-pad: 27px; }
+.cs-trip-panel:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 6px; }
+.cs-trip-img { height: auto; aspect-ratio: 260 / 400; object-position: top; }
+.cs-trip-panel--center .cs-trip-img { aspect-ratio: 440 / 520; }
+.cs-trip-panel--center { opacity: 0; transform: scale(var(--cm-media-scale)); transition: opacity var(--wd-center-ms) var(--cm-out), transform var(--wd-center-ms) var(--cm-out); }
+.cs-trip-panel--left, .cs-trip-panel--right {
+  --side-delay: var(--wd-side-delay);
+  opacity: 0;
+  transition: transform var(--wd-side-ms) var(--cm-out) var(--side-delay), opacity var(--cm-fast) linear var(--side-delay);
+}
+.cs-trip-panel--left { transform-origin: right center; transform: rotateY(var(--wd-side-rotate)); }
+.cs-trip-panel--right { --side-delay: calc(var(--wd-side-delay) + var(--wd-right-extra)); transform-origin: left center; transform: rotateY(calc(-1 * var(--wd-side-rotate))); }
+.cs-trip.is-in .cs-trip-panel { opacity: 1; transform: none; }
+.cs-trip-caption { margin-top: 8px; }
+.cs-rope { position: relative; width: min(1120px, 100% - 64px); height: 90px; margin: 8px auto 0; }
+.cs-stanchion { position: absolute; top: 0; z-index: 1; width: 16px; height: 90px; margin-left: -8px; border-radius: 8px; background: var(--gold); }
+.cs-stanchion:nth-child(1) { left: 0; }
+.cs-stanchion:nth-child(2) { left: 50%; }
+.cs-stanchion:nth-child(3) { left: 100%; }
+.cs-rope-svg { position: absolute; left: 0; top: 16px; width: 100%; height: 34px; overflow: visible; }
+.cs-rope-svg path { fill: none; stroke: var(--color-primary); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--wd-rope-ms) var(--cm-in-out) var(--wd-rope-delay); }
+.cs-trip.is-in .cs-rope-svg path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-trip-panel--center, .cs-trip-panel--left, .cs-trip-panel--right { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-rope-svg path { transition: none; stroke-dashoffset: 0; }
+}
+@media (max-width: 767.98px) { /* centre only, the wings become a 2 up row that fades in */
+  .cs-trip { padding: 56px 0 40px; }
+  .cs-trip-stage { grid-template-columns: 1fr 1fr; gap: 16px; perspective: none; }
+  .cs-trip-item--center { grid-column: 1 / -1; order: -1; }
+  .cs-trip-panel--left, .cs-trip-panel--right { --gf-border: 22px; --gf-pad: 10px; transform: none; }
+  .cs-trip-panel--center { --gf-border: 30px; --gf-pad: 14px; }
+  .cs-trip-caption { margin-top: 20px; }
+  .cs-rope { display: none; }
+}

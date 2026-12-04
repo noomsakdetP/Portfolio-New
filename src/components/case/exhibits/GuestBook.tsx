@@ -4,6 +4,7 @@
  * (placeholders until real quotes exist); hidden when there are no quotes.
  * Reduced motion: final values, no count up.
  */
+import './GuestBook.css'
 import { useEffect, useState } from 'react'
 import { useT } from '../../../i18n/lang'
 import { isPh, type ResultsSection, type Stat } from '../../../data/caseStudies'

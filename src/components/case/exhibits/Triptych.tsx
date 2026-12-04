@@ -6,6 +6,7 @@
  * The rope draws left to right (800ms) after the panels. Click a panel: lightbox.
  * Mobile: centre only, the sides become a 2 up row that fades in.
  */
+import './Triptych.css'
 import { useState } from 'react'
 import { useT } from '../../../i18n/lang'
 import type { TriptychSection } from '../../../data/caseStudies'
