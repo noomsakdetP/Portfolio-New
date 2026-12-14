@@ -35,7 +35,8 @@ export function T({ value, as: Tag = 'span', className }: { value: Text; as?: 's
  */
 export function IntroPlaque({ cs, no, entered }: { cs: CaseStudy; no: string; entered: boolean }) {
   const t = useT()
-  const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
+  const rows: [string, Text | undefined][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
+  const meta = rows.filter((row): row is [string, Text] => row[1] !== undefined) // ship mode drops a placeholder result
   const centered = cs.plaque?.style === 'centered'
   const counter = cs.plaque?.counter
   const plan = cs.plaque?.floorPlan

@@ -3,7 +3,8 @@
  * the plaque. On page enter the rooms draw their outlines one by one (300ms each, 80ms stagger),
  * then the dashed tour path draws (900ms in-out) and the pin drops (y -20 -> 0, 400ms bounce).
  * While scrolling, the pin moves to the room of the stage in view (300ms out). Each room is a
- * button that scrolls to its stage and moves focus there. Reduced motion: final state, jumps.
+ * button that scrolls to its stage and moves focus there. A room whose stage is not on show
+ * (ship mode removed it) is drawn dimmed and is not a button. Reduced motion: final state, jumps.
  * Loaded on its own (lazyTracked); it opens one frame after mounting, like the sketchbook.
  */
 import './FloorPlan.css'
@@ -80,11 +81,18 @@ export default function FloorPlan({ plan, entered }: { plan: Plan; entered: bool
           const [x, y] = ROOMS[i]
           return (
             <li key={r.target} style={{ left: pct(x, W), top: pct(y, H), width: pct(RW, W), height: pct(RH, H) }}>
-              <button type="button" className="cs-fp-room" onClick={() => go(r.target)}
-                aria-current={i === current ? 'step' : undefined} aria-label={`${String(i + 1).padStart(2, '0')} ${t(r.label)}: ${t('go to this stage')}`}>
-                <span className="cs-fp-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="cs-fp-label" aria-hidden="true">{t(r.label)}</span>
-              </button>
+              {r.closed ? (
+                <span className="cs-fp-room is-closed">
+                  <span className="cs-fp-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="cs-fp-label">{t(r.label)}</span>
+                </span>
+              ) : (
+                <button type="button" className="cs-fp-room" onClick={() => go(r.target)}
+                  aria-current={i === current ? 'step' : undefined} aria-label={`${String(i + 1).padStart(2, '0')} ${t(r.label)}: ${t('go to this stage')}`}>
+                  <span className="cs-fp-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="cs-fp-label" aria-hidden="true">{t(r.label)}</span>
+                </button>
+              )}
             </li>
           )
         })}

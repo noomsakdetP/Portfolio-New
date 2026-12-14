@@ -1,6 +1,7 @@
 /* Clean near U Test: question bubbles and the framed certificate. Timings: --cm-* / --cn-*. */
 .cs-test { padding: 80px 0 90px; }
 .cs-test-row { display: grid; grid-template-columns: 500px auto; justify-content: space-between; align-items: center; gap: 40px; margin-top: 56px; }
+.cs-test-row:not(:has(.cs-test-qs)) { grid-template-columns: auto; justify-content: center; }
 .cs-test-list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
 .cs-test-q {
   position: relative;

@@ -137,7 +137,7 @@ export default function ProcessBoard({ data, no, headingId, sectionId }: { data:
           <ol ref={listRef} className="cs-process-list">
             {data.steps.map((s, i) => (
               <li key={s.title} className={`cs-pcard rv rv-media${i % 2 ? ' is-low' : ''}`}>
-                <ImageSlot image={s.image} className="cs-pcard-img" />
+                {s.image && <ImageSlot image={s.image} className="cs-pcard-img" />}
                 <p className="cs-pcard-no">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="cs-pcard-title">{t(s.title)}</h3>
                 <p className="cs-pcard-desc">{t(s.desc)}</p>

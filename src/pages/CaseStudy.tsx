@@ -13,7 +13,8 @@ import { useParams } from 'react-router-dom'
 import '@fontsource/architects-daughter/400.css'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
-import { CASE_STUDIES, type CaseStudy, type Section } from '../data/caseStudies'
+import { CASE_STUDIES, SECTION_ID, type CaseStudy, type Section } from '../data/caseStudies'
+import { SHOW_PLACEHOLDERS, shipCase } from '../data/ship'
 import { WORKS } from '../data/projects'
 import { lazyTracked, useCurtainSettled } from '../transition/pageTransition'
 import { IntroPlaque } from '../components/case/CaseKit'
@@ -55,19 +56,11 @@ const HmwMatrix = lazyTracked(() => import('../components/case/exhibits/HmwMatri
 const ExplodedLayers = lazyTracked(() => import('../components/case/exhibits/ExplodedLayers'))
 const TestCertificate = lazyTracked(() => import('../components/case/exhibits/TestCertificate'))
 
-/** Anchor id per section kind (ticket holes jump here). */
-const SECTION_ID: Record<Section['kind'], string> = {
-  hero: 'hero', triptych: 'hero', problemGoals: 'problem', process: 'process', beforeAfter: 'before-after',
-  vitrines: 'design-system', palettes: 'design-system', results: 'results', overview: 'overview',
-  journey: 'journey', salon: 'ui-design', recognition: 'recognition',
-  phoneVitrine: 'hero', indexCard: 'goal', archive: 'research', portraits: 'personas', sketch: 'prototype', gauges: 'usability',
-  scrollFrame: 'hero', brief: 'overview', postcards: 'features', responsive: 'result', letter: 'learnings',
-  shelf: 'hero', tags: 'empathize', badge: 'define', hmw: 'ideate', layers: 'prototype', certificate: 'test',
-}
 
 export default function CaseStudyRoute() {
   const { projectId = '' } = useParams<{ projectId: string }>()
-  const cs = CASE_STUDIES[projectId]
+  const raw = CASE_STUDIES[projectId]
+  const cs = raw && (SHOW_PLACEHOLDERS ? raw : shipCase(raw))
   return cs ? <CaseStudyPage key={cs.id} cs={cs} /> : <Overview />
 }
 

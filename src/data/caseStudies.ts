@@ -7,6 +7,10 @@
  * placeholder quotes, placeholder palette colours, missing hotspot copy) is wrapped in ph(),
  * so it is easy to find and the page marks it (data-placeholder). Never replace a ph() with
  * invented content. tbc() marks real content that still needs the owner's confirmation.
+ *
+ * Ship mode (src/data/ship.ts): production builds hide every ph() and every image slot
+ * without a real image (the item, or the section when nothing real is left). Dev shows them
+ * with a 'placeholder' badge. VITE_SHOW_PLACEHOLDERS=true|false overrides either way.
  */
 
 import vitrineButton from '../assets/cases/hr/vitrines/button.webp'
@@ -75,7 +79,8 @@ export type Quote = { text: Text; by?: Text }
 export type HeroSection = { kind: 'hero'; image: ImageRef; caption: string; hotspots: Hotspot[]; zoomNote?: string }
 export type TriptychSection = { kind: 'triptych'; left: ImageRef; center: ImageRef; right: ImageRef; caption: string }
 export type ProblemGoalsSection = { kind: 'problemGoals'; title: string; problems: string[]; goals: string[] }
-export type ProcessSection = { kind: 'process'; title: string; intro: string; steps: { title: string; desc: string; image: ImageRef }[]; note?: string }
+/** A step's image is optional: ship mode removes a missing one and keeps the step's text. */
+export type ProcessSection = { kind: 'process'; title: string; intro: string; steps: { title: string; desc: string; image?: ImageRef }[]; note?: string }
 export type BeforeAfterSection = { kind: 'beforeAfter'; title: string; before: ImageRef; after: ImageRef; caption: string; note?: string }
 export type VitrinesSection = {
   kind: 'vitrines'; title: string; intro: string
@@ -90,7 +95,7 @@ export type JourneySection = { kind: 'journey'; title: string; intro: string; st
 export type PalettesSection = {
   kind: 'palettes'; title: string; intro: string
   /** chips: page-local colours (allowed by the brief for the wedding palettes) */
-  palettes: { name: string; chips: Text[]; note?: string; chosen?: boolean }[]
+  palettes: { name: string; chips: Text[]; note?: Text; chosen?: boolean }[]
   specimen?: { glyph: string; name: string; desc: string }
 }
 /** Salon hang: screens placed on a stage (Figma coordinates), each on its own wire. */
@@ -113,7 +118,7 @@ export type PortraitsSection = {
 /** Paper sketch, an arrow, then the prototype phone (poster image, optional screen recording). */
 export type SketchSection = {
   kind: 'sketch'; title: string; sketch: ImageRef; phone: ImageRef; video?: string; caption: string
-  link: { label: string; href: string | null } // href null: link still to come (shown as a placeholder)
+  link?: { label: string; href: string | null } // href null: link still to come (a placeholder; ship mode removes it)
 }
 /** Gauge dials. `fraction` (0..1) is how far the arc and needle go; `count` animates the number
  *  (`decimals` places, or `time`: count is seconds shown as m:ss). A gauge without `fraction`
@@ -146,19 +151,19 @@ export type TagsSection = { kind: 'tags'; title: string; stage?: string; intro: 
 /** A persona badge on a lanyard, with a quote bubble and a side note. */
 export type BadgeSection = {
   kind: 'badge'; title: string; stage?: string; intro: string
-  persona: { kicker: string; name: string; age: string; role: string; desc: string; photo: ImageRef }
-  quote: Text; quoteNote?: string
+  persona: { kicker: string; name: string; age: string; role: string; desc: string; photo?: ImageRef }
+  quote?: Text; quoteNote?: Text
 }
 /** How might we stickies, and an Impact / Effort matrix with feature pins (x, y: % of the plot). */
 export type HmwSection = {
-  kind: 'hmw'; title: string; stage?: string; questions: Text[]; note?: string; caption: string
+  kind: 'hmw'; title: string; stage?: string; questions: Text[]; note?: Text; caption: string; pinsNote?: Text
   quadrants: [string, string, string, string]; axes: { y: string; x: string }
   pins: { id: string; name: Text; x: number; y: number }[]
 }
 /** An image beside layers that fan out as the section scrolls. */
 export type LayersSection = { kind: 'layers'; title: string; stage?: string; intro: string; flow: ImageRef; layers: { label: string; image: ImageRef }[] }
 /** Question bubbles and a framed certificate. */
-export type CertificateSection = { kind: 'certificate'; title: string; stage?: string; intro: string; questions: Text[]; note?: string; certificate: ImageRef; caption: string }
+export type CertificateSection = { kind: 'certificate'; title: string; stage?: string; intro: string; questions: Text[]; note?: Text; certificate: ImageRef; caption: string }
 
 export type Section = HeroSection | TriptychSection | ProblemGoalsSection | ProcessSection | BeforeAfterSection
   | VitrinesSection | ResultsSection | OverviewSection | JourneySection | PalettesSection | SalonSection | RecognitionSection
@@ -166,12 +171,22 @@ export type Section = HeroSection | TriptychSection | ProblemGoalsSection | Proc
   | ScrollFrameSection | BriefSection | PostcardsSection | ResponsiveSection | LetterSection
   | ShelfSection | TagsSection | BadgeSection | HmwSection | LayersSection | CertificateSection
 
+/** Anchor id per section kind (ticket holes and floor plan rooms jump here). */
+export const SECTION_ID: Record<Section['kind'], string> = {
+  hero: 'hero', triptych: 'hero', problemGoals: 'problem', process: 'process', beforeAfter: 'before-after',
+  vitrines: 'design-system', palettes: 'design-system', results: 'results', overview: 'overview',
+  journey: 'journey', salon: 'ui-design', recognition: 'recognition',
+  phoneVitrine: 'hero', indexCard: 'goal', archive: 'research', portraits: 'personas', sketch: 'prototype', gauges: 'usability',
+  scrollFrame: 'hero', brief: 'overview', postcards: 'features', responsive: 'result', letter: 'learnings',
+  shelf: 'hero', tags: 'empathize', badge: 'define', hmw: 'ideate', layers: 'prototype', certificate: 'test',
+}
+
 export type CaseStudy = {
   id: string
   title: string
   summary: Text
   /** resultLabel: the 4th meta label (default RESULT; Hire Hub: FOCUS) */
-  meta: { year: string; role: Text; tools: string; result: Text; resultLabel?: string }
+  meta: { year: string; role: Text; tools: string; result?: Text; resultLabel?: string }
   /** 'left': the HR-style plaque; 'centered': chapel plaque with inner border, flourish and wax seal.
    *  counter: a split-flap visitor counter beside the plaque (Flexible Benefits).
    *  'sketchbook': a spiral sketchbook spread, meta handwritten on the right page, `note` in red
@@ -179,7 +194,7 @@ export type CaseStudy = {
    *  floorPlan: a floor plan of the stages beside the plaque; a pin marks the stage in view and
    *  each room scrolls to its section (Clean near U). */
   plaque?: { style: 'left' | 'centered' | 'sketchbook'; seal?: string; note?: string; counter?: { label: string; value: number; digits: number; note?: string }
-    floorPlan?: { title: string; note: string; rooms: { label: string; target: string }[] } }
+    floorPlan?: { title: string; note: string; rooms: { label: string; target: string; closed?: boolean }[] } }
   startNote?: string
   sections: Section[]
   /** door: 'folds' sways each curtain fold in turn on hover (Wedding annotation); note: the
@@ -319,9 +334,9 @@ const wedding: CaseStudy = {
       title: 'Design System',
       intro: 'Three palettes explored, one chosen to match the client brand and the romantic tone of the event. Typeface: Sukhumvit Set.',
       palettes: [
-        { name: 'Palette A', note: 'colours are placeholders', chips: [ph('#E9D5CF'), ph('#C99A8C'), ph('#8C5E58'), ph('#3D2B2A')] },
-        { name: 'Palette B', note: 'colours are placeholders', chosen: true, chips: [ph('#F3E6D8'), ph('#D8B98F'), ph('#A47B4F'), ph('#3B3026')] },
-        { name: 'Palette C', note: 'colours are placeholders', chips: [ph('#E6E3EE'), ph('#B8AFCF'), ph('#7C6E9A'), ph('#2F2A3D')] },
+        { name: 'Palette A', note: ph('colours are placeholders'), chips: [ph('#E9D5CF'), ph('#C99A8C'), ph('#8C5E58'), ph('#3D2B2A')] },
+        { name: 'Palette B', note: ph('colours are placeholders'), chosen: true, chips: [ph('#F3E6D8'), ph('#D8B98F'), ph('#A47B4F'), ph('#3B3026')] },
+        { name: 'Palette C', note: ph('colours are placeholders'), chips: [ph('#E6E3EE'), ph('#B8AFCF'), ph('#7C6E9A'), ph('#2F2A3D')] },
       ],
       specimen: { glyph: 'Aa', name: 'Sukhumvit Set', desc: 'Thai and Latin in one family, soft and readable.' },
     },
@@ -548,7 +563,7 @@ const clean: CaseStudy = {
         photo: slot('cleannearu/jane.webp', 'Portrait of Jane, the persona', 200, 240),
       },
       quote: ph('"I want to eat well, I just never have time to plan it."'),
-      quoteNote: 'quote is a placeholder',
+      quoteNote: ph('quote is a placeholder'),
     },
     {
       kind: 'hmw',
@@ -560,8 +575,9 @@ const clean: CaseStudy = {
         ph('How might we keep people motivated day to day?'),
         ph('How might we save time when ordering?'),
       ],
-      note: 'questions are placeholders',
-      caption: 'Ideate: each question became features, then the Impact Effort matrix decided what to build first. Feature pins are placeholders.',
+      note: ph('questions are placeholders'),
+      caption: 'Ideate: each question became features, then the Impact Effort matrix decided what to build first.',
+      pinsNote: ph('Feature pins are placeholders.'),
       quadrants: ['Quick wins', 'Big bets', 'Fill ins', 'Not now'],
       axes: { y: 'IMPACT', x: 'EFFORT' },
       // pin centres from the frame (% of the 460 x 460 plot inside the axes); names to come
@@ -596,7 +612,7 @@ const clean: CaseStudy = {
         ph('How sure were you that your order went through?'),
         ph('What would make you open this app again?'),
       ],
-      note: 'questions are placeholders',
+      note: ph('questions are placeholders'),
       certificate: img(cleanCertificate, 'cleannearu/certificate.webp', 'Certificate of completion for the UX design course', 1200, 849),
       caption: 'UX certification, the course this project came from.',
     },

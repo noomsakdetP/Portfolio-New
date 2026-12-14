@@ -27,7 +27,7 @@ export default function PersonaBadge({ data, no, headingId, sectionId }: { data:
               <span className="cs-badge-clip" aria-hidden="true" />
               <p className="cs-badge-band">{t(p.kicker)}</p>
               <div className="cs-badge-who">
-                <ImageSlot image={p.photo} className="cs-badge-photo" />
+                {p.photo && <ImageSlot image={p.photo} className="cs-badge-photo" />}
                 <div>
                   <h3 className="cs-badge-name">{t(p.name)}</h3>
                   <p className="cs-badge-meta">{t(p.age)}<br />{t(p.role)}</p>
@@ -36,10 +36,12 @@ export default function PersonaBadge({ data, no, headingId, sectionId }: { data:
               <p className="cs-badge-desc">{t(p.desc)}</p>
             </article>
           </div>
-          <figure className="cs-badge-quote">
-            <blockquote><T value={data.quote} as="p" /></blockquote>
-            {data.quoteNote && <figcaption className="cs-ph-note">{t(data.quoteNote)}</figcaption>}
-          </figure>
+          {data.quote && (
+            <figure className="cs-badge-quote">
+              <blockquote><T value={data.quote} as="p" /></blockquote>
+              {data.quoteNote && <figcaption className="cs-ph-note"><T value={data.quoteNote} /></figcaption>}
+            </figure>
+          )}
         </div>
       </div>
     </section>

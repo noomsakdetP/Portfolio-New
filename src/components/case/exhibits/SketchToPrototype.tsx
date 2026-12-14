@@ -28,7 +28,6 @@ export default function SketchToPrototype({ data, no, headingId, sectionId }: { 
     return () => io.disconnect()
   }, [])
 
-  const label = <>{t(data.link.label)}&nbsp;&nbsp;→</>
   return (
     <section className="cs-section cs-sketch" id={sectionId} aria-labelledby={headingId} data-reveal="">
       <div className="cs-wrap">
@@ -54,9 +53,9 @@ export default function SketchToPrototype({ data, no, headingId, sectionId }: { 
                 ) : <ImageSlot image={data.phone} className="cs-proto-img" />}
               </div>
             </div>
-            {data.link.href
-              ? <a className="cs-proto-link" href={data.link.href} target="_blank" rel="noopener noreferrer">{label}</a>
-              : <span className="cs-proto-link" data-placeholder="" title={t('Prototype link to come')}>{label}</span>}
+            {data.link && (data.link.href
+              ? <a className="cs-proto-link" href={data.link.href} target="_blank" rel="noopener noreferrer">{t(data.link.label)}&nbsp;&nbsp;→</a>
+              : <span className="cs-proto-link" data-placeholder="" title={t('Prototype link to come')}>{t(data.link.label)}&nbsp;&nbsp;→</span>)}
           </div>
         </div>
       </div>

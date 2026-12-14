@@ -51,7 +51,7 @@ export default function HmwMatrix({ data, no, headingId, sectionId }: { data: Hm
                 </li>
               ))}
             </ul>
-            {data.note && <p className="cs-ph-note">{t(data.note)}</p>}
+            {data.note && <T value={data.note} as="p" className="cs-ph-note" />}
           </div>
           <figure className="cs-mx">
             <div className="cs-mx-card">
@@ -69,7 +69,7 @@ export default function HmwMatrix({ data, no, headingId, sectionId }: { data: Hm
                 </ul>
               </div>
             </div>
-            <figcaption className="cs-caption cs-mx-caption">{t(data.caption)}</figcaption>
+            <figcaption className="cs-caption cs-mx-caption">{t(data.caption)}{data.pinsNote && <> <T value={data.pinsNote} /></>}</figcaption>
           </figure>
         </div>
       </div>

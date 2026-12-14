@@ -25,7 +25,8 @@ export default function SketchbookPlaque({ cs, no, entered }: { cs: CaseStudy; n
     let id = requestAnimationFrame(() => { id = requestAnimationFrame(() => setOpen(true)) })
     return () => cancelAnimationFrame(id)
   }, [entered])
-  const meta: [string, Text][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
+  const rows: [string, Text | undefined][] = [['YEAR', cs.meta.year], ['ROLE', cs.meta.role], ['TOOLS', cs.meta.tools], [cs.meta.resultLabel ?? 'RESULT', cs.meta.result]]
+  const meta = rows.filter((row): row is [string, Text] => row[1] !== undefined) // ship mode drops a placeholder result
   const note = cs.plaque?.note
   return (
     <div className={`cs-book${open ? ' is-open' : ''}`}>

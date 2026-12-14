@@ -18,14 +18,14 @@ export default function TestCertificate({ data, no, headingId, sectionId }: { da
         <SectionHeader no={no} title={data.title} id={headingId} stage={data.stage} />
         <p className="cs-lede rv rv-body">{t(data.intro)}</p>
         <div className="cs-test-row">
-          <div className="cs-test-qs">
+          {data.questions.length > 0 && <div className="cs-test-qs">
             <ul className="cs-test-list">
               {data.questions.map((q, i) => (
                 <li key={i} className="cs-test-q" style={{ '--i': i } as CSSProperties}><T value={q} as="p" /></li>
               ))}
             </ul>
-            {data.note && <p className="cs-ph-note">{t(data.note)}</p>}
-          </div>
+            {data.note && <T value={data.note} as="p" className="cs-ph-note" />}
+          </div>}
           <figure className="cs-test-cert">
             <GoldFrame className="cs-test-frame">
               <span className="cs-test-paper">

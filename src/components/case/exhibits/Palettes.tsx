@@ -8,7 +8,7 @@
 import './Palettes.css'
 import type { CSSProperties } from 'react'
 import { useT } from '../../../i18n/lang'
-import { textOf, isPh, type PalettesSection } from '../../../data/caseStudies'
+import { textOf, type PalettesSection } from '../../../data/caseStudies'
 import { SectionHeader, T } from '../CaseKit'
 import { CASE_MOTION } from '../motion'
 
@@ -42,7 +42,7 @@ export default function Palettes({ data, no, headingId, sectionId }: { data: Pal
                   ))}
                 </ul>
                 <h3 className="cs-palette-name">{t(p.name)}{p.chosen && <span className="visually-hidden">, {t('chosen')}</span>}</h3>
-                {p.note && <p className="cs-palette-note" {...(p.chips.some(isPh) ? { 'data-placeholder': '' } : {})}>{t(p.note)}</p>}
+                {p.note && <T value={p.note} as="p" className="cs-palette-note" />}
                 {p.chosen && (
                   <span className="cs-rosette" aria-hidden="true">
                     <span className="cs-rosette-tail cs-rosette-tail--l" />

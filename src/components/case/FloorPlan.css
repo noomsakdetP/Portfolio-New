@@ -60,3 +60,7 @@
   .cs-fp-label { margin-top: 2px; font-size: 14px; }
   .cs-fp-note { font-size: 20px; top: 90%; }
 }
+
+/* a stage that is not on show (ship mode): dimmed, not a button */
+.cs-fp-room.is-closed { opacity: 0.4; cursor: default; }
+.cs-fp-room.is-closed:hover .cs-fp-label { text-decoration: none; }
