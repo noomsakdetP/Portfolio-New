@@ -1,0 +1,101 @@
+/* IMPACT Hire Hub 4 key features: postcards that flip to the feature description.
+   Timings: --cm-* / --hh-* from motion.ts. */
+.cs-postcards { padding: 64px 0 70px; }
+.cs-note.cs-note--postcards { position: relative; margin-top: 30px; }
+.cs-note--postcards .cs-note-text { white-space: normal; transform: rotate(-1deg); transform-origin: left center; }
+.cs-pc-list { display: grid; grid-template-columns: repeat(2, 500px); justify-content: space-between; gap: 40px 46px; margin: 98px 0 0; padding: 0; list-style: none; }
+/* the card: drops on and settles at its tilt */
+.cs-pc {
+  height: 310px;
+  perspective: 1400px;
+  opacity: 0;
+  transform: translateY(calc(var(--hh-card-drop) * var(--cm-travel))) rotate(calc(var(--r) * var(--hh-card-settle)));
+  transition: opacity var(--cm-fast) linear calc(var(--i) * var(--hh-card-stagger)), transform var(--hh-card-ms) var(--cm-bounce) calc(var(--i) * var(--hh-card-stagger));
+}
+.cs-pc:nth-child(even) { margin-top: -10px; }
+.cs-postcards.is-in .cs-pc { opacity: 1; transform: rotate(var(--r)); }
+.cs-pc-flip { position: relative; height: 100%; }
+.cs-pc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--cream);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--shadow) 20%, transparent);
+  transition: transform var(--hh-flip-ms) var(--cm-in-out);
+}
+.cs-pc-front {
+  display: grid;
+  grid-template-columns: 286px 6px 1fr;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 17px 20px;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.cs-pc-front.is-button { cursor: pointer; }
+.cs-pc-front:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 4px; }
+.cs-pc-back { transform: rotateY(180deg); display: flex; flex-direction: column; padding: 30px 64px 30px 40px; border-left: 6px solid var(--p-yellow-500); cursor: pointer; }
+.cs-pc-flip.is-flipped .cs-pc-front { transform: rotateY(-180deg); }
+.cs-pc-flip.is-flipped .cs-pc-back { transform: rotateY(0deg); }
+.cs-pc-screen { display: block; height: 276px; overflow: hidden; background: var(--color-bg-surface-strong); }
+.cs-pc-img { object-position: top; }
+.cs-pc-divider { width: 6px; height: 250px; background: var(--p-yellow-500); }
+.cs-pc-side { position: relative; display: flex; flex-direction: column; height: 276px; padding: 0 4px; }
+.cs-pc-stamp {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 80px;
+  border: 2px solid var(--color-primary);
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--color-primary);
+  opacity: 0;
+  transform: scale(var(--hh-stamp-from));
+  transition: opacity var(--hh-stamp-ms) linear, transform var(--hh-stamp-ms) var(--cm-out);
+  transition-delay: calc(var(--i) * var(--hh-card-stagger) + var(--hh-card-ms));
+}
+.cs-postcards.is-in .cs-pc-stamp { opacity: 1; transform: none; }
+.cs-pc-title { display: block; margin: 24px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35; color: var(--color-text-primary); }
+.cs-pc-lines { display: grid; gap: 24px; margin-top: auto; padding-bottom: 6px; }
+.cs-pc-lines span { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--color-text-muted) 70%, transparent); }
+/* the back: number, name, the description */
+.cs-pc-back-no { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; color: var(--color-primary); }
+.cs-pc-back-title { margin: 8px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: var(--color-text-primary); }
+.cs-pc-back-text { margin-top: 16px; font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive; font-size: 21px; line-height: 1.5; color: var(--color-text-primary); }
+.cs-pc-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; font-size: 22px; line-height: 1; color: var(--color-text-muted); cursor: pointer; }
+.cs-pc-close:hover, .cs-pc-close:focus-visible { background: var(--color-bg-surface); color: var(--color-text-primary); outline: none; }
+.cs-pc-close:focus-visible { box-shadow: 0 0 0 2px var(--color-border-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-pc { transform: rotate(var(--r)); transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-pc-stamp { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-pc-face { transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-pc-back { transform: none; opacity: 0; }
+  .cs-pc-flip.is-flipped .cs-pc-front { transform: none; opacity: 0; }
+  .cs-pc-flip.is-flipped .cs-pc-back { opacity: 1; }
+}
+@media (max-width: 1099.98px) {
+  .cs-pc-list { grid-template-columns: minmax(0, 500px); justify-content: center; }
+  .cs-pc:nth-child(even) { margin-top: 0; }
+}
+@media (max-width: 767.98px) {
+  .cs-postcards { padding: 56px 0 56px; }
+  .cs-pc-list { gap: 28px; margin-top: 36px; }
+  .cs-pc { height: auto; aspect-ratio: 500 / 310; min-height: 210px; }
+  .cs-pc-front { grid-template-columns: minmax(0, 1fr) 4px minmax(0, 0.9fr); gap: 10px; height: 100%; padding: 12px; }
+  .cs-pc-screen { height: 100%; }
+  .cs-pc-divider { width: 4px; height: 90%; }
+  .cs-pc-side { height: 100%; padding: 0; }
+  .cs-pc-stamp { width: 44px; height: 54px; font-size: 16px; }
+  .cs-pc-title { margin-top: 10px; font-size: 15px; }
+  .cs-pc-lines { gap: 10px; }
+  .cs-pc-lines span { height: 3px; }
+  .cs-pc-back { padding: 18px 44px 16px 22px; border-left-width: 4px; }
+  .cs-pc-back-title { font-size: 17px; }
+  .cs-pc-back-text { margin-top: 8px; font-size: 15px; line-height: 1.45; }
+}

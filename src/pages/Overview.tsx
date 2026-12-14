@@ -562,7 +562,7 @@ const projects: Record<string, Project> = {
   'clean-near-u': {
     id: 'clean-near-u',
     title: 'Clean near U',
-    subtitle: 'A modern laundry service app focusing on convenience and cleanliness',
+    subtitle: 'A clean food ordering app focusing on convenience and healthy eating',
     tags: ['Mobile UX', 'Service Design', 'App'],
     role: 'UX/UI Designer',
     timeline: '2025',

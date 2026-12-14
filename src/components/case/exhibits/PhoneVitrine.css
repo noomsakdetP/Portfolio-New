@@ -1,0 +1,115 @@
+/* Flexible Benefits 2 phone vitrine. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 2 phones in one vitrine ── */
+.cs-pv { padding: 90px 0 70px; }
+.cs-pv-case { position: relative; width: min(1100px, 100% - 48px); margin: 0 auto; aspect-ratio: 1100 / 640; }
+.cs-pv-glass {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 100%;
+  height: 87.5%;
+  border: 2px solid color-mix(in srgb, var(--cream) 90%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-bg-card) 30%, transparent), color-mix(in srgb, var(--color-bg-card) 8%, transparent) 45%, color-mix(in srgb, var(--color-bg-card) 18%, transparent));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--cm-base) var(--cm-out);
+}
+.cs-pv-glint { position: absolute; left: 0; top: 0; z-index: 4; width: 100%; height: 87.5%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity var(--cm-base) var(--cm-out); }
+.cs-pv-glint::before { /* the two static glints from the frame */
+  content: '';
+  position: absolute;
+  left: 3.6%;
+  top: 5.4%;
+  width: 11%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 2px), color-mix(in srgb, var(--cream) 80%, transparent) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(to top right, transparent 0 30%, transparent 0) no-repeat;
+}
+.cs-pv-glint::after { /* the sweep, once */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--cream) 45%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+@keyframes cs-pv-sweep { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+.cs-pv-case.is-full .cs-pv-glint::after { animation: cs-pv-sweep var(--fx-glint-ms) var(--cm-in-out) 1 both; }
+.cs-pv.is-in .cs-pv-glass, .cs-pv.is-in .cs-pv-glint { opacity: 1; }
+.cs-pv-phones { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; gap: 0.91%; margin: 0; padding: 0; list-style: none; }
+.cs-pv-phones:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 6px; }
+.cs-pv-item {
+  flex: none;
+  width: 21.82%;
+  margin-top: 7.27%;
+  container-type: inline-size;
+  opacity: 0;
+  transform: translateY(calc(var(--fx-rise-from) * var(--cm-travel)));
+  transition: opacity var(--fx-rise-ms) var(--cm-out) calc(var(--cm-base) + var(--rise-at)), transform var(--fx-rise-ms) var(--cm-out) calc(var(--cm-base) + var(--rise-at));
+}
+.cs-pv-item.is-featured { margin-top: 3.64%; }
+.cs-pv.is-in .cs-pv-item { opacity: 1; transform: none; }
+.cs-pv-phone { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.cs-pv-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 240 / 460;
+  overflow: hidden;
+  border: 4.17cqw solid var(--color-bg-inverse);
+  border-radius: 15cqw;
+  background: var(--color-bg-card);
+  box-shadow: 0 14px 26px color-mix(in srgb, var(--shadow) 26%, transparent);
+}
+.is-featured .cs-pv-screen { aspect-ratio: 240 / 500; }
+.cs-pv-img { object-position: top; }
+.cs-pv-screen.is-scroll .cs-pv-img { height: auto; }
+/* 8s scroll + 1s pause (motion.ts flex.vitrine): 8 / 9 = 88.9% */
+@keyframes cs-pv-scroll { 0% { transform: translateY(0); } 88.9%, 100% { transform: translateY(var(--fx-scroll-to)); } }
+.cs-pv-screen.is-scroll .cs-pv-img { animation: cs-pv-scroll var(--fx-scroll-ms) linear infinite; animation-play-state: paused; }
+.cs-pv-screen.is-playing .cs-pv-img { animation-play-state: running; }
+.cs-pv-case:hover .cs-pv-screen .cs-pv-img, .cs-pv-phones:focus-within .cs-pv-screen .cs-pv-img { animation-play-state: paused; }
+.cs-pv-label { margin-top: 20.8%; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); text-align: center; }
+.cs-pv-plinth { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100%; height: 12.5%; background: var(--color-bg-card); border-top: 4px solid color-mix(in srgb, var(--gold) 70%, transparent); box-shadow: 0 10px 20px color-mix(in srgb, var(--shadow) 18%, transparent); }
+/* pause / play for the auto scroll: on the plinth, right end */
+.cs-pv-toggle {
+  position: absolute;
+  right: 3%;
+  bottom: calc(6.25% - 18px);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--cm-fast) var(--cm-out);
+}
+.cs-pv-toggle svg { fill: currentColor; }
+.cs-pv-toggle:hover { background: var(--color-bg-card); }
+.cs-pv-toggle:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-pv-toggle { display: none; } /* nothing scrolls */
+  .cs-pv-item { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-pv-case.is-full .cs-pv-glint::after { animation: none; }
+  .cs-pv-screen.is-scroll .cs-pv-img { animation: none; }
+}
+@media (max-width: 899.98px) { /* swipe carousel */
+  .cs-pv { padding: 56px 0 40px; }
+  .cs-pv-case { width: 100%; aspect-ratio: auto; }
+  .cs-pv-glass, .cs-pv-glint, .cs-pv-plinth { display: none; }
+  .cs-pv-toggle { position: static; margin: 4px 0 0 24px; }
+  .cs-pv-phones { position: static; justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 24px 16px; scroll-padding: 0 24px; scrollbar-width: thin; }
+  .cs-pv-phones:focus-visible { outline-offset: -2px; }
+  .cs-pv-item, .cs-pv-item.is-featured { width: min(240px, 64vw); margin-top: 0; scroll-snap-align: center; transform: none; transition: opacity var(--fx-rise-ms) var(--cm-out) var(--rise-at); }
+  .cs-pv-item .cs-pv-screen, .is-featured .cs-pv-screen { aspect-ratio: 240 / 480; }
+  .cs-pv-label { margin-top: 12px; }
+}

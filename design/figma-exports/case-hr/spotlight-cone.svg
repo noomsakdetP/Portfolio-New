@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="676" height="900" viewBox="0 0 676 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Spotlight cone" d="M290 0H386L676 900H0L290 0Z" fill="url(#paint0_linear_0_118)"/>
+<defs>
+<linearGradient id="paint0_linear_0_118" x1="338" y1="0" x2="338" y2="900" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF5D9" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFF5D9" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

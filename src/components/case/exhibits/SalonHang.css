@@ -1,0 +1,47 @@
+/* IMPACT Wedding 6 salon hang. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 6 UI design: salon hang, wires draw, screens drop and swing onto them ── */
+.cs-salon { padding: 70px 0 110px; }
+.cs-salon-intro { max-width: 620px; }
+.cs-salon-stage { position: relative; width: 100%; margin: 60px 0 0; padding: 0; list-style: none; }
+.cs-salon-item { position: absolute; }
+.cs-salon-wire { position: absolute; left: 0; top: 0; width: 100%; height: var(--wire-h); overflow: visible; }
+.cs-salon-wire path { fill: none; stroke: color-mix(in srgb, var(--color-text-muted) 60%, transparent); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--wd-wire-ms) linear; }
+.cs-salon.is-in .cs-salon-wire path { stroke-dashoffset: 0; }
+.cs-salon-hook { position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--gold); }
+.cs-salon-screen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--wire-h);
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-bg-card);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow) 22%, transparent);
+  cursor: zoom-in;
+  opacity: 0;
+  transform: translateY(var(--wd-drop-from)) rotate(var(--wd-swing-from));
+  transform-origin: 50% 0;
+  transition: transform var(--wd-drop-ms) var(--cm-bounce) var(--drop-at), opacity var(--cm-fast) linear var(--drop-at),
+    rotate var(--wd-tilt-ms) var(--cm-out), translate var(--wd-tilt-ms) var(--cm-out);
+}
+.cs-salon.is-in .cs-salon-screen { opacity: 1; transform: none; }
+.cs-salon-screen:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 4px; }
+.cs-salon-img { object-position: top; }
+@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cs-salon-screen:hover { rotate: var(--wd-tilt); translate: 0 calc(-1 * var(--cm-lift)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-salon-wire path { transition: none; stroke-dashoffset: 0; }
+  .cs-salon-screen { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 767.98px) { /* one column, no wires */
+  .cs-salon { padding: 56px 0 64px; }
+  .cs-salon-stage { display: flex; flex-wrap: wrap; gap: 20px 12px; margin-top: 36px; aspect-ratio: auto !important; }
+  .cs-salon-item { position: static; width: 100% !important; height: auto !important; }
+  .cs-salon-item.is-small { width: calc(50% - 6px) !important; }
+  .cs-salon-wire, .cs-salon-hook { display: none; }
+  .cs-salon-screen { position: relative; display: block; width: 100%; aspect-ratio: var(--ar); transform: none; transition: opacity var(--wd-drop-ms) var(--cm-out); }
+}
