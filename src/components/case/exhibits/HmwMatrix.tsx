@@ -25,7 +25,7 @@ function Pin({ pin, i }: { pin: HmwSection['pins'][number]; i: number }) {
   }, [hidden])
   const name = t(textOf(pin.name))
   return (
-    <li className={`cs-mx-pin${hidden ? ' is-quiet' : ''}${pin.x > 60 ? ' is-right' : ''}`}
+    <li className={`cs-mx-pin${hidden ? ' is-quiet' : ''}${pin.x > 60 ? ' is-right' : pin.x < 30 ? ' is-left' : ''}`}
       style={{ '--x': `${pin.x}%`, '--y': `${pin.y}%`, '--i': i } as CSSProperties}
       onMouseLeave={() => setHidden(false)}>
       <button type="button" className="cs-mx-dot" aria-label={`${pin.id}: ${name}`}

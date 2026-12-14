@@ -13,6 +13,7 @@
  * with a 'placeholder' badge. VITE_SHOW_PLACEHOLDERS=true|false overrides either way.
  */
 
+import hrBanner from '../assets/project-banner.webp'
 import vitrineButton from '../assets/cases/hr/vitrines/button.webp'
 import vitrineDatePicker from '../assets/cases/hr/vitrines/date-picker.webp'
 import vitrineAlert from '../assets/cases/hr/vitrines/alert.webp'
@@ -54,6 +55,9 @@ import cleanMockup from '../assets/cases/cleannearu/mockup.webp'
 import cleanWireframe from '../assets/cases/cleannearu/wireframe.webp'
 import cleanUi from '../assets/cases/cleannearu/ui-design.webp'
 import cleanCertificate from '../assets/cases/cleannearu/certificate.webp'
+
+// The HR dashboard replaces the banner as the hero as soon as the file exists (no code change).
+const hrDashboard = Object.values(import.meta.glob<string>('../assets/cases/hr/dashboard.webp', { eager: true, import: 'default' }))[0] as string | undefined
 
 /** A placeholder from the design, kept as-is until the real content exists. */
 export type Ph = { ph: string }
@@ -215,9 +219,11 @@ const hr: CaseStudy = {
   },
   startNote: 'start here, it takes 10 seconds',
   sections: [
-    {
+    // Until hr/dashboard.webp exists: the real date picker screen (project-banner), without the
+    // audio guide pins (they describe the dashboard). Check the dashboard's width / height when it lands.
+    hrDashboard ? {
       kind: 'hero',
-      image: slot('src/assets/cases/hr/dashboard.webp', 'Employee dashboard, Phase 2', 1920, 1200),
+      image: img(hrDashboard, 'src/assets/cases/hr/dashboard.webp', 'Employee dashboard, Phase 2', 1920, 1200),
       caption: 'Fig. 1   Employee dashboard, Phase 2',
       zoomNote: 'hover to zoom in',
       hotspots: [
@@ -225,6 +231,12 @@ const hr: CaseStudy = {
         { x: 64.4, y: 46.3, title: ph('Audio guide 2: title to come'), text: ph('Audio guide 2: description to come.') },
         { x: 33.1, y: 81.3, title: ph('Audio guide 3: title to come'), text: ph('Audio guide 3: description to come.') },
       ],
+    } : {
+      kind: 'hero',
+      image: img(hrBanner, 'project-banner.webp', 'Date picker component in the HR design system Storybook', 1895, 906),
+      caption: 'Fig. 1   Date picker, HR System Phase 2',
+      zoomNote: 'hover to zoom in',
+      hotspots: [],
     },
     {
       kind: 'problemGoals',
@@ -569,25 +581,25 @@ const clean: CaseStudy = {
       kind: 'hmw',
       title: 'How might we',
       stage: 'STAGE 3 OF 5',
+      // the 3 real questions and the matrix items from the old case study (Figma had 4 placeholder
+      // questions and 6 placeholder pins). Pins sit in their quadrant; the spot inside it is layout only.
       questions: [
-        ph('How might we make healthy food the easy choice?'),
-        ph('How might we help people understand their own numbers?'),
-        ph('How might we keep people motivated day to day?'),
-        ph('How might we save time when ordering?'),
+        'How might we make healthy food more convenient and accessible for busy people?',
+        'How might we make staying healthy feel fun and less forced?',
+        'How might we encourage people who have failed before to try again with confidence?',
       ],
-      note: ph('questions are placeholders'),
       caption: 'Ideate: each question became features, then the Impact Effort matrix decided what to build first.',
-      pinsNote: ph('Feature pins are placeholders.'),
       quadrants: ['Quick wins', 'Big bets', 'Fill ins', 'Not now'],
       axes: { y: 'IMPACT', x: 'EFFORT' },
-      // pin centres from the frame (% of the 460 x 460 plot inside the axes); names to come
       pins: [
-        { id: 'A', name: ph('Feature A'), x: 16.3, y: 20.7 },
-        { id: 'B', name: ph('Feature B'), x: 33.7, y: 33.7 },
-        { id: 'C', name: ph('Feature C'), x: 68.5, y: 22.8 },
-        { id: 'D', name: ph('Feature D'), x: 22.8, y: 75 },
-        { id: 'E', name: ph('Feature E'), x: 79.3, y: 81.5 },
-        { id: 'F', name: ph('Feature F'), x: 40.2, y: 14.1 },
+        { id: 'A', name: 'Progress tracker (e.g., steps, water intake, calories)', x: 16.3, y: 20.7 },
+        { id: 'B', name: 'Personalized meal suggestions', x: 33.7, y: 33.7 },
+        { id: 'C', name: 'Health tips and quick nutrition advice', x: 40.2, y: 14.1 },
+        { id: 'D', name: 'Dynamic meal plans based on lifestyle and body goals', x: 62, y: 18 },
+        { id: 'E', name: 'Full meal delivery integration with partner restaurants', x: 82, y: 30 },
+        { id: 'F', name: 'Motivation engine using gamification or community', x: 68.5, y: 40 },
+        { id: 'G', name: 'Minor aesthetic features or micro interactions', x: 22.8, y: 75 },
+        { id: 'H', name: 'Features that add complexity without value', x: 79.3, y: 81.5 },
       ],
     },
     {

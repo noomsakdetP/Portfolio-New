@@ -108,7 +108,8 @@ export default function HeroArtwork({ hero, headingId, sectionId }: { hero: Hero
       <span className="cs-lamp" aria-hidden="true" />
       <img ref={coneRef} className="cs-cone" src={spotlightCone} alt="" aria-hidden="true" width={676} height={900} decoding="async" />
       <GoldFrame className="cs-hero-frame rv rv-media">
-        <div ref={artRef} className={`cs-hero-art${inView ? ' is-pulsing' : ''}`} onPointerMove={onMove} onPointerLeave={hideLens}>
+        {/* the frame takes the artwork's own shape (960 x 600 in Figma, the dashboard's ratio) */}
+        <div ref={artRef} className={`cs-hero-art${inView ? ' is-pulsing' : ''}`} style={{ aspectRatio: `${hero.image.width} / ${hero.image.height}` }} onPointerMove={onMove} onPointerLeave={hideLens}>
           <ImageSlot image={hero.image} className="cs-hero-img" />
           {hero.hotspots.map((h, i) => (
             <button key={i} type="button" className="cs-pin" style={{ left: `${h.x}%`, top: `${h.y}%` }}
