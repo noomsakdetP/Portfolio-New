@@ -1,6 +1,6 @@
 /**
  * The collection on /projects (Figma: Projects v2 / Desktop, 441:2696), newest first,
- * in the order the works hang on the wall. Case studies live in src/pages/Overview.tsx.
+ * in the order the works hang on the wall. Case studies live in src/data/caseStudies.ts.
  */
 import imgHrSystem from '../assets/project-banner.webp'
 import imgImpactWedding from '../assets/12.webp'
