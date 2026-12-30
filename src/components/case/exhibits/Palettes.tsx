@@ -1,9 +1,10 @@
 /**
- * Wedding 5 Design System (Figma 473:2883): three palette cards and a type specimen.
+ * Wedding 5 Design System (Figma 473:2883): palette cards and a type specimen. Figma draws three
+ * cards; only the chosen palette still exists, so the data has one, with its shades in groups.
  * Cards fade up (100ms stagger); each card's colour chips fill left to right (scaleX 0 -> 1,
  * 300ms, 60ms stagger). The chosen card then lifts 20px to rest above the others (400ms out) and its rosette spins in
  * (rotate -30deg -> 0 + scale 0 -> 1, 500ms bounce). The "Aa" specimen fades in last.
- * Chip colours are page-local (allowed by the brief) and still placeholders in the data.
+ * Chip colours are page-local (allowed by the brief).
  */
 import './Palettes.css'
 import type { CSSProperties } from 'react'
@@ -18,7 +19,7 @@ export default function Palettes({ data, no, headingId, sectionId }: { data: Pal
   const cardMs = CASE_MOTION.duration.base
   // timeline: cards, then chips, then the chosen lift + rosette, then the specimen
   const chipsAt = (i: number) => i * m.cardStagger + cardMs / 2
-  const maxChips = Math.max(...data.palettes.map((p) => p.chips.length))
+  const maxChips = Math.max(...data.palettes.map((p) => p.groups.reduce((n, g) => n + g.chips.length, 0)))
   const liftAt = chipsAt(data.palettes.length - 1) + (maxChips - 1) * m.chipStagger + m.chipMs
   const rosetteAt = liftAt + m.liftMs / 2
   const specimenAt = rosetteAt + m.rosetteMs
@@ -33,15 +34,23 @@ export default function Palettes({ data, no, headingId, sectionId }: { data: Pal
             {data.palettes.map((p, i) => (
               <li key={p.name} className={`cs-palette${p.chosen ? ' is-chosen' : ''}`}
                 style={{ '--card-at': `${i * m.cardStagger}ms` } as CSSProperties}>
-                <ul className="cs-chips" aria-label={`${t(p.name)} ${t('colours')}`}>
-                  {p.chips.map((c, j) => (
-                    <li key={j} className="cs-chip-swatch"
-                      style={{ '--chip': textOf(c), '--chip-at': `${chipsAt(i) + j * m.chipStagger}ms` } as CSSProperties}>
-                      <T value={c} className="visually-hidden" />
-                    </li>
-                  ))}
-                </ul>
                 <h3 className="cs-palette-name">{t(p.name)}{p.chosen && <span className="visually-hidden">, {t('chosen')}</span>}</h3>
+                {p.groups.map((g, gi) => {
+                  const before = p.groups.slice(0, gi).reduce((n, x) => n + x.chips.length, 0) // chips fill one after another across groups
+                  return (
+                    <div key={g.label} className="cs-chip-group">
+                      <p className="cs-chip-label">{t(g.label)}</p>
+                      <ul className="cs-chips" aria-label={`${t(g.label)} ${t('colours')}`}>
+                        {g.chips.map((c, j) => (
+                          <li key={j} className="cs-chip-swatch"
+                            style={{ '--chip': textOf(c), '--chip-at': `${chipsAt(i) + (before + j) * m.chipStagger}ms` } as CSSProperties}>
+                            <T value={c} className="visually-hidden" />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                })}
                 {p.note && <T value={p.note} as="p" className="cs-palette-note" />}
                 {p.chosen && (
                   <span className="cs-rosette" aria-hidden="true">

@@ -98,8 +98,8 @@ export type OverviewSection = { kind: 'overview'; title: string; quote: string; 
 export type JourneySection = { kind: 'journey'; title: string; intro: string; steps: { title: string; image: ImageRef }[] }
 export type PalettesSection = {
   kind: 'palettes'; title: string; intro: string
-  /** chips: page-local colours (allowed by the brief for the wedding palettes) */
-  palettes: { name: string; chips: Text[]; note?: Text; chosen?: boolean }[]
+  /** chips: page-local colours (allowed by the brief for the wedding palettes), in labelled groups of shades */
+  palettes: { name: string; groups: { label: string; chips: Text[] }[]; note?: Text; chosen?: boolean }[]
   specimen?: { glyph: string; name: string; desc: string }
 }
 /** Salon hang: screens placed on a stage (Figma coordinates), each on its own wire. */
@@ -344,11 +344,18 @@ const wedding: CaseStudy = {
     {
       kind: 'palettes',
       title: 'Design System',
-      intro: 'Three palettes explored, one chosen to match the client brand and the romantic tone of the event. Typeface: Sukhumvit Set.',
+      // the old page's text. Only the final palette still exists: its colours are sampled from
+      // Typography.png (the hex labels printed there don't match its swatches; Secondary repeats a shade there too)
+      intro: 'Three distinct color palettes were explored to provide visual flexibility, and a final palette was selected that best represented the client\'s brand and the nature of the event. The result is a cohesive and emotionally engaging UI that elevates the digital wedding planning experience.',
       palettes: [
-        { name: 'Palette A', note: ph('colours are placeholders'), chips: [ph('#E9D5CF'), ph('#C99A8C'), ph('#8C5E58'), ph('#3D2B2A')] },
-        { name: 'Palette B', note: ph('colours are placeholders'), chosen: true, chips: [ph('#F3E6D8'), ph('#D8B98F'), ph('#A47B4F'), ph('#3B3026')] },
-        { name: 'Palette C', note: ph('colours are placeholders'), chips: [ph('#E6E3EE'), ph('#B8AFCF'), ph('#7C6E9A'), ph('#2F2A3D')] },
+        {
+          name: 'Final palette', chosen: true,
+          groups: [
+            { label: 'Primary', chips: ['#E6C7BB', '#D8AC9B', '#C38770'] },
+            { label: 'Secondary', chips: ['#EBB8B6', '#EBB8B6', '#CE6965'] },
+            { label: 'Third', chips: ['#FBEAD1', '#F7D9B1', '#F2BD7F'] },
+          ],
+        },
       ],
       specimen: { glyph: 'Aa', name: 'Sukhumvit Set', desc: 'Thai and Latin in one family, soft and readable.' },
     },

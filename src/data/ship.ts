@@ -49,7 +49,7 @@ function prune(s: Section): Section | null {
       return steps.length >= 2 ? { ...s, steps } : null
     }
     case 'palettes': { // the intro talks about the palettes, so no real palette: no section
-      const palettes = some(s.palettes.filter((p) => p.chips.every(ok)).map((p) => ({ ...p, note: opt(p.note) })))
+      const palettes = some(s.palettes.filter((p) => p.groups.every((g) => g.chips.every(ok))).map((p) => ({ ...p, note: opt(p.note) })))
       return palettes && { ...s, palettes }
     }
     case 'salon': {
