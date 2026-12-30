@@ -25,11 +25,14 @@ Commands: `npm run dev`, `npm run build` (type check + build), `npm run lint`.
 ## Status
 Last updated: 2026-12-30
 
-- Branch `feat/case-studies-v2`, PR 3 to main: open, not merged. Its description lists all missing assets.
-- Done: Clean near U Ideate uses the 3 real questions (3 sticky notes) and the 8 real matrix items; the stage and its floor plan room are visible (81b463b).
-- Hidden: IMPACT Wedding Design System. `Typography.png` shows one colour system (Primary, Secondary and Third with 3 colours each, plus greys), not 3 palettes of 4. Needs the real palettes.
+- Branch `feat/case-studies-v2`, PR 3 to main: open, not merged.
+- Clean near U: 3 real questions; the matrix holds the 8 Thai workshop ideas from `Impact-Effort.png`, translated, in the image's quadrants (Optional and Avoid are empty there too). Quadrant names from the old page. Year 2025 (certificate).
+- IMPACT Wedding: Design System is visible with the one real palette, sampled from `Typography.png`. Don't add other palettes unless real ones turn up.
+- HR System: the hero is `project-banner.webp` without audio guide pins until `src/assets/cases/hr/dashboard.webp` exists, which then takes over by itself.
+- Gallery order: Grant Management, Student Activity, HR System, Clean near U, IMPACT Wedding, Flexible Benefits, IMPACT Hire Hub (oldest, "where it all started").
 
-Open conflicts:
-- Clean near U matrix: the 8 items in the old page's text differ from the 8 Thai notes in its image (`Impact-Effort.png`). The site uses the text.
-- Clean near U quadrant names: Figma "Fill ins" / "Not now", old page "Optional" / "Avoid". The site uses Figma.
-- Clean near U year: Figma 2023, old page and certificate 2025. The site uses 2023.
+Code differs from Figma on purpose (owner's decisions): Wedding palettes (Figma has 3 placeholders), Clean near U year, matrix and quadrant names, gallery order and year marks.
+
+Open:
+- `package-lock.json`: the committed file is missing `@emnapi/core` and `@emnapi/runtime`, so `npm ci` fails. `npm install` adds them (no version changes); not committed yet.
+- Still missing assets and texts: see the PR 3 description.
