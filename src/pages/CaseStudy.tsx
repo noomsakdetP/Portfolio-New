@@ -5,8 +5,8 @@
  * triptych, the phone vitrine, the scrolling frame and the phone shelf are unnumbered artworks.
  * Content: src/data/caseStudies.ts. Motion: src/components/case/motion.ts.
  *
- * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the older
- * Overview page for the others until they are rebuilt.
+ * Route /projects/:projectId renders this template for ids in CASE_STUDIES and the not-found
+ * page for anything else.
  */
 import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
@@ -22,7 +22,7 @@ import NextDoor from '../components/case/NextDoor'
 import TicketProgress, { type TicketStop } from '../components/case/TicketProgress'
 import { CASE_MOTION, caseMotionVars } from '../components/case/motion'
 import { useRevealRoot } from '../components/case/useCaseReveal'
-import Overview from './Overview'
+import NotFound from './NotFound'
 import '../components/case/case.css'
 
 // Exhibits load per page: a page only downloads the exhibits its data uses.
@@ -59,9 +59,9 @@ const TestCertificate = lazyTracked(() => import('../components/case/exhibits/Te
 
 export default function CaseStudyRoute() {
   const { projectId = '' } = useParams<{ projectId: string }>()
-  const raw = CASE_STUDIES[projectId]
+  const raw = Object.hasOwn(CASE_STUDIES, projectId) ? CASE_STUDIES[projectId] : undefined // not "constructor" etc.
   const cs = raw && (SHOW_PLACEHOLDERS ? raw : shipCase(raw))
-  return cs ? <CaseStudyPage key={cs.id} cs={cs} /> : <Overview />
+  return cs ? <CaseStudyPage key={cs.id} cs={cs} /> : <NotFound />
 }
 
 function CaseStudyPage({ cs }: { cs: CaseStudy }) {

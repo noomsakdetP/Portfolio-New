@@ -1,0 +1,89 @@
+/* Not found page (Figma 510:3098). The wall, shared vars and the plaque reveal come from
+   case.css; timings from motion.ts. Desktop follows the 1440 x 900 frame. */
+.nf { --nf-scale: 1; }
+.nf-stage {
+  display: grid;
+  grid-template-columns: 420px 560px;
+  justify-content: center;
+  align-items: start;
+  column-gap: 100px;
+  min-height: 828px; /* 900 minus the navbar */
+  padding: 118px 0 108px;
+}
+
+/* ── the plaque (second column on desktop, first in reading order) ── */
+.nf-plaque { grid-area: 1 / 2; margin: 60px 0 0; padding: 48px 42px 48px 48px; border: 0; }
+.nf-plaque .cs-plaque-rule { inset: 0 auto 0 0; border-radius: 4px 0 0 4px; }
+.nf-title { margin: 10px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -0.8px; color: var(--color-text-primary); }
+.nf-text { margin: 30px 0 0; max-width: 460px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 18px; line-height: 1.75; color: var(--color-text-muted); }
+.nf-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 47px; }
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1.5px solid var(--color-text-primary);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: background-color var(--cm-fast) var(--cm-out), color var(--cm-fast) var(--cm-out);
+}
+.nf-btn--primary { min-width: 220px; background: var(--color-text-primary); color: var(--cream); }
+.nf-btn:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 4px; }
+@media (hover: hover) {
+  .nf-btn:hover { background: var(--color-text-primary); color: var(--cream); }
+  .nf-btn--primary:hover { background: var(--color-bg-inverse-raised); }
+}
+
+/* ── the empty spot: a paler patch of wall where a work used to hang ── */
+.nf-spot { grid-area: 1 / 1; position: relative; width: calc(420px * var(--nf-scale)); height: calc(520px * var(--nf-scale)); }
+.nf-patch { position: absolute; inset: 0; border-radius: 2px; background: var(--cream); box-shadow: inset 0 0 24px color-mix(in srgb, var(--color-text-muted) 18%, transparent); }
+.nf-outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 10 8; }
+.nf-wire { position: absolute; left: 50%; top: calc(-50.75px * var(--nf-scale)); width: calc(141.5px * var(--nf-scale)); height: auto; translate: -50% 0; overflow: visible; }
+.nf-wire path { stroke: var(--color-text-muted); }
+.nf-nail { position: absolute; left: 50%; top: calc(-58px * var(--nf-scale)); width: calc(16px * var(--nf-scale)); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--gold); box-shadow: 0 2px 4px color-mix(in srgb, var(--shadow) 35%, transparent); }
+.nf-code { position: absolute; left: 0; right: 0; top: calc(210px * var(--nf-scale)); margin: 0; font-family: 'Hanken Grotesk', sans-serif; font-weight: 700; font-size: calc(80px * var(--nf-scale)); line-height: 0.6; text-align: center; color: var(--gold); }
+.nf-note { left: 41px; top: 559px; }
+.nf-note .cs-note-text { font-size: 26px; rotate: 3deg; }
+.nf-arrow { left: 338.5px; top: -33.5px; width: 41.6px; height: 37.8px; }
+
+/* ── enter ── */
+.nf-wire, .nf-nail { opacity: 0; transition: opacity var(--nf-hang-ms) var(--cm-out); }
+.nf-patch, .nf-outline { opacity: 0; transition: opacity var(--nf-spot-ms) var(--cm-out) var(--nf-spot-delay); }
+.nf-code { opacity: 0; transition: opacity var(--nf-code-ms) var(--cm-out) var(--nf-code-delay); }
+.nf-note .rv-note { transition-delay: var(--nf-note-delay); }
+.nf-note .ca-draw { transition-delay: var(--nf-arrow-delay); }
+.nf.is-entered :is(.nf-wire, .nf-nail, .nf-patch, .nf-outline, .nf-code) { opacity: 1; }
+.nf.is-entered .rv-note { clip-path: inset(-20% 0 -20% 0); }
+.nf.is-entered .ca-draw { stroke-dashoffset: 0; }
+
+/* the frame's two columns don't fit: plaque first, the spot below at 70%, no hand note */
+@media (max-width: 1179.98px) {
+  .nf { --nf-scale: 0.7; }
+  .nf-stage { grid-template-columns: min(560px, 100% - 48px); row-gap: 104px; min-height: 0; padding: 64px 0 80px; }
+  .nf-plaque { grid-area: auto; margin: 0; }
+  .nf-spot { grid-area: auto; justify-self: center; }
+  .nf-note { display: none; }
+}
+@media (max-width: 767.98px) {
+  .nf-stage { padding-top: 40px; }
+  .nf-plaque { padding: 36px 24px 32px 30px; }
+  .nf-title { font-size: 34px; }
+  .nf-text { margin-top: 20px; }
+  .nf-actions { margin-top: 32px; }
+  .nf-btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-wire, .nf-nail, .nf-patch, .nf-outline, .nf-code { transition: opacity var(--cm-reduced-ms) linear; }
+  .nf-note .rv-note { transition-delay: 0s; }
+  .nf.is-entered .rv-note { opacity: 1; }
+  .nf-arrow { opacity: 0; transition: opacity var(--cm-reduced-ms) linear; }
+  .nf.is-entered .nf-arrow { opacity: 1; }
+  .nf-btn { transition: none; }
+}
