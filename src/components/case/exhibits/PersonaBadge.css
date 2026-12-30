@@ -1,0 +1,83 @@
+/* Clean near U Define: persona badge on a lanyard. Timings: --cm-* / --cn-* from motion.ts. */
+.cs-badge { padding: 80px 0 80px; }
+.cs-badge-row { display: grid; grid-template-columns: 300px 320px 320px; justify-content: space-between; align-items: center; margin-top: 10px; }
+.cs-badge-intro { margin: 0; padding-top: 220px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 16px; line-height: 1.6; color: var(--color-text-muted); }
+.cs-badge-hang { position: relative; padding-top: 220px; }
+.cs-badge-straps { position: absolute; top: 0; left: 50px; width: 220px; height: 220px; overflow: visible; }
+.cs-badge-straps path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--cn-strap-ms) var(--cm-out);
+}
+.cs-badge.is-in .cs-badge-straps path { stroke-dashoffset: 0; }
+.cs-badge-card {
+  position: relative;
+  z-index: 1;
+  width: 320px;
+  min-height: 400px;
+  border-radius: 14px;
+  background: var(--color-bg-card);
+  box-shadow: 0 16px 28px color-mix(in srgb, var(--shadow) 22%, transparent);
+  transform-origin: 50% -14px;
+  opacity: 0;
+  translate: 0 calc(var(--cn-badge-from) * var(--cm-travel));
+  transition: opacity var(--cm-fast) linear var(--cn-strap-ms), translate var(--cm-base) var(--cm-out) var(--cn-strap-ms);
+}
+.cs-badge.is-in .cs-badge-card { opacity: 1; translate: 0 0; animation: cs-badge-swing var(--cn-badge-ms) ease-out var(--cn-strap-ms) both; }
+@keyframes cs-badge-swing {
+  0% { rotate: 0deg; }
+  20% { rotate: 8deg; }
+  42% { rotate: -5deg; }
+  64% { rotate: 3deg; }
+  84% { rotate: -1deg; }
+  100% { rotate: 0deg; }
+}
+.cs-badge-clip { position: absolute; top: -14px; left: 50%; width: 56px; height: 18px; margin-left: -28px; border-radius: 4px; background: var(--color-text-muted); }
+.cs-badge-band { margin: 0; padding: 18px 22px; border-radius: 14px 14px 0 0; background: var(--color-primary); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.6px; color: var(--color-text-on-inverse); }
+.cs-badge-who { display: flex; gap: 18px; align-items: flex-start; padding: 22px 22px 0; }
+.cs-badge-who .cs-badge-photo { flex: none; width: 100px; height: 120px; border-radius: 6px; object-fit: cover; }
+.cs-badge-who .cs-slot.cs-badge-photo { padding: 6px; }
+.cs-badge-who .cs-slot.cs-badge-photo .cs-slot-label { font-size: 9px; }
+.cs-badge-who .cs-slot.cs-badge-photo .cs-slot-file { font-size: 8px; word-break: break-all; }
+.cs-badge-name { margin: 6px 0 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--color-text-primary); }
+.cs-badge-meta { margin: 6px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.5; color: var(--color-text-muted); }
+.cs-badge-desc { margin: 0; padding: 18px 22px 24px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.65; color: var(--color-text-primary); }
+/* the quote bubble pops in from its bottom left corner */
+.cs-badge-quote {
+  align-self: start;
+  margin: 240px 0 0;
+  padding: 26px 26px 22px;
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--shadow) 16%, transparent);
+  transform-origin: 0 100%;
+  opacity: 0;
+  scale: var(--cn-bubble-from);
+  transition: opacity var(--cn-bubble-ms) linear, scale var(--cn-bubble-ms) var(--cm-bounce);
+  transition-delay: calc(var(--cn-strap-ms) + var(--cn-badge-ms) * 0.6);
+}
+.cs-badge-quote blockquote { margin: 0; font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive; font-size: 24px; line-height: 1.45; color: var(--color-text-primary); }
+.cs-badge-quote blockquote p { margin: 0; }
+.cs-badge.is-in .cs-badge-quote { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-badge-straps path { stroke-dashoffset: 0; transition: none; }
+  .cs-badge-card { translate: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-badge.is-in .cs-badge-card { animation: none; }
+  .cs-badge-quote { scale: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1099.98px) {
+  .cs-badge-row { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 28px; }
+  .cs-badge-intro { padding-top: 0; }
+  .cs-badge-quote { margin-top: 0; }
+}
+@media (max-width: 767.98px) {
+  .cs-badge { padding: 56px 0 56px; }
+  .cs-badge-hang { padding-top: 150px; }
+  .cs-badge-straps { left: 50%; width: 160px; height: 150px; margin-left: -80px; }
+  .cs-badge-card { width: 100%; min-height: 0; }
+  .cs-badge-quote blockquote { font-size: 20px; }
+}

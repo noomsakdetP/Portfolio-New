@@ -1,0 +1,88 @@
+/* Clean near U Empathize: fact tags on a rail. Timings: --cm-* / --cn-* from motion.ts. */
+.cs-tags { padding: 80px 0 70px; }
+.cs-tags-stage { position: relative; margin-top: 56px; }
+.cs-tags-rail {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--cn-rail-ms) var(--cm-out);
+}
+.cs-tags.is-in .cs-tags-rail { transform: none; }
+.cs-tags-list { display: flex; justify-content: space-between; margin: 0; padding: 0 18px; list-style: none; counter-reset: none; }
+.cs-tag {
+  --string: 60px;
+  --start: calc(var(--cn-rail-ms) + var(--i) * var(--cn-tag-stagger));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 187px;
+  transform-origin: 50% 0;
+  rotate: var(--cn-swing-from);
+  opacity: 0;
+  transition: opacity var(--cm-fast) linear calc(var(--start) + var(--cn-string-ms));
+}
+.cs-tag.is-long { --string: 100px; }
+.cs-tag-string {
+  width: 2px;
+  height: var(--string);
+  background: color-mix(in srgb, var(--color-text-muted) 80%, transparent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform var(--cn-string-ms) var(--cm-out) var(--start);
+}
+.cs-tag-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 187px;
+  height: 196px;
+  margin-top: -2px;
+  padding: 44px 20px 20px;
+  border-radius: 34px 34px 6px 6px;
+  background: var(--cream);
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--shadow) 18%, transparent);
+  rotate: var(--r);
+}
+.cs-tag-eyelet { position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border: 3px solid var(--gold); border-radius: 50%; background: var(--color-bg-page); }
+.cs-tag-no { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; color: var(--color-primary); }
+.cs-tag-text { margin-top: 8px; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.35; color: var(--color-text-primary); }
+.cs-tags.is-in .cs-tag-string { transform: none; }
+.cs-tags.is-in .cs-tag { opacity: 1; animation: cs-tag-swing var(--cn-swing-ms) var(--cm-out) calc(var(--start) + var(--cn-string-ms)) both, cs-tag-sway var(--cn-sway-ms) ease-in-out calc(var(--start) + var(--cn-string-ms) + var(--cn-swing-ms) + var(--i) * 350ms) infinite; }
+/* first animation swings in and settles; the sway starts from rest (0deg) */
+@keyframes cs-tag-swing {
+  0% { rotate: var(--cn-swing-from); }
+  35% { rotate: calc(var(--cn-swing-from) * -0.5); }
+  60% { rotate: calc(var(--cn-swing-from) * 0.25); }
+  82% { rotate: calc(var(--cn-swing-from) * -0.1); }
+  100% { rotate: 0deg; }
+}
+@keyframes cs-tag-sway {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: var(--cn-sway); }
+  75% { rotate: calc(-1 * var(--cn-sway)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-tags-rail, .cs-tag-string { transform: none; transition: none; }
+  .cs-tag { rotate: 0deg; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-tags.is-in .cs-tag { animation: none; }
+}
+@media (max-width: 1099.98px) {
+  .cs-tags-list { padding: 0 6px; gap: 12px; }
+  .cs-tag, .cs-tag-card { width: auto; flex: 1 1 0; min-width: 0; }
+  .cs-tag-card { flex: none; width: 100%; height: auto; min-height: 180px; padding: 40px 14px 16px; }
+  .cs-tag-text { font-size: 15px; }
+}
+@media (max-width: 767.98px) {
+  .cs-tags { padding: 56px 0 48px; }
+  .cs-tags-stage { margin-top: 32px; }
+  .cs-tags-rail { display: none; }
+  .cs-tags-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding: 0; }
+  .cs-tag-string { display: none; }
+  .cs-tag { transform-origin: 50% 12px; }
+  .cs-tag-card { min-height: 150px; }
+  .cs-tag-text { font-size: 15px; }
+}

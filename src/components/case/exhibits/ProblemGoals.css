@@ -1,0 +1,31 @@
+/* HR System 3 problem & goals. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ═══ 3 PROBLEM & GOALS ═══ */
+.cs-pg { padding: 90px 0 110px; }
+.cs-pg-card {
+  position: relative;
+  width: min(1000px, 100% - 32px);
+  margin: 0 auto;
+  padding: 48px 64px 72px;
+  background: var(--cream);
+  border-radius: 2px;
+  filter: drop-shadow(0 14px 15px color-mix(in srgb, var(--shadow) 20%, transparent));
+  transform: rotate(1.2deg);
+}
+.cs-washi { position: absolute; left: 50%; top: -15px; width: 120px; height: 30px; margin-left: -60px; background: color-mix(in srgb, var(--gold) 45%, transparent); transform: rotate(-2deg); }
+.cs-pg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; margin-top: 54px; }
+.cs-pg-sub { position: relative; display: inline-block; margin: 0 0 22px; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: var(--color-text-primary); }
+.cs-pg-sub--goals { padding: 0 6px; }
+.cs-pg-circle { position: absolute; left: -24px; top: -4px; width: 124px; height: 31px; overflow: visible; }
+.cs-hand-list { list-style: none; counter-reset: hand; display: flex; flex-direction: column; gap: 22px; padding: 0; margin: 0; }
+.cs-hand-list li { position: relative; padding-left: 32px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 16px; line-height: 1.5; color: var(--color-text-primary); counter-increment: hand; }
+.cs-hand-list li::before { content: counter(hand); position: absolute; left: 0; top: -6px; font-family: 'Architects Daughter', cursive; font-size: 24px; line-height: 1.3; color: var(--gold); }
+.cs-pg-card .rv-underline path { stroke: var(--gold); }
+.cs-pg-card.is-in .cs-pg-circle path { stroke-dashoffset: 0; }
+.cs-pg-circle path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--cm-slow) var(--cm-out) 400ms; }
+@media (prefers-reduced-motion: reduce) { .cs-pg-circle path { transition: none; stroke-dashoffset: 0; } }
+@media (max-width: 767.98px) {
+  .cs-pg { padding: 56px 0 72px; }
+  .cs-pg-card { padding: 40px 22px 40px; transform: rotate(0.6deg); }
+  .cs-pg-cols { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+}

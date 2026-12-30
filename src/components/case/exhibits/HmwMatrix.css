@@ -1,0 +1,113 @@
+/* Clean near U Ideate: HMW stickies and an Impact / Effort matrix. Timings: --cm-* / --cn-*.
+   Sticky hex colours come from the component (page-local, allowed for sticky notes). */
+.cs-hmw { padding: 80px 0 80px; }
+.cs-hmw-row { display: grid; grid-template-columns: 450px 520px; justify-content: space-between; align-items: start; margin-top: 56px; }
+.cs-hmw-notes { display: grid; grid-template-columns: repeat(2, 210px); gap: 22px 26px; margin: 0; padding: 0; list-style: none; }
+.cs-hmw-sticky {
+  display: flex;
+  align-items: flex-start;
+  min-height: 210px;
+  padding: 22px 18px;
+  background: var(--sticky);
+  box-shadow: 0 10px 16px color-mix(in srgb, var(--shadow) 18%, transparent);
+  font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+  rotate: var(--r);
+  opacity: 0;
+  scale: var(--cn-slap-from);
+  transition: opacity var(--cn-slap-ms) linear calc(var(--i) * var(--cn-slap-stagger)), scale var(--cn-slap-ms) var(--cm-bounce) calc(var(--i) * var(--cn-slap-stagger));
+}
+.cs-hmw-sticky p { margin: 0; }
+.cs-hmw.is-in .cs-hmw-sticky { opacity: 1; scale: 1; }
+.cs-hmw-left .cs-ph-note { margin-top: 30px; }
+/* the matrix: a 520 card, axes crossing in the middle */
+.cs-mx { margin: 0; }
+.cs-mx-card { width: 520px; height: 520px; padding: 30px; border-radius: 6px; background: var(--color-bg-card); box-shadow: 0 14px 24px color-mix(in srgb, var(--shadow) 16%, transparent); }
+.cs-mx-plot { position: relative; width: 100%; height: 100%; }
+.cs-mx-axis { position: absolute; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.6px; color: var(--gold); white-space: nowrap; }
+.cs-mx-axis--y { left: 50%; top: -22px; translate: -50% 0; }
+.cs-mx-axis--x { right: 0; bottom: -20px; }
+.cs-mx-line { position: absolute; background: var(--color-text-primary); transition: transform var(--cn-axes-ms) var(--cm-out); }
+.cs-mx-line--y { left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; transform: scaleY(0); transform-origin: 50% 100%; }
+.cs-mx-line--x { top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px; transform: scaleX(0); transform-origin: 0 50%; }
+.cs-hmw.is-in .cs-mx-line { transform: none; }
+.cs-mx-q { position: absolute; font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif; font-size: 11px; letter-spacing: 0.8px; line-height: 1.3; color: var(--color-text-muted); opacity: 0; transition: opacity var(--cm-base) linear var(--cn-axes-ms); }
+.cs-hmw.is-in .cs-mx-q { opacity: 1; }
+.cs-mx-q--tl { left: 10px; top: 10px; }
+.cs-mx-q--tr { left: calc(50% + 14px); top: 10px; }
+.cs-mx-q--bl { left: 10px; top: calc(50% + 14px); }
+.cs-mx-q--br { left: calc(50% + 14px); top: calc(50% + 14px); }
+.cs-mx-pins { margin: 0; padding: 0; list-style: none; }
+.cs-mx-pin {
+  --delay: calc(var(--cn-axes-ms) + var(--i) * var(--cn-mpin-stagger));
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  opacity: 0;
+  translate: -50% calc(-50% + var(--cn-mpin-from) * var(--cm-travel));
+  transition: opacity var(--cm-fast) linear var(--delay), translate var(--cn-mpin-ms) var(--cm-bounce) var(--delay);
+}
+.cs-hmw.is-in .cs-mx-pin { opacity: 1; translate: -50% -50%; }
+.cs-mx-pin:hover, .cs-mx-pin:focus-within { z-index: 3; }
+.cs-mx-dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--color-bg-card);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow) 28%, transparent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--color-text-on-inverse);
+  cursor: default;
+}
+.cs-mx-dot:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 2px; }
+.cs-mx-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--color-bg-inverse);
+  font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  width: max-content;
+  max-width: 220px;
+  color: var(--color-text-on-inverse);
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity var(--cn-tip-ms) linear, translate var(--cn-tip-ms) var(--cm-out);
+}
+.cs-mx-pin:not(.is-quiet):hover .cs-mx-tip, .cs-mx-pin:not(.is-quiet):has(.cs-mx-dot:focus) .cs-mx-tip { opacity: 1; translate: -50% 0; }
+.cs-mx-pin.is-right .cs-mx-tip { left: auto; right: -6px; translate: 0 4px; }
+.cs-mx-pin.is-left .cs-mx-tip { left: -6px; translate: 0 4px; }
+.cs-mx-pin:is(.is-right, .is-left):not(.is-quiet):hover .cs-mx-tip, .cs-mx-pin:is(.is-right, .is-left):not(.is-quiet):has(.cs-mx-dot:focus) .cs-mx-tip { translate: 0 0; }
+.cs-caption.cs-mx-caption { margin-top: 22px; text-align: left; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-hmw-sticky { scale: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-mx-line { transform: none; transition: none; }
+  .cs-mx-pin { translate: -50% -50%; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-mx-tip { translate: -50% 0; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1099.98px) {
+  .cs-hmw-row { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 48px; }
+  .cs-hmw-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .cs-hmw { padding: 56px 0 56px; }
+  .cs-hmw-row { margin-top: 32px; gap: 40px; }
+  .cs-hmw-notes { gap: 18px; }
+  .cs-hmw-sticky { min-height: 150px; padding: 16px 14px; font-size: 18px; }
+  .cs-mx-card { width: 100%; height: auto; aspect-ratio: 1; padding: 24px 18px; }
+  .cs-mx-q { font-size: 10px; }
+  .cs-mx-tip { font-size: 12px; }
+}

@@ -1,0 +1,62 @@
+/* Clean near U Test: question bubbles and the framed certificate. Timings: --cm-* / --cn-*. */
+.cs-test { padding: 80px 0 90px; }
+.cs-test-row { display: grid; grid-template-columns: 500px auto; justify-content: space-between; align-items: center; gap: 40px; margin-top: 56px; }
+.cs-test-row:not(:has(.cs-test-qs)) { grid-template-columns: auto; justify-content: center; }
+.cs-test-list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.cs-test-q {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 460px;
+  min-height: 96px;
+  padding: 18px 30px;
+  border-radius: 24px;
+  background: var(--color-bg-card);
+  box-shadow: 0 8px 16px color-mix(in srgb, var(--shadow) 12%, transparent);
+  font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  transform-origin: 0 50%;
+  opacity: 0;
+  scale: var(--cn-qb-from);
+  transition: opacity var(--cn-qb-ms) linear calc(var(--i) * var(--cn-qb-stagger)), scale var(--cn-qb-ms) var(--cm-bounce) calc(var(--i) * var(--cn-qb-stagger));
+}
+.cs-test-q:nth-child(2) { margin-left: 40px; }
+.cs-test-q p { margin: 0; }
+.cs-test.is-in .cs-test-q { opacity: 1; scale: 1; }
+.cs-test-qs .cs-ph-note { margin-top: 40px; }
+.cs-test-cert { margin: 0; }
+.cs-test-frame { --gf-border: 40px; --gf-pad: 19px; opacity: 0; scale: var(--cn-cert-from); transition: opacity var(--cn-cert-ms) var(--cm-out), scale var(--cn-cert-ms) var(--cm-out); }
+.cs-test.is-in .cs-test-frame { opacity: 1; scale: 1; }
+.cs-test-paper { position: relative; display: block; width: 420px; height: 300px; overflow: hidden; background: var(--color-bg-card); }
+.cs-test-img { object-fit: contain; }
+.cs-test-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--gold) 45%, transparent) 50%, transparent 65%);
+  translate: -110% 0;
+  pointer-events: none;
+}
+.cs-test.is-in .cs-test-shine { animation: cs-test-shine var(--cn-shine-ms) var(--cm-in-out) var(--cn-cert-ms) both; }
+@keyframes cs-test-shine { from { translate: -110% 0; } to { translate: 110% 0; } }
+.cs-caption.cs-test-caption { margin-top: 26px; text-align: left; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-test-q { scale: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-test-frame { scale: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-test.is-in .cs-test-shine { animation: none; }
+  .cs-test-shine { display: none; }
+}
+@media (max-width: 1099.98px) {
+  .cs-test-row { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .cs-test-qs { justify-self: stretch; }
+}
+@media (max-width: 767.98px) {
+  .cs-test { padding: 56px 0 60px; }
+  .cs-test-row { margin-top: 32px; gap: 36px; }
+  .cs-test-q { width: auto; min-height: 0; padding: 16px 20px; font-size: 15px; }
+  .cs-test-q:nth-child(2) { margin-left: 20px; }
+  .cs-test-cert { width: 100%; }
+  .cs-test-frame { --gf-border: 26px; --gf-pad: 12px; }
+  .cs-test-paper { width: 100%; height: auto; aspect-ratio: 420 / 300; }
+}

@@ -1,0 +1,75 @@
+/* Flexible Benefits 4 archive drawer. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 4 research: index cards in an archive drawer, IA flow beside it ── */
+.cs-archive {
+  --wood: var(--p-museum-burnt-umber);
+  --wood-dark: var(--p-museum-umber-soft);
+  --wood-light: color-mix(in srgb, var(--p-museum-burnt-umber) 82%, var(--p-museum-ochre));
+}
+.cs-archive { padding: 64px 0 80px; }
+.cs-archive-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 60px; margin-top: 66px; }
+.cs-drawer {
+  position: relative;
+  flex: 0 0 620px;
+  height: 520px;
+  opacity: 0;
+  transform: translateY(calc(var(--fx-drawer-from) * var(--cm-travel)));
+  transition: opacity var(--fx-drawer-ms) var(--cm-out), transform var(--fx-drawer-ms) var(--cm-out);
+}
+.cs-archive.is-in .cs-drawer { opacity: 1; transform: none; }
+.cs-drawer-box { position: absolute; left: 0; top: 140px; width: 620px; height: 380px; border-radius: 6px; background: var(--wood); box-shadow: 0 14px 28px color-mix(in srgb, var(--shadow) 28%, transparent); }
+.cs-drawer-inner { position: absolute; left: 20px; top: 140px; width: 580px; height: 40px; background: var(--wood-dark); }
+.cs-drawer-front { position: absolute; left: 0; top: 380px; z-index: 5; width: 620px; height: 140px; border-radius: 6px; background: var(--wood-light); }
+.cs-drawer-handle { position: absolute; left: 250px; top: 50px; width: 120px; height: 22px; border-radius: 11px; background: var(--gold); }
+.cs-dcards { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.cs-dcard {
+  --r: 1deg;
+  position: absolute;
+  width: 525px;
+  min-height: 251px;
+  padding: 30px 40px 24px 24px;
+  background: var(--cream);
+  box-shadow: 0 6px 12px color-mix(in srgb, var(--shadow) 14%, transparent);
+  opacity: 0;
+  transform: translateY(var(--fx-dcard-from)) rotate(var(--r));
+  transition: transform var(--fx-dcard-ms) var(--cm-bounce) calc(var(--fx-drawer-ms) + var(--i) * var(--fx-dcard-stagger)),
+    opacity var(--cm-fast) linear calc(var(--fx-drawer-ms) + var(--i) * var(--fx-dcard-stagger)),
+    translate var(--fx-dcard-hover-ms) var(--cm-out), filter var(--fx-dcard-hover-ms) var(--cm-out);
+}
+.cs-dcard--1 { left: 42px; top: -7px; z-index: 1; }
+.cs-dcard--2 { --r: -1deg; left: 56px; top: 63px; z-index: 2; }
+.cs-dcard--3 { left: 82px; top: 113px; z-index: 3; }
+.cs-archive.is-in .cs-dcard { opacity: 1; transform: rotate(var(--r)); }
+.cs-dcard-tab { position: absolute; top: -18px; left: 19px; width: 141px; height: 33px; padding: 10px 15px 0; border-radius: 4px 4px 0 0; background: var(--cream); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; color: var(--gold); }
+.cs-dcard--2 .cs-dcard-tab { left: 176px; }
+.cs-dcard--3 .cs-dcard-tab { left: 319px; }
+.cs-dcard-title { position: relative; margin: 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: var(--color-text-primary); }
+.cs-dcard-text { margin: 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 15px; line-height: 1.6; color: var(--color-text-muted); }
+.cs-dcard:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 4px; }
+@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cs-dcard:hover { translate: 0 calc(-1 * var(--fx-dcard-rise)); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .cs-dcard:focus-visible { translate: 0 calc(-1 * var(--fx-dcard-rise)); }
+}
+.cs-dcards:has(.cs-dcard:hover, .cs-dcard:focus-visible) .cs-dcard:not(:hover, :focus-visible) { filter: brightness(var(--fx-dcard-dim)); }
+.cs-archive-aside { flex: 0 1 360px; margin: 0; }
+.cs-archive-sheet { height: 520px; padding: 16px; background: var(--color-bg-card); }
+.cs-archive-img { object-fit: contain; }
+.cs-archive-caption { margin-top: 16px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-drawer { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-dcard { transform: rotate(var(--r)); transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 767.98px) { /* simple stack */
+  .cs-archive { padding: 56px 0 64px; }
+  .cs-archive-row { gap: 40px; margin-top: 40px; }
+  .cs-drawer { flex: 1 1 100%; height: auto; transform: none; }
+  .cs-drawer-box, .cs-drawer-inner, .cs-drawer-front { display: none; }
+  .cs-dcards { position: static; display: flex; flex-direction: column; gap: 36px; padding-top: 18px; }
+  .cs-dcard, .cs-dcard--2, .cs-dcard--3 { --r: 0deg; position: relative; left: auto; top: auto; width: auto; min-height: 0; padding: 24px 20px 22px; transform: none; transition: opacity var(--cm-base) var(--cm-out) calc(var(--i) * var(--fx-dcard-stagger)); }
+  .cs-dcard--2 .cs-dcard-tab, .cs-dcard--3 .cs-dcard-tab { left: 19px; }
+  .cs-dcards:has(.cs-dcard:hover, .cs-dcard:focus-visible) .cs-dcard:not(:hover, :focus-visible) { filter: none; }
+  .cs-archive-aside { flex: 1 1 100%; }
+  .cs-archive-sheet { height: auto; aspect-ratio: 360 / 520; }
+}

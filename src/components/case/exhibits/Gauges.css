@@ -1,0 +1,36 @@
+/* Flexible Benefits 7 usability gauges. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+.cs-gauges { padding: 64px 0 70px; }
+.cs-gauge-row { display: grid; grid-template-columns: repeat(3, 320px); gap: 40px; margin: 48px 0 0; padding: 0; list-style: none; }
+.cs-gauge { display: flex; flex-direction: column; align-items: center; height: 360px; padding-top: 52px; border-radius: 8px; background: var(--color-bg-card); box-shadow: 0 8px 18px color-mix(in srgb, var(--shadow) 16%, transparent); }
+.cs-gauge-dial { width: 216px; height: 116px; overflow: visible; }
+.cs-gauge-track, .cs-gauge-arc { fill: none; stroke-width: 14; stroke-linecap: round; }
+.cs-gauge-track { stroke: color-mix(in srgb, var(--p-yellow-500) 50%, transparent); }
+.cs-gauge-arc { stroke: var(--color-primary); stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset var(--fx-gauge-ms) var(--cm-out) var(--gd); }
+.cs-gauge-row.is-run .cs-gauge-arc { opacity: 1; stroke-dashoffset: calc(1 - var(--f)); }
+.cs-gauge-needle { transform-box: view-box; transform-origin: 100px 100px; transform: rotate(-90deg); }
+.cs-gauge-needle line { stroke: var(--color-text-primary); stroke-width: 3; stroke-linecap: round; }
+.cs-gauge-hub { fill: var(--color-text-primary); }
+@keyframes cs-needle { 0% { transform: rotate(-90deg); } 80% { transform: rotate(var(--over)); } 100% { transform: rotate(var(--needle)); } }
+.cs-gauge-row.is-run .cs-gauge-needle { animation: cs-needle var(--fx-gauge-ms) var(--cm-out) var(--gd) both; }
+.cs-gauge-value { margin-top: 24px; font-family: 'Hanken Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--color-text-primary); }
+.cs-gauge-label { margin-top: 14px; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--color-text-muted); }
+/* stopwatch card (no target to draw an arc against): the clock sits where the dial would,
+   so the numbers line up across the row; its hand sweeps one turn while the number counts */
+.cs-gauge-watch { width: 56px; height: 61px; margin-top: 55px; overflow: visible; }
+.cs-watch-face, .cs-watch-crown { fill: none; stroke: var(--color-text-primary); stroke-width: 3; stroke-linecap: round; }
+.cs-watch-face { stroke: var(--p-yellow-500); }
+.cs-watch-hand { transform-box: view-box; transform-origin: 24px 31px; }
+.cs-watch-hand line { stroke: var(--color-primary); stroke-width: 3; stroke-linecap: round; }
+.cs-watch-hub { fill: var(--color-text-primary); }
+@keyframes cs-watch-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.cs-gauge-row.is-run .cs-watch-hand { animation: cs-watch-sweep var(--fx-gauge-ms) var(--cm-out) var(--gd) both; }
+.cs-note.cs-note--gauges { position: relative; display: inline-block; margin-top: 40px; }
+.cs-note--gauges .cs-note-text { white-space: normal; transform: rotate(-1deg); transform-origin: left center; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-gauge-arc { transition: none; }
+  .cs-gauge-row.is-run .cs-gauge-needle { animation: none; transform: rotate(var(--needle)); }
+  .cs-gauge-row.is-run .cs-watch-hand { animation: none; }
+}
+@media (max-width: 1099.98px) { .cs-gauge-row { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 24px; } }
+@media (max-width: 767.98px) { .cs-gauges { padding: 56px 0 56px; } .cs-gauge-row { grid-template-columns: 1fr; margin-top: 32px; } .cs-gauge { height: 300px; padding-top: 36px; } }

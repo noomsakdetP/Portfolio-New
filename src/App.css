@@ -229,6 +229,8 @@
 
 /* ─── FOOTER ─── */
 .footer { background: var(--color-bg-surface); border-top: 1px solid var(--color-border-default); }
+/* inner pages (SiteFooter): Figma footer component uses the highlight band */
+.site-footer { background: var(--color-bg-highlight); }
 .footer-inner {
   max-width: 1280px;
   margin: 0 auto;

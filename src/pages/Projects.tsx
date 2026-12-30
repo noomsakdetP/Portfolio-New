@@ -4,12 +4,9 @@
  * Works live in src/data/projects.ts; every timing in src/components/projects/motion.ts.
  */
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import LangToggle from '../components/LangToggle'
-import NavMenu from '../components/NavMenu'
-import NavLogoMark, { NAV_LOGO_LABEL } from '../components/NavLogo'
 import { useT } from '../i18n/lang'
-import TransitionLink from '../transition/TransitionLink'
+import SiteNav from '../components/SiteNav'
+import SiteFooter from '../components/SiteFooter'
 import ProjectsHeader from '../components/projects/ProjectsHeader'
 import GalleryWall from '../components/projects/GalleryWall'
 import { motionCssVars } from '../components/projects/motion'
@@ -21,23 +18,7 @@ export default function Projects() {
 
   return (
     <div className="coll" style={motionCssVars()}>
-      {/* ── NAVBAR ── */}
-      <nav className="navbar">
-        <div className="navbar-inner">
-          <TransitionLink to="/" className="nav-logo" aria-label={NAV_LOGO_LABEL}>
-            <NavLogoMark />
-          </TransitionLink>
-          <ul className="nav-links">
-            <li><TransitionLink to="/#experience">{t("About Me")}</TransitionLink></li>
-            <li><TransitionLink to="/projects">{t("Project")}</TransitionLink></li>
-            <li><TransitionLink to="/#skills">{t("Skills")}</TransitionLink></li>
-            <li><TransitionLink to="/#experience">{t("Experience")}</TransitionLink></li>
-          </ul>
-          <LangToggle />
-          <a href="mailto:sakdidetsuttipol@hotmail.com" className="btn-sayhi">{t("Say hi")}</a>
-          <NavMenu items={[{ label: 'About Me', to: '/#experience' }, { label: 'Project', to: '/projects' }, { label: 'Skills', to: '/#skills' }, { label: 'Experience', to: '/#experience' }]} />
-        </div>
-      </nav>
+      <SiteNav />
 
       <main>
         <ProjectsHeader />
@@ -69,29 +50,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* ── FOOTER (Figma 441:2842) ── */}
-      <footer className="footer coll-footer">
-        <div className="footer-inner">
-          <div>
-            <Link to="/" className="footer-logo">
-              <NavLogoMark />
-              <span className="footer-logo-text">Sakdidet</span>
-            </Link>
-            <p className="footer-copy">{t("©2026 Sakdidet. All Rights Reserved.")}</p>
-          </div>
-          <div className="footer-right">
-            <ul className="footer-nav">
-              <li><a href="http://www.linkedin.com/in/sakdidet-suttipol" target="_blank" rel="noopener noreferrer">{t("LinkedIn")}</a></li>
-            </ul>
-            <div className="footer-location">
-              <svg width="10" height="13" viewBox="0 0 10 14" fill="none" aria-hidden="true">
-                <path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" style={{ fill: 'var(--color-text-muted)' }} />
-              </svg>
-              {t("Based in Bangkok, Thailand")}
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

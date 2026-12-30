@@ -1,0 +1,51 @@
+/* Lightbox (triptych, salon hang). Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── lightbox (triptych, salon hang) ── */
+.cs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* above the navbar and the ticket, below the page curtain (1001) */
+  display: grid;
+  place-items: center;
+  padding: 64px 80px 40px;
+  background: color-mix(in srgb, var(--shadow) 84%, transparent);
+  animation: cs-lightbox-in 200ms linear;
+}
+@keyframes cs-lightbox-in { from { opacity: 0; } }
+.cs-lightbox-dialog { display: contents; }
+.cs-lightbox-figure { display: flex; flex-direction: column; align-items: center; max-width: min(1000px, 100%); max-height: 100%; margin: 0; }
+.cs-lightbox-frame { max-height: calc(100dvh - 150px); overflow: auto; overscroll-behavior: contain; background: var(--color-bg-card); box-shadow: 0 20px 50px color-mix(in srgb, var(--shadow) 50%, transparent); }
+.cs-lightbox .cs-lightbox-img { width: min(1000px, 100vw - 160px); height: auto; object-fit: contain; }
+.cs-lightbox .cs-slot.cs-lightbox-img { aspect-ratio: 4 / 3; width: min(600px, 100vw - 160px); }
+.cs-lightbox-caption { margin-top: 14px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.6; color: var(--cream); text-align: center; }
+.cs-lightbox-count { margin-right: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: 1.4px; color: var(--gold); }
+.cs-lightbox-close, .cs-lightbox-nav {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cream) 14%, transparent);
+  color: var(--cream);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cs-lightbox-close:hover, .cs-lightbox-nav:hover { background: color-mix(in srgb, var(--cream) 26%, transparent); }
+.cs-lightbox-close:focus-visible, .cs-lightbox-nav:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.cs-lightbox-close { top: 12px; right: 16px; }
+.cs-lightbox-nav { top: 50%; margin-top: -24px; }
+.cs-lightbox-nav--prev { left: 16px; }
+.cs-lightbox-nav--next { right: 16px; }
+@media (max-width: 767.98px) {
+  .cs-lightbox { padding: 64px 12px 84px; }
+  .cs-lightbox .cs-lightbox-img { width: calc(100vw - 24px); }
+  .cs-lightbox-frame { max-height: calc(100dvh - 200px); }
+  .cs-lightbox-nav { top: auto; bottom: 20px; margin-top: 0; }
+  .cs-lightbox-nav--prev { left: calc(50% - 60px); }
+  .cs-lightbox-nav--next { right: calc(50% - 60px); }
+}
+@media (prefers-reduced-motion: reduce) { .cs-lightbox { animation: none; } }

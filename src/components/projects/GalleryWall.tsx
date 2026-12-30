@@ -316,7 +316,7 @@ function WallDoodles() {
   const t = useT()
   return (
     <div className="gw-doodles" aria-hidden="true">
-      {(['2026', '2025', '2024', '2023'] as const).map((y) => (
+      {(['2026', '2025', '2024'] as const).map((y) => (
         <div key={y} className={`gw-year gw-year--${y}`}>
           <p className="gw-hand">{y}</p>
           <YearUnderline className="gw-year-underline" />

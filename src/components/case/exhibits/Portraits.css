@@ -1,0 +1,62 @@
+/* Flexible Benefits 5 personas. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 5 personas: oval portraits, brass plates, flip to the back ── */
+.cs-personas { padding: 64px 0 70px; }
+.cs-portraits { display: grid; grid-template-columns: repeat(3, 320px); gap: 40px; margin: 16px 0 0; padding: 0; list-style: none; }
+.cs-portrait { display: flex; flex-direction: column; align-items: center; }
+.cs-flip { position: relative; width: 240px; height: 364px; perspective: 1000px; }
+.cs-flip-face { position: absolute; inset: 0; backface-visibility: hidden; transition: transform var(--fx-flip-ms) var(--cm-in-out); }
+.cs-flip-front { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cs-flip-back { transform: rotateY(180deg); padding: 26px 22px 20px; overflow: auto; border: 2px solid var(--gold); border-radius: 8px; background: var(--color-bg-card); box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow) 20%, transparent); text-align: left; cursor: pointer; }
+.cs-flip.is-flipped .cs-flip-front { transform: rotateY(-180deg); }
+.cs-flip.is-flipped .cs-flip-back { transform: rotateY(0deg); }
+.cs-flip.is-static .cs-flip-front { cursor: default; }
+.cs-oval {
+  display: block;
+  width: 240px;
+  height: 300px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--shadow) 26%, transparent);
+  opacity: 0;
+  transform: scale(var(--fx-oval-from));
+  transition: opacity var(--fx-oval-ms) var(--cm-out) calc(var(--i) * var(--fx-oval-stagger)), transform var(--fx-oval-ms) var(--cm-bounce) calc(var(--i) * var(--fx-oval-stagger));
+}
+.cs-oval-mat { display: block; width: 100%; height: 100%; padding: 12px; border-radius: 50%; background: var(--cream); }
+.cs-oval-img { border-radius: 50%; }
+.cs-oval-mat .cs-slot { border-radius: 50%; }
+.cs-plate {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--gold);
+  font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateY(calc(var(--fx-plate-rise) * var(--cm-travel)));
+  transition: opacity var(--cm-base) var(--cm-out) calc(var(--i) * var(--fx-oval-stagger) + var(--fx-oval-ms) / 2), transform var(--cm-base) var(--cm-out) calc(var(--i) * var(--fx-oval-stagger) + var(--fx-oval-ms) / 2);
+}
+.cs-personas.is-in .cs-oval, .cs-personas.is-in .cs-plate { opacity: 1; transform: none; }
+.cs-flip-front:focus-visible { outline: none; }
+.cs-flip-front:focus-visible .cs-oval { outline: 3px solid var(--color-border-accent); outline-offset: 6px; }
+.cs-flip-name { margin: 0 28px 12px 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--color-text-primary); }
+.cs-flip-notes { margin: 0; }
+.cs-flip-notes dt { margin-top: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
+.cs-flip-notes dd { margin: 4px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 14px; line-height: 1.55; color: var(--color-text-muted); }
+.cs-flip-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; font-size: 20px; line-height: 1; color: var(--color-text-muted); cursor: pointer; }
+.cs-flip-close:hover, .cs-flip-close:focus-visible { background: var(--color-bg-surface); color: var(--color-text-primary); outline: none; }
+.cs-portrait-desc { max-width: 280px; margin: 20px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 15px; line-height: 1.5; text-align: center; color: var(--color-text-primary); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-flip-face { transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-flip-back { transform: none; opacity: 0; }
+  .cs-flip.is-flipped .cs-flip-front { transform: none; opacity: 0; }
+  .cs-flip.is-flipped .cs-flip-back { opacity: 1; }
+  .cs-oval, .cs-plate { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 1099.98px) { .cs-portraits { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px 24px; } }
+@media (max-width: 767.98px) { .cs-personas { padding: 56px 0 56px; } .cs-portraits { grid-template-columns: 1fr; margin-top: 32px; } }

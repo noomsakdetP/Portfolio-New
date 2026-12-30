@@ -1,0 +1,55 @@
+/* HR System 7 results (visitor book). Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ═══ 7 RESULTS (visitor book) ═══ */
+.cs-results { padding: 64px 0 110px; }
+.cs-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1000px, 100% - 48px);
+  margin: 50px auto 0;
+  rotate: 1deg;
+  /* cover: 14px red board around the pages */
+  outline: 14px solid var(--color-primary);
+  border-radius: 4px;
+  box-shadow: 0 18px 36px 14px color-mix(in srgb, var(--shadow) 28%, transparent);
+}
+.cs-book.is-single { grid-template-columns: 1fr; width: min(500px, 100% - 48px); }
+.cs-book-page {
+  min-height: 580px;
+  padding: 40px;
+  /* ruled paper: a line every 40px from y 90, inside the 40px margins (Figma) */
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--gold) 35%, transparent) 0 1px, transparent 1px 40px);
+  background-position: 40px 90px;
+  background-size: calc(100% - 80px) calc(100% - 139px);
+  background-repeat: no-repeat;
+}
+.cs-book-page--left { border-radius: 4px 0 0 4px; }
+.cs-book-page--right { border-radius: 0 4px 4px 0; }
+.cs-book-fold { position: absolute; left: calc(50% - 30px); top: 0; bottom: 0; width: 60px; pointer-events: none;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--shadow) 18%, transparent), transparent); }
+.is-single .cs-book-fold { display: none; }
+.cs-book-kicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; color: var(--gold); }
+.cs-gb-stats { list-style: none; display: flex; flex-direction: column; gap: 80px; margin: 32px 0 0; padding: 0; }
+.cs-gb-stats li { display: grid; grid-template-columns: 143px 1fr; align-items: baseline; }
+.cs-gb-num { font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-style: italic; font-size: 64px; line-height: 1.1; letter-spacing: -1.28px; color: var(--color-text-primary); }
+.cs-gb-label { font-family: 'Architects Daughter', cursive; font-size: 26px; line-height: 1.3; letter-spacing: 0.5px; color: var(--color-text-primary); }
+.cs-gb-quote { margin: 0; }
+.cs-gb-quote blockquote { margin: 0; }
+.cs-gb-quote p { font-family: 'Architects Daughter', cursive; font-size: 24px; line-height: 1.3; letter-spacing: 0.5px; color: var(--color-text-primary); }
+.cs-gb-quote.is-first { margin-top: 48px; }
+.cs-gb-quote.is-first p { font-size: 28px; }
+.cs-gb-quote + .cs-gb-quote { margin-top: 40px; }
+.cs-gb-by { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 24px 0 0 220px; font-family: 'Architects Daughter', cursive; font-size: 24px; line-height: 1.3; color: var(--color-text-muted); }
+.cs-gb-squiggle { width: 110px; height: 8px; overflow: visible; }
+@media (max-width: 899.98px) {
+  .cs-book { grid-template-columns: 1fr; width: min(560px, 100% - 48px); rotate: 0.5deg; outline-width: 10px; }
+  .cs-book-page { min-height: 0; padding: 32px 24px; }
+  .cs-book-page--left, .cs-book-page--right { border-radius: 4px; }
+  .cs-book-fold { display: none; }
+  .cs-gb-stats { gap: 36px; }
+  .cs-gb-stats li { grid-template-columns: 1fr; }
+  .cs-gb-num { font-size: 52px; }
+  .cs-gb-by { margin-left: 0; }
+}

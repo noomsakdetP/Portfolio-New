@@ -1,0 +1,51 @@
+/* Clean near U Prototype: IA flow and exploded layers. --p (0 -> 1) is set from scroll. */
+.cs-layers { padding: 80px 0 90px; }
+.cs-layers-row { display: grid; grid-template-columns: 420px minmax(0, 600px); gap: 20px; justify-content: space-between; align-items: start; margin-top: 56px; }
+.cs-layers-flow { margin: 0; }
+.cs-layers-flow .cs-layers-flow-img { width: 420px; height: 520px; padding: 16px; border-radius: 10px; background: var(--color-bg-card); object-fit: contain; box-shadow: 0 12px 22px color-mix(in srgb, var(--shadow) 14%, transparent); }
+.cs-layers-label { margin-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--color-text-muted); }
+.cs-layer-no { margin-right: 10px; color: var(--color-primary); }
+/* stack: 600 x 540 in Figma; layer 300 x 420 at (i * 150, i * 60) when fanned out */
+.cs-layers-stack { --p: 0; position: relative; aspect-ratio: 600 / 540; }
+.cs-layer {
+  position: absolute;
+  left: calc(var(--p) * var(--i) * 25%);
+  top: calc(var(--p) * var(--i) * 11.111%);
+  z-index: calc(var(--i) + 1);
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  height: 77.78%;
+  margin: 0;
+  padding: 4.667% 4.667% 0;
+  border: 1px solid var(--p-yellow-500);
+  border-radius: 10px;
+  background: var(--color-bg-card);
+  box-shadow: 0 calc(6px + var(--p) * 10px) calc(12px + var(--p) * 12px) color-mix(in srgb, var(--shadow) 20%, transparent);
+  outline: none;
+  transition: translate var(--cn-layer-hover-ms) var(--cm-out), box-shadow var(--cn-layer-hover-ms) var(--cm-out);
+}
+.cs-layer-screen { display: block; flex: 1; min-height: 0; overflow: hidden; border-radius: 4px; background: var(--color-bg-surface-strong); }
+.cs-layer-img { object-position: top; }
+.cs-layer .cs-layers-label { margin: 0; padding: 10px 0 12px; }
+.cs-layer:hover, .cs-layer:focus-visible { z-index: 5; translate: 0 calc(-1 * var(--cn-layer-lift)); }
+.cs-layer:focus-visible { box-shadow: 0 0 0 3px var(--color-border-accent), 0 16px 24px color-mix(in srgb, var(--shadow) 24%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-layers-stack { --p: 1; }
+  .cs-layer { transition: none; }
+  .cs-layer:hover, .cs-layer:focus-visible { translate: none; }
+}
+@media (max-width: 1099.98px) {
+  .cs-layers-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cs-layers-flow .cs-layers-flow-img { width: 100%; height: auto; aspect-ratio: 1400 / 987; }
+  .cs-layers-stack { width: min(600px, 100%); margin: 0 auto; }
+}
+@media (max-width: 767.98px) {
+  .cs-layers { padding: 56px 0 60px; }
+  .cs-layers-row { margin-top: 32px; }
+  .cs-layers-flow .cs-layers-flow-img { padding: 8px; }
+  /* smaller fan on phones: layers wider, offsets shorter */
+  .cs-layers-stack { aspect-ratio: 600 / 620; }
+  .cs-layer { left: calc(var(--p) * var(--i) * 17%); top: calc(var(--p) * var(--i) * 8%); width: 66%; height: 84%; }
+  .cs-layer .cs-layers-label { padding: 6px 0 8px; font-size: 10px; letter-spacing: 1px; }
+}

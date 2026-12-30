@@ -1,0 +1,16 @@
+/* IMPACT Wedding 3 overview quote. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 3 overview: the pull quote fades in word by word ── */
+.cs-overview { padding: 80px 0 70px; }
+.cs-overview-cols { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 460px); justify-content: space-between; gap: 40px; margin-top: 50px; }
+.cs-pullquote { margin: 0; }
+.cs-pullquote p { margin: 0; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-style: italic; font-size: 32px; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-text-primary); }
+.cs-word { opacity: 0; transition: opacity var(--wd-word-ms) var(--cm-out) calc(var(--w) * var(--wd-word-stagger)); }
+.cs-overview.is-in .cs-word { opacity: 1; }
+.cs-overview-body { margin: 6px 0 0; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 18px; line-height: 1.75; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) { .cs-word { transition: opacity var(--cm-reduced-ms) linear; } }
+@media (max-width: 767.98px) {
+  .cs-overview { padding: 56px 0 40px; }
+  .cs-overview-cols { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .cs-pullquote p { font-size: 24px; }
+}

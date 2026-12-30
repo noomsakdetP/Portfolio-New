@@ -1,0 +1,66 @@
+/* Clean near U floor plan beside the plaque. Timings: --cm-* / --cn-* from motion.ts. */
+.cs-fp {
+  position: relative;
+  flex: 0 0 420px;
+  aspect-ratio: 420 / 480;
+  border-radius: 4px;
+  background: var(--cream);
+  box-shadow: 0 12px 16px color-mix(in srgb, var(--shadow) 16%, transparent);
+  opacity: 0;
+  transform: translateY(calc(var(--cm-plaque-rise) * var(--cm-travel)));
+  transition: opacity var(--cm-plaque-ms) var(--cm-out), transform var(--cm-plaque-ms) var(--cm-out);
+}
+.cs-fp.is-open { opacity: 1; transform: none; }
+.cs-fp-title { position: absolute; left: 6.67%; top: 5%; margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 1.4px; color: var(--gold); }
+.cs-fp-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* rooms: white floors, ink walls that draw around */
+.cs-fp-wall { fill: var(--color-bg-card); stroke: var(--color-text-primary); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--cn-room-ms) var(--cm-out) calc(var(--cm-plaque-ms) + var(--i) * var(--cn-room-stagger)); }
+.cs-fp.is-open .cs-fp-wall { stroke-dashoffset: 0; }
+/* the dashed tour path, revealed by a mask that draws along it */
+.cs-fp-path { fill: none; stroke: var(--color-primary); stroke-width: 3; stroke-dasharray: 6 6; }
+.cs-fp-reveal { fill: none; stroke: var(--p-white); /* mask luminance, not a visible colour */ stroke-width: 10; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--cn-path-ms) var(--cm-in-out) calc(var(--cm-plaque-ms) + var(--cn-room-ms) + 4 * var(--cn-room-stagger)); }
+.cs-fp.is-open .cs-fp-reveal { stroke-dashoffset: 0; }
+.cs-fp-rooms { margin: 0; padding: 0; list-style: none; }
+.cs-fp-rooms li { position: absolute; }
+.cs-fp-room { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; padding: 14px; border: 0; background: none; text-align: left; cursor: pointer; }
+.cs-fp-room:hover .cs-fp-label { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.cs-fp-room:focus-visible { outline: 3px solid var(--color-border-accent); outline-offset: 2px; }
+.cs-fp-no { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.3; color: var(--gold); }
+.cs-fp-label { margin-top: 6px; font-family: 'Hanken Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; color: var(--color-text-primary); }
+/* the pin: drops in after the path, then follows the stage in view */
+.cs-fp-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 8.57%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow) 30%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 var(--cn-pin-from);
+  transition: left var(--cn-move-ms) var(--cm-out), top var(--cn-move-ms) var(--cm-out),
+    opacity var(--cm-fast) linear var(--cn-pin-at), translate var(--cn-pin-ms) var(--cm-bounce) var(--cn-pin-at);
+  --cn-pin-at: calc(var(--cm-plaque-ms) + var(--cn-room-ms) + 4 * var(--cn-room-stagger) + var(--cn-path-ms));
+}
+.cs-fp.is-open .cs-fp-pin { opacity: 1; translate: 0 0; }
+.cs-fp-pin-dot { width: 33%; aspect-ratio: 1; border-radius: 50%; background: var(--cream); }
+.cs-fp-note { position: absolute; left: 6.67%; top: 91%; margin: 0; font-family: 'Architects Daughter', cursive; font-size: 24px; line-height: 1.3; color: var(--color-primary); clip-path: inset(-20% 100% -20% 0); transition: clip-path var(--cm-note-ms) var(--cm-out) var(--cn-pin-at); --cn-pin-at: calc(var(--cm-plaque-ms) + var(--cn-room-ms) + 4 * var(--cn-room-stagger) + var(--cn-path-ms)); }
+.cs-fp.is-open .cs-fp-note { clip-path: inset(-20% 0 -20% 0); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-fp { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-fp-wall, .cs-fp-reveal { stroke-dashoffset: 0; transition: none; }
+  .cs-fp-pin { translate: none; opacity: 1; transition: none; }
+  .cs-fp-note { clip-path: none; transition: none; }
+}
+@media (max-width: 1099.98px) { .cs-fp { flex: none; width: min(420px, 100%); } }
+@media (max-width: 479.98px) {
+  .cs-fp-room { padding: 9px; }
+  .cs-fp-label { margin-top: 2px; font-size: 14px; }
+  .cs-fp-note { font-size: 20px; top: 90%; }
+}
+
+/* a stage that is not on show (ship mode): dimmed, not a button */
+.cs-fp-room.is-closed { opacity: 0.4; cursor: default; }
+.cs-fp-room.is-closed:hover .cs-fp-label { text-decoration: none; }

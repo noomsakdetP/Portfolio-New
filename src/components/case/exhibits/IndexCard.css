@@ -1,0 +1,50 @@
+/* Flexible Benefits 3 goal index card. Loaded with its exhibit chunk; shared vars, reveals and type live in case.css.
+   Timings: --cm-* / --wd-* / --fx-* vars from motion.ts. */
+/* ── 3 goal: a handwritten index card ── */
+.cs-goal { --ruling: color-mix(in srgb, var(--p-museum-sky) 55%, transparent); }
+.cs-goal { padding: 64px 0 70px; }
+.cs-icard {
+  --rule: 40px;
+  --rule-top: 75px;
+  position: relative;
+  min-height: 314px;
+  margin-top: 34px;
+  padding: 38px 60px 64px 40px;
+  background: var(--cream);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--shadow) 16%, transparent);
+  opacity: 0;
+  transform: translateX(calc(var(--fx-card-x) * var(--cm-travel))) rotate(var(--fx-card-from));
+  transition: opacity var(--fx-card-ms) var(--cm-out), transform var(--fx-card-ms) var(--cm-out);
+}
+.cs-goal.is-in .cs-icard { opacity: 1; transform: rotate(var(--fx-card-rest)); }
+.cs-icard::before { content: ''; position: absolute; left: 0; right: 0; top: var(--rule-top); bottom: 0; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), var(--ruling) calc(var(--rule) - 1px) var(--rule)); pointer-events: none; }
+.cs-icard::after { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--rule-top) - 3px); height: 2px; background: color-mix(in srgb, var(--color-primary) 60%, transparent); }
+.cs-icard-kicker { position: relative; margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.35; letter-spacing: 1.4px; color: var(--color-primary); }
+.cs-icard-text {
+  position: relative;
+  max-width: 941px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: 'Architects Daughter', cursive;
+  font-size: 28px;
+  line-height: var(--rule);
+  color: var(--color-text-primary);
+  clip-path: inset(-10% 100% -10% 0);
+  transition: clip-path var(--fx-write-ms) var(--cm-in-out) var(--fx-card-ms);
+}
+.cs-goal.is-in .cs-icard-text { clip-path: inset(-10% 0 -10% 0); }
+/* one goal per line, wrapped lines hang under the text, not the number */
+.cs-icard-text li { padding-left: 1.3em; text-indent: -1.3em; }
+.cs-icard-no { display: inline-block; width: 1.3em; text-indent: 0; color: var(--color-primary); }
+.cs-icard-hole { position: absolute; left: 50%; bottom: 20px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--color-bg-surface); box-shadow: inset 0 1px 3px color-mix(in srgb, var(--shadow) 25%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-icard { transform: none; transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-goal.is-in .cs-icard { transform: rotate(var(--fx-card-rest)); }
+  .cs-icard-text { clip-path: none; transition: none; }
+}
+@media (max-width: 767.98px) {
+  .cs-goal { padding: 56px 0 56px; }
+  .cs-icard { --rule: 32px; --rule-top: 52px; min-height: 0; padding: 26px 20px 56px; }
+  .cs-icard-text { margin-top: 12px; font-size: 20px; }
+}

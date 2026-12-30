@@ -1,0 +1,38 @@
+/* IMPACT Hire Hub 3 overview + sticky note. Timings: --cm-* / --hh-* from motion.ts.
+   Page-local colour: the sticky note yellow (allowed by the brief for sticky notes). */
+.cs-brief { padding: 64px 0 70px; }
+.cs-brief-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 60px; }
+.cs-brief-main { flex: 0 1 620px; min-width: 0; }
+.cs-brief-body { margin-top: 41px; font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; font-size: 18px; line-height: 1.75; color: var(--color-text-primary); }
+.cs-sticky {
+  --sticky: #F6E7A6; /* page-local: sticky note */
+  position: relative;
+  flex: 0 0 280px;
+  min-height: 240px;
+  margin: 71px 12px 0 0;
+  padding: 26px 24px 28px;
+  background: var(--sticky);
+  box-shadow: 0 10px 16px color-mix(in srgb, var(--shadow) 20%, transparent);
+  opacity: 0;
+  transform: translateY(calc(var(--hh-sticky-drop) * var(--cm-travel))) rotate(var(--hh-sticky-from));
+  transform-origin: top center;
+  transition: opacity var(--cm-fast) linear var(--cm-body-delay), transform var(--hh-sticky-ms) var(--cm-bounce) var(--cm-body-delay);
+}
+/* the lifting corner: a soft shadow under the bottom right */
+.cs-sticky::after { content: ''; position: absolute; right: 0; bottom: 0; width: 46px; height: 46px; background: linear-gradient(315deg, color-mix(in srgb, var(--shadow) 14%, transparent), transparent 60%); opacity: 0; transition: opacity var(--hh-sticky-hover-ms) var(--cm-out); }
+.cs-brief.is-in .cs-sticky { opacity: 1; transform: rotate(var(--hh-sticky-rest)); }
+@media (hover: hover) and (min-width: 768px) {
+  .cs-brief.is-in .cs-sticky:hover { transform: rotate(calc(var(--hh-sticky-rest) + var(--hh-sticky-tilt))); transition: transform var(--hh-sticky-hover-ms) var(--cm-out); }
+  .cs-sticky:hover::after { opacity: 1; }
+}
+.cs-sticky-kicker { font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif; font-weight: 700; font-size: 11px; line-height: 1.5; letter-spacing: 1.4px; color: var(--color-text-muted); }
+.cs-sticky-text { margin-top: 4px; font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive; font-size: 26px; line-height: 1.4; color: var(--color-text-primary); }
+@media (prefers-reduced-motion: reduce) {
+  .cs-sticky { transform: rotate(var(--hh-sticky-rest)); transition: opacity var(--cm-reduced-ms) linear; }
+}
+@media (max-width: 899.98px) {
+  .cs-brief-row { flex-direction: column; gap: 36px; }
+  .cs-brief-main { flex: none; }
+  .cs-sticky { flex: none; width: min(280px, 100%); min-height: 0; margin: 0 0 0 8px; }
+}
+@media (max-width: 767.98px) { .cs-brief { padding: 56px 0 56px; } .cs-brief-body { margin-top: 30px; } }

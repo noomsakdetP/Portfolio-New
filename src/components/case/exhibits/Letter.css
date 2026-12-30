@@ -1,0 +1,63 @@
+/* IMPACT Hire Hub 6 learnings: a letter. Timings: --cm-* / --hh-* from motion.ts.
+   Ruling is the museum sky primitive (no semantic token yet), like gold. */
+.cs-letter { padding: 64px 0 80px; }
+.cs-letter-paper {
+  --rule: 38px;
+  --ruling: color-mix(in srgb, var(--p-museum-sky) 70%, transparent);
+  position: relative;
+  max-width: 920px;
+  margin: 51px 0 0 49px;
+  padding: 50px 82px 64px 128px;
+  background: var(--cream) repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), var(--ruling) calc(var(--rule) - 1px) var(--rule)) 0 113px / 100% calc(100% - 160px) no-repeat;
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--shadow) 22%, transparent);
+  opacity: 0;
+  transform: translateY(calc(var(--hh-letter-rise) * var(--cm-travel))) rotate(var(--hh-letter-from));
+  transition: opacity var(--hh-letter-ms) var(--cm-out), transform var(--hh-letter-ms) var(--cm-out);
+}
+.cs-letter.is-in .cs-letter-paper { opacity: 1; transform: rotate(var(--hh-letter-rest)); }
+.cs-letter-margin { position: absolute; left: 100px; top: 2px; bottom: 2px; width: 2px; background: color-mix(in srgb, var(--color-primary) 70%, transparent); }
+.cs-letter-heading { margin: 0; font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive; font-weight: 400; font-size: 28px; line-height: 1.45; color: var(--color-text-primary); }
+.cs-letter-p { margin: 19px 0 0; font-family: 'Architects Daughter', 'IBM Plex Sans Thai', cursive; font-size: 24px; line-height: var(--rule); color: var(--color-text-primary); }
+.cs-letter-p + .cs-letter-p { margin-top: var(--rule); }
+.cs-letter-write {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--hh-letter-write-ms) var(--cm-in-out) calc(var(--hh-letter-ms) + var(--i) * var(--hh-letter-write-ms));
+}
+.cs-letter.is-in .cs-letter-write { clip-path: inset(-10% -2% -10% -2%); }
+.cs-letter-sign { display: flex; flex-direction: column; align-items: flex-end; margin: 18px 40px 0 0; }
+.cs-letter-name {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--color-primary);
+  rotate: -4deg;
+  opacity: 0;
+  transition: opacity var(--cm-base) var(--cm-out) calc(var(--hh-letter-ms) + (var(--n) + 1) * var(--hh-letter-write-ms));
+}
+.cs-letter-sign-line { width: 144px; height: 26px; margin-top: -8px; overflow: visible; }
+.cs-letter-sign-line path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--hh-sign-ms) var(--cm-out) calc(var(--hh-letter-ms) + (var(--n) + 1) * var(--hh-letter-write-ms));
+}
+.cs-letter.is-in .cs-letter-name { opacity: 1; }
+.cs-letter.is-in .cs-letter-sign-line path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-letter-paper { transform: rotate(var(--hh-letter-rest)); transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-letter-write { clip-path: none; transition: none; }
+  .cs-letter-name { transition: opacity var(--cm-reduced-ms) linear; }
+  .cs-letter-sign-line path { stroke-dashoffset: 0; transition: none; }
+}
+@media (max-width: 1099.98px) { .cs-letter-paper { margin-left: 0; } }
+@media (max-width: 767.98px) {
+  .cs-letter { padding: 56px 0 56px; }
+  .cs-letter-paper { --rule: 32px; margin-top: 36px; padding: 28px 18px 36px 44px; background-position: 0 76px; background-size: 100% calc(100% - 110px); }
+  .cs-letter-margin { left: 30px; }
+  .cs-letter-heading { font-size: 22px; }
+  .cs-letter-p { margin-top: 14px; font-size: 19px; }
+  .cs-letter-sign { margin-right: 8px; }
+}
