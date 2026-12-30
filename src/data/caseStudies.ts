@@ -534,8 +534,8 @@ const clean: CaseStudy = {
   id: 'clean-near-u',
   title: 'Clean near U',
   summary: 'A clean food ordering app from a UX certification course. It helps busy people find, customise and order healthy meals nearby.',
-  // Figma year 2023 (the old page said 2025, the certificate is dated 2025); tools as in Figma
-  meta: { year: '2023', role: 'UX/UI Designer', tools: 'Figma, Prototyping', result: 'Design thinking, 5 stages', resultLabel: 'METHOD' },
+  // year from the certificate (Figma says 2023); tools as in Figma
+  meta: { year: '2025', role: 'UX/UI Designer', tools: 'Figma, Prototyping', result: 'Design thinking, 5 stages', resultLabel: 'METHOD' },
   plaque: {
     style: 'left',
     floorPlan: {
@@ -550,7 +550,7 @@ const clean: CaseStudy = {
       ],
     },
   },
-  door: { sway: 'whole' }, // wraps to the first open room; no hand note by the door
+  door: { sway: 'whole' }, // no hand note by the door in this frame
   sections: [
     {
       kind: 'shelf',
@@ -588,25 +588,26 @@ const clean: CaseStudy = {
       kind: 'hmw',
       title: 'How might we',
       stage: 'STAGE 3 OF 5',
-      // the 3 real questions and the matrix items from the old case study (Figma had 4 placeholder
-      // questions and 6 placeholder pins). Pins sit in their quadrant; the spot inside it is layout only.
+      // the 3 real questions and the quadrant names from the old case study (Figma had 4 placeholder questions).
+      // Pins: the 8 workshop notes in Impact-Effort.png, translated from Thai, each where its note sits in
+      // the image (top row 3.5% lower, to clear the quadrant names on phones). The two low impact quadrants are empty there too.
       questions: [
         'How might we make healthy food more convenient and accessible for busy people?',
         'How might we make staying healthy feel fun and less forced?',
         'How might we encourage people who have failed before to try again with confidence?',
       ],
       caption: 'Ideate: each question became features, then the Impact Effort matrix decided what to build first.',
-      quadrants: ['Quick wins', 'Big bets', 'Fill ins', 'Not now'],
+      quadrants: ['Quick Wins', 'Big Bets', 'Optional', 'Avoid'],
       axes: { y: 'IMPACT', x: 'EFFORT' },
       pins: [
-        { id: 'A', name: 'Progress tracker (e.g., steps, water intake, calories)', x: 16.3, y: 20.7 },
-        { id: 'B', name: 'Personalized meal suggestions', x: 33.7, y: 33.7 },
-        { id: 'C', name: 'Health tips and quick nutrition advice', x: 40.2, y: 14.1 },
-        { id: 'D', name: 'Dynamic meal plans based on lifestyle and body goals', x: 62, y: 18 },
-        { id: 'E', name: 'Full meal delivery integration with partner restaurants', x: 82, y: 30 },
-        { id: 'F', name: 'Motivation engine using gamification or community', x: 68.5, y: 40 },
-        { id: 'G', name: 'Minor aesthetic features or micro interactions', x: 22.8, y: 75 },
-        { id: 'H', name: 'Features that add complexity without value', x: 79.3, y: 81.5 },
+        { id: 'A', name: 'Filters such as keto, vegetarian and high protein', x: 13.3, y: 18.1 },
+        { id: 'B', name: 'Menu suggestions from a fun lifestyle quiz', x: 37.9, y: 18.4 },
+        { id: 'C', name: 'Earn points from food orders and redeem them for discounts or health rewards', x: 13.5, y: 37.3 },
+        { id: 'D', name: 'Set goals and get suitable menu suggestions', x: 37.9, y: 38.1 },
+        { id: 'E', name: 'Order meals in advance, by the day or by the week', x: 67.6, y: 17 },
+        { id: 'F', name: 'Random clean menu picks nearby, to add excitement', x: 89.6, y: 19.8 },
+        { id: 'G', name: 'Monthly membership to receive clean meals on a chosen plan', x: 64.5, y: 37.1 },
+        { id: 'H', name: 'Reviews shared by users who lost weight eating clean food from the app', x: 87.8, y: 37.1 },
       ],
     },
     {

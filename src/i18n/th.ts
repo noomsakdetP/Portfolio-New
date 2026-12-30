@@ -438,4 +438,12 @@ export const TH: Record<string, string> = {
   "Say hi →": "ทักทาย →",
   "Case study sections": "หัวข้อใน case study",
   "Switch to Thai": "เปลี่ยนเป็นภาษาไทย",
+  "Filters such as keto, vegetarian and high protein": "ตัวกรอง เช่น คีโต, มังสวิรัติ, โปรตีนสูง",
+  "Menu suggestions from a fun lifestyle quiz": "ระบบแนะนำเมนูจากแบบสอบถามสนุกๆ เกี่ยวกับไลฟ์สไตล์",
+  "Earn points from food orders and redeem them for discounts or health rewards": "สะสมแต้มจากการสั่งอาหารและแลกส่วนลดหรือของรางวัลสุขภาพ",
+  "Set goals and get suitable menu suggestions": "ให้ผู้ใช้ตั้งเป้าหมายพร้อมคำแนะนำเมนูที่เหมาะสม",
+  "Order meals in advance, by the day or by the week": "ให้ผู้ใช้สามารถสั่งอาหารล่วงหน้าเป็นรายวัน/รายสัปดาห์",
+  "Random clean menu picks nearby, to add excitement": "สุ่มเมนูคลีนในบริเวณใกล้เคียงเพื่อเพิ่มความตื่นเต้น",
+  "Monthly membership to receive clean meals on a chosen plan": "ผู้ใช้สามารถสมัครสมาชิกรายเดือนเพื่อรับอาหารคลีนตามแผนที่เลือก",
+  "Reviews shared by users who lost weight eating clean food from the app": "แชร์รีวิวจากผู้ใช้ที่ลดน้ำหนักสำเร็จผ่านการกินอาหารคลีนจากแอป",
 }
