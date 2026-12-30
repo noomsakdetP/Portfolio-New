@@ -34,5 +34,4 @@ Last updated: 2026-12-30
 Code differs from Figma on purpose (owner's decisions): Wedding palettes (Figma has 3 placeholders), Clean near U year, matrix and quadrant names, gallery order and year marks.
 
 Open:
-- `package-lock.json`: the committed file is missing `@emnapi/core` and `@emnapi/runtime`, so `npm ci` fails. `npm install` adds them (no version changes); not committed yet.
 - Still missing assets and texts: see the PR 3 description.
