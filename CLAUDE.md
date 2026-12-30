@@ -25,7 +25,8 @@ Commands: `npm run dev`, `npm run build` (type check + build), `npm run lint`.
 ## Status
 Last updated: 2026-12-30
 
-- PR 3 (case studies v2) is merged to main and deployed (a0cd0dd). No open PRs.
+- PR 3 (case studies v2) is merged to main and deployed (a0cd0dd).
+- `vercel.json` sends every address except `/assets/` to `index.html`, so direct links and refreshes work. Without it they return 404.
 - Clean near U: 3 real questions; the matrix holds the 8 Thai workshop ideas from `Impact-Effort.png`, translated, in the image's quadrants (Optional and Avoid are empty there too). Quadrant names from the old page. Year 2025 (certificate).
 - IMPACT Wedding: Design System is visible with the one real palette, sampled from `Typography.png`. Don't add other palettes unless real ones turn up.
 - HR System: the hero is `project-banner.webp` without audio guide pins until `src/assets/cases/hr/dashboard.webp` exists, which then takes over by itself.
